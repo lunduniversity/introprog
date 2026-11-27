@@ -1479,4 +1479,15 @@ The same applies between all primitive types and their wrapper classes:""",
     // (lect-w10-override, the rules for M1 in a supertype and M2 in a subtype), not "shadowed".
     """M2 får inte vara \code{private}. (En privat M1 ärvs inte alls, så den kan inte överskuggas.) Om M2 är \code{private[Y]} måste M1 vara \code{private[X]} där X är Y eller ligger inuti Y."""
       -> """M2 may not be \code{private}. (A private M1 is not inherited at all, so it cannot be overridden.) If M2 is \code{private[Y]}, M1 must be \code{private[X]} where X is Y or lies inside Y.""",
+
+    // ── Match.scala / Switch.java must print the same thing ───────────────────────────────────
+    // The Java appendix sets these two side by side, a Scala `match` against a Java `switch`, as a
+    // direct comparison. Their default branches hold the same Swedish, `är mindre gott...`, and the
+    // cache translated it twice, differently:
+    //   translate-code-cache.tsv:7     $favorite är mindre gott...  -> "$favorite is not so great..."
+    //   translate-code-cache.tsv:1362  är mindre gott...            -> "is not as good..."
+    // So the comparison showed two programs printing different text for identical code. Unified on
+    // the Switch.java wording, which also matches the three positive branches already rendering
+    // "is good!" -- changing those instead would have meant rewriting correct English in four rows.
+    """$favorite är mindre gott...""" -> """$favorite is not as good...""",
   )
