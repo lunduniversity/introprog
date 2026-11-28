@@ -1534,8 +1534,16 @@ The same applies between all primitive types and their wrapper classes:""",
       -> "What happens if you try to instantiate Kim Kodkunnig's class directly with the keyword \\code{new}?",
     "Varför använder Kim Kodkunnig ett kompanjonsobjekt med en fabriksmetod? Vilka accessregler gäller mellan ett kompanjonsobjekt och klassen med samma namn?"
       -> "Why does Kim Kodkunnig use a companion object with a factory method? What access rules apply between a companion object and the class with the same name?",
-    "Hjälp Kim Kodkunnig att ändra attributrepresentationen så att det oföränderliga tillståndet utgörs av en 2-tupel \\code{val p: (Int, Int)} i stället. Befintlig kod ska inte behöva ändras och klassen \\code{Point} ska bete sig från ''utsidan'' precis som innan."
-      -> "Help Kim Kodkunnig change the attribute representation so that the immutable state consists of a 2-tuple \\code{val p: (Int, Int)} instead. Existing code must not need to change, and the class \\code{Point} must behave from the ''outside'' exactly as before.",
+    // TWO keys, not one: the splitter breaks this \Subtask at the sentence boundary (the
+    // placeholder-dense sentence split), so an override fusing both sentences matches nothing. Caught
+    // as a +1 orphan; the lesson is the one already written at the top of this file -- copy the key
+    // from unit-probe's `clean:` line and do not extend it from the .tex.
+    "Hjälp Kim Kodkunnig att ändra attributrepresentationen så att det oföränderliga tillståndet utgörs av en 2-tupel \\code{val p: (Int, Int)} i stället."
+      -> "Help Kim Kodkunnig change the attribute representation so that the immutable state consists of a 2-tuple \\code{val p: (Int, Int)} instead.",
+    // The second sentence also DROPPED the quotes around ''utsidan'' ("from the outside just as
+    // before"), which are BR's own scare quotes on an informal term.
+    "Befintlig kod ska inte behöva ändras och klassen \\code{Point} ska bete sig från ''utsidan'' precis som innan."
+      -> "Existing code must not need to change, and the class \\code{Point} must behave from the ''outside'' exactly as before.",
 
     // 5.2.3 Task 11. `Sedan` is the car BODY STYLE (`Bil("Sedan")`), spelled the same as the Swedish
     // adverb `sedan` ("then", or "since" in a time phrase). Translated out of context it was cached as
