@@ -406,6 +406,15 @@ object CodeGlossary:
     // same parallel-example shape as the Match/Switch default branch in this PR. No cache row exists
     // for either: neither has åäö nor a stopword, so swedishish never offered them. codeStr has no
     // such gate, which is why a string literal is reachable where a comment in the same file is not.
+    // The gott family, which recurs across the whole match/switch teaching sequence: the Scala
+    // versions in lect-w06-matching (6.1.7) and the three Java copies in examples/match/ -- Switch,
+    // SwitchForgotBreak and SwitchNoBreak (J.1.12, J.1.14). These are the SHORT variant of the demo,
+    // bare "gott!" rather than "gurka är gott!", so the cache rows for the long form never reach them.
+    // Wording follows what the long form already renders -- "is good!" -- and "not as good..."
+    // matches the default branch unified earlier in this PR, so all four branches agree.
+    "gott!" -> "good!",
+    "ganska gott..." -> "quite good...",
+    "mindre gott..." -> "not as good...",
     "Skyddad division!" -> "Protected division!",
     "Oskyddad division!" -> "Unprotected division!",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
