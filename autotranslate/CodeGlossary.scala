@@ -653,11 +653,13 @@ object CodeGlossary:
     // The SwitchForgotBreak output transcript (J.1.14) printed "Skriv vegetable: / gurka / gott! /
     // mycket gott!" -- the id map had already renamed `grönsak`, so three bare tokens were all that
     // was left. "good", not "tasty": the program's own source renders `är gott!` as "is good!",
-    // and the transcript has to match the listing directly above it.
+    // and the transcript has to match the listing directly above it. "Write", not "Enter":
+    // the listing renders `Skriv grönsak:` as "Write vegetable:" from its cache row, and an
+    // idiomatic "Enter" here would have the prompt differ between the program and its own output.
     // Scoped, and this is not a formality: Skriv/gott/mycket occur 160/51/131 times corpus-wide
     // across 46/12/55 files. Inside THIS file's code envs they occur on exactly those three lines.
     "lect-wjava-body" -> Map("fyll" -> "fill", "slut" -> "end",
-                             "Skriv" -> "Enter", "gott" -> "good", "mycket" -> "very"),
+                             "Skriv" -> "Write", "gott" -> "good", "mycket" -> "very"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
     // has unclamped case class Hund/Katt and is deliberately left uniformly Swedish).
