@@ -15,7 +15,7 @@ class Mole(
   /** If keyControl.has(key), then update the direction dir according to keyControl */
   def setDir(key: String): Unit = ???
 
-  /** Uppdaterar dir till motsatta riktningen. */
+  /** Updates dir to the opposite direction. */
   def reverseDir(): Unit = ???
 
   /** Updating pos to become nextPos */
