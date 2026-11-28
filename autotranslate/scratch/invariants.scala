@@ -3,6 +3,7 @@
 //> using file ../Latex.scala
 //> using file ../CodeGlossary.scala
 //> using file ../Code.scala
+//> using file ../Overrides.scala
 
 /** invariants -- check RELATIONS between places, not the Swedish-ness of strings.
   *
@@ -22,8 +23,17 @@
   *                     This validates the checker without waiting for a real defect -- the discipline
   *                     that was missing when the pdf oracle reported 81 fixed and 7 were.
   *
-  *   I8 KEYWORD        an identifier rename whose VALUE is a Scala reserved word emits code that does
-  *                     not compile, silently, far from the entry that caused it.
+  *   I8 KEYWORD        an identifier rename whose VALUE is a word the listings package styles. A
+  *                     RESERVED word emits code that does not compile, silently and far from the entry
+  *                     that caused it; a SOFT keyword compiles (`Range` has `def end`) and is then
+  *                     typeset in keyword colour in a position where it is not a keyword. The list is
+  *                     read from the repo's own \lstdefinelanguage{Scala}, not copied into this file.
+  *   I10 WHITESPACE    a literal that misses a ratified `codeStr` key by nothing but leading/trailing
+  *                     space. codeStr matches whole literals, so that one line stays Swedish while its
+  *                     identically-worded neighbours are translated.
+  *   I11 BOUNDARY      an override key that matches no translation unit, SPLIT BY CAUSE: the text is
+  *                     absent from the corpus (stale), or present but cut differently by the splitter
+  *                     (a key written from the .tex instead of taken from unit-probe).
   *
   * DESIGN RULE: never reimplement the build's region logic. `Code.translate` takes the translate
   * function as a parameter, so we harvest the REAL keys by passing a collector that returns its input
@@ -41,10 +51,13 @@
   *
   * WHAT FAILS THE RUN, and what only reports:
   *   FAILS   I4 stranded-by-rename  -- an active regression: correct English under a dead key
-  *   FAILS   I8 global keyword collision -- emits uncompilable code
+  *   FAILS   I8 global RESERVED word -- emits uncompilable code
   *   reports I4 obsolete            -- clutter, not a defect; source content is simply gone
   *   reports I6 disguised failures  -- debt to work down, not a reason to block a PR
   *   reports I8 scoped collision    -- scoping bounds the hazard rather than removing it
+  *   reports I8 global SOFT keyword -- compiles; wrong colour. The remedy (another word, or de-style
+  *                                     it in the .cls) is BR's call, so this must not block a PR
+  *   reports I10, I11               -- both are standing debt measured in the dozens
   *
   * This is deliberately NOT a ratchet with a committed baseline number. A stranded key is a REGRESSION
   * -- it means correct English stopped being applied -- so the right threshold is zero, not "no worse
@@ -101,9 +114,15 @@ object Inv:
     Vector("compendium", "slides").map(root.resolve).filter(Files.isDirectory(_)).flatMap: d =>
       Files.walk(d).iterator.asScala.filter(f => Files.isRegularFile(f) && f.toString.endsWith(".tex")).toVector
 
+  /** Mirrored example programs. BOTH extensions: Main.scala renders ids and runs Code.translate over
+    * `.scala` AND `.java` alike, so a Java-only key is just as producible. Limiting this to `.scala`
+    * made every key that exists only in a .java comment look non-producible to I4, i.e. counted as
+    * OBSOLETE debt when it is in fact live. */
   def scalaFiles(root: Path): Vector[Path] =
     Vector("compendium/examples", "workspace").map(root.resolve).filter(Files.isDirectory(_)).flatMap: d =>
-      Files.walk(d).iterator.asScala.filter(f => Files.isRegularFile(f) && f.toString.endsWith(".scala")).toVector
+      Files.walk(d).iterator.asScala
+        .filter(f => Files.isRegularFile(f) && (f.toString.endsWith(".scala") || f.toString.endsWith(".java")))
+        .toVector
 
   /** Harvest every piece the pipeline WOULD ask to translate, by running the real lexer with a collector.
     * `extraRatified` simulates a further ratification batch (the V5 mutation). */
@@ -135,6 +154,64 @@ object Inv:
 
     out.toSet
 
+  // ---- I11 support: the TRANSLATION UNITS an override key has to match ------------------------
+  // Replicas of Translate.translateBlock's private leadLen/trailStart. Copied, like unit-probe's, and
+  // for the same reason: they are private and the key an override must match is defined by them. Keep
+  // in sync; I11's own count is cross-checked against the build's orphan number, which is what makes a
+  // drift here visible rather than silent.
+  private val placeRe = raw"__C\d+__".r
+
+  private def leadLen(b: String): Int =
+    var i = 0; var changed = true
+    while changed do
+      changed = false
+      while i < b.length && b(i).isWhitespace do { i += 1; changed = true }
+      placeRe.findPrefixMatchOf(b.substring(i)) match
+        case Some(m) => i += m.end; changed = true
+        case None    => ()
+    i
+
+  private def trailStart(b: String): Int =
+    var i = b.length; var changed = true
+    while changed do
+      changed = false
+      while i > 0 && b(i - 1).isWhitespace do { i -= 1; changed = true }
+      placeRe.findAllMatchIn(b.substring(0, i)).toList.lastOption match
+        case Some(m) if m.end == i => i = m.start; changed = true
+        case _                     => ()
+    i
+
+  /** Every `clean` / `cleanFull` form a .tex override key could match -- the same two strings
+    * translateBlock computes and looks up, and the same two unit-probe prints. */
+  def unitKeys(root: Path): Set[String] =
+    val out = collection.mutable.Set.empty[String]
+    for f <- texFiles(root) do
+      val src = Files.readString(f)
+      val (masked, spans, itemIdx) = Latex.mask(src, stripEng = true)
+      val (blocks, _) = Latex.segmentMasked(masked, itemIdx, Latex.separatorIdx(spans))
+      for b <- blocks if Latex.hasText(b) do
+        val lead = leadLen(b); val trail = trailStart(b)
+        if trail > lead then
+          out += Latex.restore(b.substring(lead, trail), spans).trim
+          out += Latex.restore(b.substring(lead), spans).trim
+    out.toSet
+
+  /** Every string literal and comment body the sources contain, with its file, for I10. */
+  def codePieces(root: Path): Vector[(String, String)] =
+    val out = Vector.newBuilder[(String, String)]
+    val envAlt = codeEnvs.toSeq.map(java.util.regex.Pattern.quote).mkString("|")
+    val re = ("(?s)(\\\\begin\\{(" + envAlt + ")\\})(.*?)(\\\\end\\{\\2\\})").r
+    for f <- texFiles(root) do
+      val rel = root.relativize(f).toString
+      def collect(s: String): String = { out += ((rel, s)); s }
+      for m <- re.findAllMatchIn(Files.readString(f)) do
+        Code.translate(m.group(3), collect, skipTexComments = true)
+    for f <- scalaFiles(root) do
+      val rel = root.relativize(f).toString
+      def collect(s: String): String = { out += ((rel, s)); s }
+      Code.translate(Files.readString(f), collect)
+    out.result()
+
   // ---- I9 support: ratified domain terms, and prose lines paired with the mirror ---------------
 
   /** The mirror file for a source .tex, or None. `compendium/modules/x.tex` -> `compendium-en/
@@ -148,6 +225,89 @@ object Inv:
     mapped
       .map(m => root.resolve(m.stripSuffix(".tex") + "-en.tex"))
       .filter(Files.isRegularFile(_))
+
+  /** The words the LISTINGS package renders in keyword colour, read from the repo's own
+    * `\lstdefinelanguage{Scala}{ morekeywords={...} }` rather than from a copy kept here.
+    *
+    * This set is what decides how a rename LOOKS, and it is not the compiler's. A soft keyword like
+    * `end` is a perfectly legal identifier -- Scala's own `Range` declares `def end: Int` -- so
+    * renaming `slut -> end` compiles, and then renders `\bfseries\color{eclipsepurple}` everywhere it
+    * appears, as if it were a keyword in a position where it is not. The hazard is typographic, and
+    * a hardcoded list in this file could rot away from the .cls without anyone noticing.
+    *
+    * Returns the union over all class files, plus any disagreement between them. */
+  def listingsKeywords(root: Path): (Set[String], Vector[String]) =
+    val clsFiles = Vector("slides", "compendium").map(root.resolve).filter(Files.isDirectory(_)).flatMap: d =>
+      Files.walk(d).iterator.asScala.filter(f => Files.isRegularFile(f) && f.toString.endsWith(".cls")).toVector
+    // the Scala block only; the LaTeX one further down each file lists \begin, \end, \section ...
+    val scalaBlock = """(?s)\\lstdefinelanguage\{Scala\}\s*\{(.*?)\n\s*otherkeywords""".r
+    val kwList = """(?s)morekeywords=\{(.*?)\}""".r
+    val per = clsFiles.flatMap: f =>
+      scalaBlock.findFirstMatchIn(Files.readString(f)).flatMap: m =>
+        kwList.findFirstMatchIn(m.group(1)).map: k =>
+          val words = k.group(1).replaceAll("%", "").split(",").map(_.trim).filter(_.nonEmpty).toSet
+          (root.relativize(f).toString, words)
+    val union = per.map(_._2).foldLeft(Set.empty[String])(_ ++ _)
+    val notes = per.collect:
+      case (name, w) if w != union =>
+        s"$name omits ${(union -- w).toVector.sorted.mkString(", ")}"
+    (union, notes)
+
+  /** Pair each SOURCE line with the English that corresponds to it, WITHOUT assuming the two files
+    * have the same number of lines.
+    *
+    * I9 used to require `svLines.length == enLines.length` and skip the file otherwise. That is not a
+    * conservative guard, it is a SILENT HOLE: a single override value carrying one more newline than
+    * the Swedish drops the whole file from the check, and nothing says so. `w04-objects-lab.tex` (423
+    * lines against the mirror's 422) was never examined once, which is why the check never reported
+    * the drift that was in it.
+    *
+    * Content anchoring instead, patience-diff style: a line that occurs EXACTLY ONCE in each file and
+    * is identical in both is an anchor -- in this corpus that is most markup and code lines, which the
+    * translator copies verbatim. Anchors are reduced to a longest increasing subsequence so they are
+    * monotonic, and the lines between consecutive anchors form corresponding gaps.
+    *
+    * A source line inside a gap is paired with the WHOLE English gap rather than with one line. That
+    * is deliberate: a bigger English haystack can only make I9 report LESS, so an imprecise alignment
+    * cannot invent a finding, only miss one. Pairing to a single wrong line could do the opposite. */
+  def alignLines(sv: Vector[String], en: Vector[String]): Vector[String] =
+    def counts(v: Vector[String]) = v.groupBy(identity).view.mapValues(_.size).toMap
+    val (cs, ce) = (counts(sv), counts(en))
+    val enIdx = en.zipWithIndex.toMap
+    val cand = sv.zipWithIndex.collect:
+      case (l, i) if l.trim.nonEmpty && cs.getOrElse(l, 0) == 1 && ce.getOrElse(l, 0) == 1 =>
+        (i, enIdx(l))
+    // longest increasing subsequence on the English index, so anchors cannot cross
+    val tails = collection.mutable.ArrayBuffer.empty[(Int, Int)]
+    val prev = collection.mutable.Map.empty[Int, Int]
+    for (i, j) <- cand do
+      var lo = 0; var hi = tails.size
+      while lo < hi do
+        val mid = (lo + hi) / 2
+        if tails(mid)._2 < j then lo = mid + 1 else hi = mid
+      if lo > 0 then prev(i) = tails(lo - 1)._1
+      if lo == tails.size then tails += ((i, j)) else tails(lo) = ((i, j))
+    var chain = List.empty[(Int, Int)]
+    if tails.nonEmpty then
+      var cur = tails.last._1
+      val byI = cand.toMap
+      while
+        chain = (cur, byI(cur)) :: chain
+        prev.contains(cur)
+      do cur = prev(cur)
+    val anchors = chain.toVector
+
+    val out = Array.fill(sv.length)("")
+    var pSv = 0; var pEn = 0
+    def fillGap(svTo: Int, enTo: Int): Unit =
+      val text = en.slice(pEn, enTo).mkString("\n")
+      for k <- pSv until svTo do out(k) = text
+    for (ai, aj) <- anchors do
+      fillGap(ai, aj)
+      out(ai) = en(aj)
+      pSv = ai + 1; pEn = aj + 1
+    fillGap(sv.length, en.length)
+    out.toVector
 
   /** Line numbers (1-based) that fall INSIDE a code environment. Prose is everything else. Uses the
     * SAME env regex construction as `producibleKeys`, so the two cannot drift apart. */
@@ -296,16 +456,86 @@ object Inv:
     "then", "throw", "trait", "true", "try", "type", "val", "var", "while", "with", "yield")
   val softKw = Set("as", "derives", "end", "extension", "infix", "inline", "opaque", "open",
     "transparent", "using")
-  val globalHits = CodeGlossary.id.filter((_, en) => reserved(en) || softKw(en)).toVector
+  // The set that decides RENDERING is the repo's own listings list, not this file's copy of the
+  // language spec. Read it, and report any drift between the two rather than trusting either.
+  val (listingsKw, clsNotes) = Inv.listingsKeywords(root)
+  val styled = if listingsKw.nonEmpty then listingsKw else reserved ++ softKw
+  val globalHits = CodeGlossary.id.filter((_, en) => styled(en)).toVector
   val scopedHits = CodeGlossary.perFileId.toVector.flatMap: (file, m) =>
-    m.filter((_, en) => reserved(en) || softKw(en)).toVector.map((sv, en) => (file, sv, en))
+    m.filter((_, en) => styled(en)).toVector.map((sv, en) => (file, sv, en))
   println()
   println(s"=== I8 keyword collision: ${globalHits.size} global, ${scopedHits.size} scoped ===")
-  println("    a rename whose value is a Scala keyword emits uncompilable code, far from its entry")
+  println(s"    ${styled.size} words render in keyword colour, read from \\lstdefinelanguage{Scala}")
+  println("    RESERVED -> the emitted code does not compile, silently and far from the entry")
+  println("    soft     -> it compiles (Scala's own Range has `def end`) but every occurrence is then")
+  println("                typeset \\bfseries\\color{eclipsepurple} in a NON-keyword position")
+  if listingsKw.nonEmpty && (listingsKw -- (reserved ++ softKw)).nonEmpty then
+    println(s"    [drift] .cls lists words this file does not know: " +
+            (listingsKw -- (reserved ++ softKw)).toVector.sorted.mkString(", "))
+  for n <- clsNotes do println(s"    [drift] $n")
   for (sv, en) <- globalHits do
-    println(f"      GLOBAL  $sv%-22s -> $en   ${if reserved(en) then "[RESERVED]" else "[soft]"}")
+    println(f"      GLOBAL  $sv%-22s -> $en   ${if reserved(en) then "[RESERVED]" else "[soft, colour only]"}")
   for (file, sv, en) <- scopedHits do
-    println(f"      scoped  $sv%-22s -> $en   in $file")
+    println(f"      scoped  $sv%-22s -> $en   ${if reserved(en) then "[RESERVED]" else "[soft, colour only]"} in $file")
+
+  // ---- I10: whitespace-variant literal ----------------------------------------------------------
+  // `codeStr` matches a WHOLE literal exactly. So a literal that differs from a ratified key by
+  // nothing but leading or trailing whitespace is NOT a hit, and stays Swedish -- while its
+  // neighbours, written without the stray space, are translated. Nothing else can see this: the key
+  // is live (so no orphan), the literal has no cache row to be stale (so no I4/I6), and the page is
+  // one Swedish fragment among English ones.
+  //
+  // Found on 2026-11-28 by grepping a rebuilt pdf for a word I already believed was fixed:
+  // SwitchNoBreak.java:17 writes `println(" mindre gott...")` with a leading space where its two
+  // siblings write `println("mindre gott...")`. One line of the three stayed Swedish for weeks.
+  //
+  // The report is deliberately one key per variant: the fix is either a second codeStr entry carrying
+  // the space, or deleting the space from the source. Which one is a judgement call about whether the
+  // whitespace is meaningful, so this reports and never fails the run.
+  val strKeys = CodeGlossary.codeStr.keySet
+  val variants = Inv.codePieces(root)
+    .filter((_, piece) => piece != piece.trim && strKeys.contains(piece.trim) && !strKeys.contains(piece))
+    .distinctBy((f, p) => (f, p))
+  println()
+  println(s"=== I10 whitespace-variant literal: ${variants.size} literal(s) miss a codeStr key by whitespace ===")
+  println("    codeStr matches a whole literal exactly, so these stay Swedish while their")
+  println("    identically-worded neighbours are translated")
+  for (f, p) <- (if verbose then variants else variants.take(12)) do
+    println(f"      $f%-52s [${p.replace("\n", "\\n")}]")
+  if !verbose && variants.size > 12 then println(s"      ... ${variants.size - 12} more (--list for all)")
+
+  // ---- I11: override key boundary ---------------------------------------------------------------
+  // The build's orphan ratchet counts override keys that matched nothing, but it needs a full run and
+  // names only the first ten. This derives the same set from the sources alone, and -- the point --
+  // SPLITS it by cause, which the ratchet cannot:
+  //
+  //   TEXT ABSENT     the key's Swedish occurs in no source file. The unit was edited or deleted
+  //                   upstream and the key is simply stale.
+  //   BOUNDARY        the text IS there, but it is not a translation unit: the splitter cuts
+  //                   elsewhere. Almost always a key written by hand from the .tex instead of copied
+  //                   from unit-probe, and the two populations need opposite fixes.
+  //
+  // The boundary case is the one worth automating. On 2026-11-28 a key fusing the two sentences of a
+  // \Subtask matched nothing, because the splitter breaks BETWEEN them -- and the only signal was the
+  // orphan count moving by one, since the sentence was already fluent English with the wrong surname.
+  //
+  // Live = a .tex translation unit OR a code piece the lexer produces, because overrides are consulted
+  // from both translateBlock and translatePlain.
+  val overrideKeys = Overrides.overridingTranslations.keySet
+  val live = Inv.unitKeys(root) ++ keys
+  val unmatched = (overrideKeys -- live).toVector.sorted
+  def flatten(s: String) = s.replaceAll("\\s+", " ").trim
+  val haystack = (Inv.texFiles(root) ++ Inv.scalaFiles(root)).map(f => flatten(Files.readString(f))).mkString("\n")
+  val (boundary, absent) = unmatched.partition(k => haystack.contains(flatten(k)))
+  println()
+  println(s"=== I11 override key boundary: ${unmatched.size} of ${overrideKeys.size} keys match no unit ===")
+  println(s"    ${boundary.size} BOUNDARY -- the text is in the sources but the splitter cuts elsewhere;")
+  println("      re-take the key from scratch/unit-probe.scala rather than from the .tex")
+  println(s"    ${absent.size} TEXT ABSENT -- the Swedish is gone from the corpus; the key is stale")
+  for k <- (if verbose then boundary else boundary.take(12)) do
+    println(f"      BOUNDARY  ${flatten(k).take(92)}")
+  for k <- (if verbose then absent else absent.take(8)) do
+    println(f"      absent    ${flatten(k).take(92)}")
 
   // ---- I9: prose term drift --------------------------------------------------------------------
   // CodeGlossary ratifies a Swedish name to an English one for CODE. The same word also appears in the
@@ -318,9 +548,11 @@ object Inv:
   // "block worms" and "block moles": the model-translated prose in the SAME FILE says "block masks"
   // (mask read as the English word, not Swedish for worm) and "block sediment" for a mole.
   //
-  // The comparison is line-for-line against the mirror, which preserves line numbering. A line the
-  // mirror left byte-identical is SKIPPED: that is either untranslated or the Swedish branch of a
-  // clamp, which is I4/I6 territory, not drift.
+  // The comparison is CONTENT-ALIGNED against the mirror (Inv.alignLines), not paired by line index.
+  // Index pairing additionally required equal line counts and skipped the file otherwise, which meant
+  // 59 of 292 mirrored files -- a fifth of the corpus -- were never examined and nothing said so.
+  // A line the mirror left byte-identical is SKIPPED: that is either untranslated or the Swedish
+  // branch of a clamp, which is I4/I6 territory, not drift.
   val terms = Inv.domainTerms(root)
   // Precompiled ONCE. Building these per line per term per file turned a seconds-long check into
   // minutes; the regex is the same every time, only the line changes.
@@ -341,7 +573,9 @@ object Inv:
     val svText = Files.readString(src)
     val svLines = svText.linesIterator.toVector
     val enLines = Files.readString(mir).linesIterator.toVector
-    if svLines.length == enLines.length then // differing length => no sound line correspondence
+    // Content-anchored, so a file whose mirror differs by a line is CHECKED rather than skipped.
+    val paired = Inv.alignLines(svLines, enLines)
+    locally:
       val inCode = Inv.codeEnvLines(svText)
       val enLower = enLines.map(_.toLowerCase)
       val svLower = svText.toLowerCase
@@ -360,7 +594,7 @@ object Inv:
         enLower.count(l => rootPat(rootWord).matcher(l).find()) >= 2
       for
         i <- svLines.indices
-        if !inCode(i + 1) && svLines(i) != enLines(i)
+        if !inCode(i + 1) && svLines(i) != paired(i)
         // three things that look like prose to a line scanner and are not:
         //   a commented-out line is not in the book at all
         //   a one-line \ifswedish clamp carries BOTH languages, so the Swedish half always "fails"
@@ -373,12 +607,13 @@ object Inv:
         // `[a-zåäö]*` before the stem lets COMPOUNDS match (blockmullvadar); the suffix group keeps
         // `maskin` from matching the stem `mask`.
         if stemPat(stem).matcher(svLines(i)).find()
-        if !rootPat(rootWord).matcher(enLines(i).toLowerCase).find()
-      do drift += Drift(root.relativize(src).toString, i + 1, stem, rootWord, svLines(i).trim, enLines(i).trim)
+        if !rootPat(rootWord).matcher(paired(i).toLowerCase).find()
+      do drift += Drift(root.relativize(src).toString, i + 1, stem, rootWord, svLines(i).trim, paired(i).trim)
   println()
   println(s"=== I9 prose term drift: ${drift.size} prose line(s) contradict a ratified term ===")
   println(s"    ${terms.size} CodeGlossary entries name a thing and so constrain the prose around it")
-  println(s"    compared ${mirrorFiles.size} file(s) line-for-line against the mirror")
+  println(s"    content-aligned ${mirrorFiles.size} file(s) against the mirror -- anchored on lines")
+  println("    identical in both, so a file whose mirror differs in length is checked, not skipped")
   for d <- (if verbose then drift.toVector else drift.toVector.take(12)) do
     println(f"      ${d.file}:${d.line}  ${d.stem} -> ${d.root}")
     println(f"            en: ${d.en.take(96)}")
@@ -507,5 +742,10 @@ object Inv:
       println("    Validate with a name you KNOW occurs in a key before trusting a 0 elsewhere.")
 
   println()
-  println(s"summary: ${stranded.size} stranded by rename, ${disguised.size} disguised failures")
-  if stranded.nonEmpty || globalHits.nonEmpty then System.exit(1)
+  // A global RESERVED-word rename emits code that does not compile, so it fails. A global SOFT-keyword
+  // rename does compile and only renders in the wrong colour -- a real defect, but a typographic one
+  // whose remedy (pick another word, or de-style it in the .cls) is BR's call, so it reports.
+  val globalReserved = globalHits.filter((_, en) => reserved(en))
+  println(s"summary: ${stranded.size} stranded by rename, ${disguised.size} disguised failures, " +
+          s"${boundary.size} boundary keys, ${variants.size} whitespace-variant literals")
+  if stranded.nonEmpty || globalReserved.nonEmpty then System.exit(1)
