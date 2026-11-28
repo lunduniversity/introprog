@@ -1066,4 +1066,19 @@ object Overrides:
     // is masked out; key taken from the `clean:` line of scratch/unit-probe.scala, not from the .tex.
     "Variabeln får namnet 'bokstavlig val', bakåt-apostrofer  gör att man kan namnge variabler till annars otillåtna namn, t.ex. med mellanrum eller nyckelord i sig."
       -> "The variable gets the name 'literal val'; backticks make it possible to give variables otherwise disallowed names, e.g. with spaces or keywords in them.",
+
+    // The REPL echo in w05-classes-exercise.tex:827-828, inside a \begin{REPL} env:
+    //     scala> class Gurka(val vikt: Int)
+    //          | class Bil(val typ: String)
+    //     // defined class Gurka
+    //     // defined class Bil
+    // The declarations above render English -- `Gurka`/`Bil` are ratified in CodeGlossary.id, and
+    // renderCodeIds reaches code regions -- but renderCodeIds does NOT enter comments, so the two
+    // echo lines kept the Swedish class names and the transcript contradicted its own input.
+    // These belong in THIS pr and not with the chapter-5 prose batch: `defined class Gurka` has no
+    // åäö and no Swedish stopword, so `Code.swedishish` is false and no cache row can exist for it.
+    // Only the `alsoTranslate` gate added here reaches it. Added to the chapter-5 batch instead, the
+    // keys would have matched nothing and counted as two fresh override orphans.
+    "defined class Gurka" -> "defined class Cucumber",
+    "defined class Bil" -> "defined class Car",
   )
