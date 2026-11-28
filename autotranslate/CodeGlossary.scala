@@ -415,6 +415,15 @@ object CodeGlossary:
     "gott!" -> "good!",
     "ganska gott..." -> "quite good...",
     "mindre gott..." -> "not as good...",
+    // SwitchNoBreak.java:17 writes this one literal with a LEADING SPACE -- `println(" mindre
+    // gott...")` -- where its two siblings write it without. codeStr matches a whole literal exactly,
+    // so the entry above misses it and that line alone stayed Swedish in the built English pdf. Same
+    // reason the dice demo needs both `"GRATTIS! "` and `"GRATTIS!"` above.
+    // The space is carried into the English rather than removed from the Swedish: SwitchNoBreak is the
+    // fall-through demo, where all three branches print, and a space that might be there on purpose to
+    // mark that is not something a translation pass should quietly drop. Worth asking BR whether it is
+    // deliberate; if not, deleting it from the .java makes this entry unnecessary.
+    " mindre gott..." -> " not as good...",
     "Skyddad division!" -> "Protected division!",
     "Oskyddad division!" -> "Unprotected division!",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
