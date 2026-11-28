@@ -1559,4 +1559,18 @@ The same applies between all primitive types and their wrapper classes:""",
     // through `alsoTranslate = Translate.overrides.contains`, which Main.scala already passes for
     // mirrored .scala/.java. That gate is why this is an Overrides entry and not a cache fix.
     "namnkrock fixas med this" -> "name clash is fixed with this",
+
+    // 5.2.2 Task 3. `Punkt` is a CLASS NAME, and the model translated it in prose: "The class Point
+    // from the previous task". No `Point` exists at that point in the chapter -- the previous task
+    // declares `class Punkt`, and `case class Point` only arrives five tasks later -- so the cross
+    // reference dangles. Same defect as Kim Kodkunnig above: a proper noun translated in prose while
+    // the code keeps the Swedish spelling.
+    // PINNED TO `Punkt` DELIBERATELY, not renamed. The class cannot be renamed to `Point` yet: the quiz
+    // rows for this very task are pipe-delimited inline code (`\code|Punkt.x|`), which inlineCodeRe is
+    // still blind to until #1024 lands. Renaming the \begin{Code} block alone would leave the quiz
+    // asking about `Punkt.x` against a block declaring `Point`, and the student who pastes the block
+    // as instructed gets "Not found" instead of the answer the quiz gives. When #1024 and the
+    // `Punkt` -> `Point` glossary entry land together, this entry stays and its VALUE becomes `Point`.
+    "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
+      -> "The class Punkt in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
   )
