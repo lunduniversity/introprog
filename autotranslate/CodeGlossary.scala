@@ -8,6 +8,11 @@ object CodeGlossary:
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
     "vikt" -> "weight", "ärRutten" -> "isRotten", "rutten" -> "rotten",
+    // The REPL ECHO of the require above, `requirement failed: negativ vikt: -42`, is plain text in the
+    // code env -- neither comment nor literal -- so `vikt` -> `weight` already renames half of it and the
+    // English reads "requirement failed: negativ weight: -42". This completes the phrase. Scope-checked:
+    // every other `negativ` in the corpus is prose or sits inside a comment, neither of which `id` reaches.
+    "negativ" -> "negative",
     "slumpvikt" -> "randomWeight", "slumprutten" -> "randomRotten",
     "slumpgurka" -> "randomCucumber", "slumptomat" -> "randomTomato", "slumpgrönsak" -> "randomVegetable",
     "slumpbroccoli" -> "randomBroccoli", // exercise variant (w06): Broccoli stays (English), slump-prefix -> random
@@ -415,6 +420,12 @@ object CodeGlossary:
     // identifiers themselves -- a codeStr hit skips renameInterp.
     "Namn: $efternamn, $förnamn" -> "Name: $lastName, $firstName",
     "Namn:" -> "Name:",
+    // w05-classes-exercise Tasks 13-14, `require(vikt >= 0, "negativ vikt: " + vikt)`. Here and not in
+    // Overrides because the literal is NOT reachable from there: it has no åäö and no Swedish stopword,
+    // so Code.swedishish never offers it (no cache row exists for it either), and inline .tex code envs
+    // do not pass `alsoTranslate`. codeStr has no swedishish gate, which is exactly what this needs.
+    // NOTE the TRAILING SPACE, which is part of the literal and therefore part of the exact-match key.
+    "negativ vikt: " -> "negative weight: ",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
     // above. Both spellings are needed because codeStr matches a WHOLE literal exactly -- the dice loop
