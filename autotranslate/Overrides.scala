@@ -1514,4 +1514,14 @@ The same applies between all primitive types and their wrapper classes:""",
     // w02-programs-exercise-goals:5 had only the verb translated: "Kunna create the collections ...".
     """Kunna skapa samlingarna Range, Array och Vector med heltal och strängar."""
       -> """Be able to create the collections Range, Array and Vector with integers and strings.""",
+
+    // w01-intro-exercise:1765, 1773 -- `Kim Kodmagiker` is a PERSON, so the surname stays Swedish, as
+    // `Finkodare` does (dropped from #1032 for that reason) and as `Kodkunnig` now does. The model
+    // translated it into two English words, "Kim Code magician", in both units.
+    // TWO keys because `\\\code{Math.multiplyExact}` splits the first sentence: the unit ends at `att`.
+    // Both taken from scratch/unit-probe.scala's `clean:` line.
+    "Kim Kodmagiker tycker att"
+      -> "Kim Kodmagiker thinks that",
+    "Hjälp Kim Kodmagiker att lägga till fler operatorer på värden av typen \\code{Int}, som gör att det även går att använda \\code{Math.subtractExact} och \\code{Math.addExact} smidigt."
+      -> "Help Kim Kodmagiker add more operators to values of type \\code{Int}, so that \\code{Math.subtractExact} and \\code{Math.addExact} can also be used conveniently.",
   )
