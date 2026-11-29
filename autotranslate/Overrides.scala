@@ -1444,4 +1444,39 @@ The same applies between all primitive types and their wrapper classes:""",
     // reads as the neighbouring entries do rather than as the row's terser "Default argument."
     "Motsv. default-argument." -> "Corresponds to a default argument.",
     "Nyckelordet void liknar Unit i Scala, men" -> "The keyword void resembles Unit in Scala, but",
+
+    // ── course-admin jargon: obl., munta, tenta (2026-11-29, BR's review of the --all rows) ──────
+    // The model inverted meaning here: `obl.` (obligatorisk) became "optional", `munta` (muntligt
+    // prov) became "presentation" / "mistakes" / "mountain", `tenta` became "thesis". BR's terms:
+    // obl. = mandatory; munta = the oral exam (as in the entry for "Alla obl. labbar ska vara gk innan
+    // munta." above); tenta = the (optional) WRITTEN exam; extenta = a past exam.
+    // Keys copied from the `clean:` lines of scratch/unit-probe.scala, not from the .tex.
+    "Obligatorisk munta, valfri tenta" -> "Mandatory oral exam, optional written exam",
+    """Det är ok att redovisa projekt och göra munta tidigare i mån av plats. \\Men PLUGGA NOGA inför muntan!!! (Se nästa slajd.)"""
+      -> """It is OK to present your project and take the oral exam earlier if there is room. \\But STUDY HARD for the oral exam!!! (See the next slide.)""",
+    "Alla obl. labbar klara innan du muntar. OK munta under projektarbetet."
+      -> "All mandatory labs done before you take the oral exam. OK to take the oral exam during the project work.",
+    // the unit STARTS inside \Alert{...}, so the key and the value both carry the closing brace
+    """Alla obl. labbar måste vara godkända} innan du får göra  provet."""
+      -> """All mandatory labs must be approved} before you may take the oral exam.""",
+    """Gör klart och redovisa \Alert{alla} obl. labbar och projektet."""
+      -> """Complete and present \Alert{all} mandatory labs and the project.""",
+    "OK att göra munta medan du jobbar med projektet." -> "OK to take the oral exam while you work on the project.",
+    // these two units start inside \Emph{...} and end inside an unclosed \Alert{
+    """Utvärdering av programvarusystem}, obl. för D1, studerar detta \Alert{empiriskt"""
+      -> """Evaluation of Software Systems}, mandatory for D1, studies this \Alert{empirically""",
+    """Algoritmer, datastrukturer och komplexitet}, obl. för D2, studerar detta \Alert{analytiskt"""
+      -> """Algorithms, Data Structures and Complexity}, mandatory for D2, studies this \Alert{analytically""",
+    """. Om inte redan ingår bland obl. krav enl.~ \ref{lab:snak:table-reqt}."""
+      -> """. Unless already among the mandatory requirements in~ \ref{lab:snak:table-reqt}.""",
+    ". Om inte redan ingår bland obl. krav enl." -> ". Unless already among the mandatory requirements according to",
+    "Kontextparameter i snake-labben" -> "Context parameters in the snake lab",
+    "Läs om muntan i kompendiet." -> "Read about the oral exam in the compendium.",
+    """Gör minst en extenta som om det vore \Alert{skarpt läge}:"""
+      -> """Do at least one past exam as if it were \Alert{for real}:""",
+    "Tentaperiod januari: Valfri tentamen för överbetyg." -> "January exam period: optional written exam for a higher grade.",
+    // överskugga is used by BR both for name SHADOWING and member OVERRIDING; here it is overriding
+    // (lect-w10-override, the rules for M1 in a supertype and M2 in a subtype), not "shadowed".
+    """M2 får inte vara \code{private}. (En privat M1 ärvs inte alls, så den kan inte överskuggas.) Om M2 är \code{private[Y]} måste M1 vara \code{private[X]} där X är Y eller ligger inuti Y."""
+      -> """M2 may not be \code{private}. (A private M1 is not inherited at all, so it cannot be overridden.) If M2 is \code{private[Y]}, M1 must be \code{private[X]} where X is Y or lies inside Y.""",
   )
