@@ -725,7 +725,7 @@ object Overrides:
     "Algoritmexempel: N-FAKULTET"           -> "Algorithm example: N-FACTORIAL", // fakultet = factorial
     "Citationstecken (1/2)"                 -> "Quotation marks (1/2)",    // NOT punctuation
     "Citationstecken (2/2)"                 -> "Quotation marks (2/2)",
-    "Typjoker: varning för gränslösa typer" -> "Type wildcard: warning for unbounded types", // joker = wildcard
+    "Typjoker: gränslösa typer" -> "Type wildcard: unbounded types", // joker = wildcard
     // re-keyed 2026-10-27 (#1005): the w11 chapter was retitled in the plan update, so the old key
     // ("Varians och kontextparametrar") matched nothing and the heading shipped in Swedish.
     "Fördjupning: Varians, kontextparametrar, info om valfri tenta" ->
