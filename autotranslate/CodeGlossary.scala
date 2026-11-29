@@ -4,6 +4,14 @@ object CodeGlossary:
   // VEGO cluster — ratified 2026-06-30 (vegomatch.scala + vego1-4 + w06-patterns), compile-verified.
   // whole-identifier rename (token-exact). longest keys are fine; token replace is exact-match, not substring.
   val id: Map[String, String] = Map(
+    // The two lines the REPL echoes under `doThisTwice { println("good day") }`
+    // (w03-functions-exercise:651-652, same demo in old-objects-exercise-with-cslib). They are BARE
+    // text in the code env -- neither comment nor literal -- so only this map reaches them, while the
+    // literal they echo is reached by the paired `goddag` entry in codeStr. The value carries a space
+    // because this is printed OUTPUT, not an identifier: the same id+codeStr pairing as `krona`/`klave`,
+    // one map for the bare token a transcript echoes, the other for the quoted literal that produced it.
+    // Scope: `goddag` occurs nowhere else in the corpus as a code token.
+    "goddag" -> "good day",
     "Grönsak" -> "Vegetable", "grönsak" -> "vegetable", "Grönsaker" -> "Vegetables", "grönsaker" -> "vegetables",
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
@@ -419,6 +427,9 @@ object CodeGlossary:
     // The block passed to `doThisTwice` prints it, w03-functions-exercise:650. No cache row exists:
     // `goddag` has neither åäö nor a stopword, so `swedishish` never offered it. codeStr has no such
     // gate, which is why the literal is reachable here when a cache row could never have been made.
+    // PAIRED with the `goddag` entry in the `id` map: this one translates the literal the code prints,
+    // that one the two bare lines the REPL echoes back underneath it. Half of the pair alone leaves the
+    // transcript printing `good day` above output reading `goddag`, which is the #990/#1023 desync.
     "goddag" -> "good day",
     // `selleri` is GLOBAL rather than scoped, and the scoping was my mistake: the first version only
     // looked at *.tex and so missed compendium/examples/Switch.java and Match.scala, where
