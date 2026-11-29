@@ -347,6 +347,52 @@ object Latex:
       Matcher.quoteReplacement(fixed)
     )
 
+  /** ── Placeholder-adjacency repair (whitespace the MODEL invented around pure-markup spans) ────
+    * `\Emph{dynamiskt}` masks to `__C9____C10__dynamiskt__C11__` (`\Emph`, `{`, `}` are three spans).
+    * The model routinely loosens that into `__C9__ __C10__ dynamically __C11__`, which restores to
+    * `\Emph { dynamically }`. LaTeX swallows the space after a control word, but the two INSIDE the
+    * braces are typeset — a visible gap in the English that exists nowhere in the Swedish. Measured
+    * 2026-11-28 on the committed mirror: 379 such spans in compendium-en + slides-en against 26 in
+    * the sources, i.e. almost all of them are this artifact and not BR's own spacing.
+    *
+    * The repair is anchored on the SOURCE, never on a guess about how the English should look: for
+    * each placeholder index, record whether the masked Swedish had whitespace immediately before /
+    * after it, and drop English whitespace only where the Swedish had none. Three further guards keep
+    * it from ever changing meaning:
+    *   - only for spans that are PURE MARKUP — `{`, `}`, and bare control words. A span carrying text
+    *     (`\code{Int}`, `$x$`, `~`) is left alone, because there `__C3__-värdet` → `the __C3__ value`
+    *     is a legitimate reflow and gluing it would be wrong.
+    *   - spaces and tabs only, never a newline: paragraph and fragile-frame line structure must survive.
+    *   - per-occurrence, so a placeholder the model dropped, duplicated or reordered changes nothing
+    *     about how the others are treated.
+    * Note `restore` re-inserts a space after a control word glued to a letter, so even the control-word
+    * case cannot produce `\LaTeXdocuments`; for those this is cosmetic (it makes the mirror's markup
+    * match the source's), and the typeset fix is the brace case. */
+  private val bareCmd = raw"\\[A-Za-z]+\*?".r
+  private def inlineSpace(c: Char) = c == ' ' || c == '\t'
+
+  def realignPlaceholders(maskedSv: String, maskedEn: String, spans: IndexedSeq[String]): String =
+    val tightBefore, tightAfter = scala.collection.mutable.Map.empty[Int, Boolean]
+    for m <- Place.findAllMatchIn(maskedSv) do
+      val idx = m.group(1).toInt
+      tightBefore.getOrElseUpdate(idx, m.start > 0 && !maskedSv.charAt(m.start - 1).isWhitespace)
+      tightAfter .getOrElseUpdate(idx, m.end < maskedSv.length && !maskedSv.charAt(m.end).isWhitespace)
+    val out = StringBuilder()
+    var i = 0
+    for m <- Place.findAllMatchIn(maskedEn) if m.start >= i do
+      val idx = m.group(1).toInt
+      val span = if idx < spans.size then spans(idx) else ""
+      val dropBefore = span == "}" && tightBefore.getOrElse(idx, false)
+      val dropAfter  = (span == "{" || bareCmd.matches(span)) && tightAfter.getOrElse(idx, false)
+      var s = m.start
+      if dropBefore then while s > i && inlineSpace(maskedEn.charAt(s - 1)) do s -= 1
+      out ++= maskedEn.substring(i, s)
+      out ++= m.matched
+      i = m.end
+      if dropAfter then while i < maskedEn.length && inlineSpace(maskedEn.charAt(i)) do i += 1
+    out ++= maskedEn.substring(i)
+    out.toString
+
   /** ── Cache-key stability (placeholder normalization) ──────────────────────────────────────────
     * A unit's masked form embeds GLOBAL placeholder numbers (`__C57__`) assigned sequentially across the
     * whole file. Any upstream edit that adds/removes a placeholder (e.g. inserting an `\ifswedish` clamp)

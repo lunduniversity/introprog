@@ -606,7 +606,10 @@ object Translate:
           case Some((en, upto)) => overrideHits += 1; b.substring(0, lead) + en + b.substring(upto)
           case None     =>
             val willModel = captureSuggestions && sourceOf(core) == "model"
-            val en = translate(core)
+            // Drop whitespace the model invented around pure-markup placeholders (`\Emph { x }`), keyed
+            // on this unit's own masked Swedish — see Latex.realignPlaceholders. Applied AFTER the cache
+            // lookup, so it repairs the committed cache's existing entries without re-keying any of them.
+            val en = Latex.realignPlaceholders(core, translate(core), spans)
             if willModel then suggestions += (("tex", currentLabel, clean, Latex.restore(en, spans).trim))
             // TIER-2 RETRY: the exposed-emphasis translation fell back (still Swedish) on a unit WITH
             // inline emphasis → re-translate with emphasis collapsed to single placeholders (child-
