@@ -1044,4 +1044,25 @@ object Overrides:
     // unit-probe truncates its display, which would have produced a dead key that looked right.
     """Ta vara på det och prova dig fram genom att koda egna idéer -- det är kul när det funkar, men minst lika lärorikt är felsökning, buggrättande och alla misslyckade försök som, ibland efter hårt arbete vänds till lyckade lösningar och bestående lärdomar."""
       -> """Make the most of that and experiment by coding your own ideas -- it is fun when it works, but just as instructive are the debugging, the bug-fixing and all the failed attempts that, sometimes after hard work, turn into successful solutions and lasting insights.""",
+
+    // ── the progress log on page ii, the first table a student meets ───────────────────────────
+    // Two labels in compendium/prechapters/progress-forms.tex, each broken a different way, and both
+    // invisible to the gates because they are one word with no åäö.
+    //
+    // `Grund` had a cache row that rendered it "Bas" -- the model answered a Swedish word with another
+    // SWEDISH word, so the English table printed a column header no English reader can use. "Basic"
+    // matches enforceTerms, which already rewrites `grundtyp` to "basic" and never "primitive".
+    //
+    // `Namn:` had an IDENTITY row, sv == en (translate-cache.tsv:8248): a cache HIT that renders
+    // Swedish deterministically and shows up as neither a fallback nor an orphan -- the #983 class.
+    "Grund" -> "Basic",
+    "Namn:" -> "Name:",
+    // The bank-statement forms in w12-assignment-bank carry the same label, but NOT the same unit:
+    // each one opens inside \textbf, so the key is `Namn: \textbf{<name>` with an unbalanced brace
+    // and the name inside it. The bare `Namn:` entry above does not reach them -- checked, rather
+    // than assumed, after it turned out two of the five were already English for an unrelated reason.
+    // Keys from unit-probe; the personal names are left alone.
+    """Namn: \textbf{Adam Asson""" -> """Name: \textbf{Adam Asson""",
+    """Namn: \textbf{adam"""       -> """Name: \textbf{adam""",
+    """Namn: \textbf{erit"""       -> """Name: \textbf{erit""",
   )
