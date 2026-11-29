@@ -379,6 +379,23 @@ object Main:
       mirror(root, explicitTranslate || defaultCache, only, dryrun, retryFallbacks)
       if dumpOverrides || sweepFallbacks then writeOverrideSuggestions(root)
       reportOverrideCoverage(root, only.isEmpty)
+      // An \ifswedish range that ran to EOF over code environments is NEVER benign: those envs are
+      // silently skipped, so they are neither translated nor counted by any ratchet. Zero tolerance
+      // rather than a baseline -- unlike the debt ratchets beside it, there is no historical backlog
+      // here, and the usual cause is a fresh edit (most often a COMMENT that merely names the macro,
+      // since the scan is a plain indexOf that does not skip LaTeX comments). This already printed a
+      // warning; on 2026-11-29 that warning sat in a run log twice while a module's last 760 lines
+      // went untranslated, so printing is demonstrably not enough.
+      if Latex.unbalancedClampsWithCode.nonEmpty then
+        println()
+        println(s"[clamps] FAIL: ${Latex.unbalancedClampsWithCode.size} \\ifswedish range(s) run to end of " +
+                "file and swallow code environment(s) -- those envs are skipped, untranslated and ungated:")
+        for c <- Latex.unbalancedClampsWithCode.distinct do println(s"    $c")
+        println("  -> usually an unmatched \\fi, or a COMMENT naming \\ifswedish: the scan is a plain")
+        println("     indexOf and does not skip LaTeX comments, so a mention opens a bogus range and")
+        println("     matchFi then reads the next real clamp as a nested open.")
+        sys.error(s"[clamps] FAIL: ${Latex.unbalancedClampsWithCode.size} unbalanced \\ifswedish range(s) " +
+                  "swallowing code environments")
       if cacheOnly || defaultCache then // cache completeness is the CI invariant: every unit must resolve without a model
         enforceBaseline("cache-only", Translate.fallbacks, root / "autotranslate" / "cache-only-baseline.txt",
           hint = "new/changed Swedish prose is not in the cache yet -- run 'autotranslateProject/run --all' " +
