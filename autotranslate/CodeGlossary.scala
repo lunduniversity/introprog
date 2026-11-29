@@ -621,7 +621,8 @@ object CodeGlossary:
     //   lect-w08-dod-latex:  Från text kan vi nu referera till figur~\ref{fig:exempelbild}
     // which would become "är now den stolta" and "kan vi now referera", i.e. worse than leaving them.
     // In this file the only code-region occurrences are the three echoes.
-    "w04-objects-exercise" -> Map("uttryck" -> "expression", "nu" -> "now"),
+    // (`uttryck` and `nu` for this file are MERGED into the existing "w04-objects-exercise" entry
+    // further down -- a second entry for the same key would be silently discarded by the Map literal.)
     "old-objects-exercise-with-cslib" -> Map("uttryck" -> "expression"),
     "w01-intro-exercise" -> Map("uttryck" -> "expression"),
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
@@ -668,7 +669,12 @@ object CodeGlossary:
     // grep that matched a prefix.
     // `ord` (97 corpus-wide) and `meningar` (13) are ordinary words; here they are the counters in
     // `println(s"# ord : ${count.words(s)}")`. Merged into the existing entry for the same reason.
-    "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences", "funkar" -> "works"),
+    // `uttryck` and `nu` likewise: ONE entry per file, because a Map literal keeps the LAST duplicate
+    // key and silently drops the rest. `uttryck` is the "some expression" placeholder in
+    // `lazy val a = uttryck`; `nu` completes the `"nu!" -> "now!"` codeStr entry, whose three REPL
+    // echoes are bare output that only the id map reaches.
+    "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences",
+                                  "funkar" -> "works", "uttryck" -> "expression", "nu" -> "now"),
     "lect-w07-seq" -> Map("fyll" -> "fill"),
     "lect-wjava-body" -> Map("fyll" -> "fill"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
