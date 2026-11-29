@@ -402,6 +402,30 @@ object CodeGlossary:
     // the w05-classes slide agree with the one next door. Paired with the perFileId `najs` entry below:
     // the literal is printed by the code, and the REPL echoes it back BARE on the following line.
     "najs toString" -> "nice toString",
+    // TryCatch.java and the Scala listing in w06-patterns-exercise print these two, so they are the
+    // same parallel-example shape as the Match/Switch default branch in this PR. No cache row exists
+    // for either: neither has åäö nor a stopword, so swedishish never offered them. codeStr has no
+    // such gate, which is why a string literal is reachable where a comment in the same file is not.
+    // The gott family, which recurs across the whole match/switch teaching sequence: the Scala
+    // versions in lect-w06-matching (6.1.7) and the three Java copies in examples/match/ -- Switch,
+    // SwitchForgotBreak and SwitchNoBreak (J.1.12, J.1.14). These are the SHORT variant of the demo,
+    // bare "gott!" rather than "gurka är gott!", so the cache rows for the long form never reach them.
+    // Wording follows what the long form already renders -- "is good!" -- and "not as good..."
+    // matches the default branch unified earlier in this PR, so all four branches agree.
+    "gott!" -> "good!",
+    "ganska gott..." -> "quite good...",
+    "mindre gott..." -> "not as good...",
+    // SwitchNoBreak.java:17 writes this one literal with a LEADING SPACE -- `println(" mindre
+    // gott...")` -- where its two siblings write it without. codeStr matches a whole literal exactly,
+    // so the entry above misses it and that line alone stayed Swedish in the built English pdf. Same
+    // reason the dice demo needs both `"GRATTIS! "` and `"GRATTIS!"` above.
+    // The space is carried into the English rather than removed from the Swedish: SwitchNoBreak is the
+    // fall-through demo, where all three branches print, and a space that might be there on purpose to
+    // mark that is not something a translation pass should quietly drop. Worth asking BR whether it is
+    // deliberate; if not, deleting it from the .java makes this entry unnecessary.
+    " mindre gott..." -> " not as good...",
+    "Skyddad division!" -> "Protected division!",
+    "Oskyddad division!" -> "Unprotected division!",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
     "Muuuuuuu" -> "Mooooo", "Nöffnöff" -> "Oink", "Gnääääägg" -> "Neigh",
     // PERSON: the researcher's title value (Task 5 REPL: new Researcher(..., "Doktorand")) — BR-ratified 2026-07-21.
