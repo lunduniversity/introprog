@@ -1479,4 +1479,49 @@ The same applies between all primitive types and their wrapper classes:""",
     // (lect-w10-override, the rules for M1 in a supertype and M2 in a subtype), not "shadowed".
     """M2 får inte vara \code{private}. (En privat M1 ärvs inte alls, så den kan inte överskuggas.) Om M2 är \code{private[Y]} måste M1 vara \code{private[X]} där X är Y eller ligger inuti Y."""
       -> """M2 may not be \code{private}. (A private M1 is not inherited at all, so it cannot be overridden.) If M2 is \code{private[Y]}, M1 must be \code{private[X]} where X is Y or lies inside Y.""",
+
+    // ── lect-w03-functions: sentences translated ONLY inside their emphasis ────────────────────
+    // A recognisable failure, and the same one that hit the w05 primärkonstruktor slide: a unit dense
+    // with inline \Alert{}/\Emph{} falls back, but the emphasis children are translated on their own,
+    // so the slide prints a SWEDISH sentence with English words in the highlighted spots --
+    //   "Om en funktion \Emph{declared} \Alert{with} tom parameterlista så \emph{shall} den ..."
+    // It reads as a typesetting accident rather than as missing translation, and no gate sees it: the
+    // unit is a fallback, which the ratchet counts but never names, and the result is not an orphan.
+    // English supplied by Hans from the built pdf; the emphasis structure is preserved span for span.
+    """Namngivna argument går fint att \Alert{kombinera} med defaultargument."""
+      -> """Named arguments can be easily \Alert{combined} with default arguments.""",
+    """Om en funktion \Emph{deklareras} \Alert{med} tom parameterlista \code{()} så \emph{ska} den \Emph{anropas} \Alert{med} tom parameterlista."""
+      -> """If a function is \Emph{declared} \Alert{with} an empty parameter list \code{()} then it \emph{must} be \Emph{called} \Alert{with} an empty parameter list.""",
+    """En äkta funktion har \Alert{inga sidoeffekter}, t.ex. utskrift, skriva/läsa filer,  eller uppdateringar av variabler \Alert{synliga utanför} funktionen."""
+      -> """A pure function has \Alert{no side effects}, e.g. printing, writing/reading files,  or updates of variables \Alert{visible outside} the function.""",
+    // "pure", not "true": the slide two bullets above this one glosses the term itself as
+    // \Emph{äkta} \Eng{pure}, and the mirror says "pure function" in nine other places. The first
+    // version of this entry said "true function" and so contradicted its own slide.
+    // NB `äkta` carries a second sense in w03 that is NOT purity -- `äkta värden` below means
+    // functions are first-class VALUES -- so the two are deliberately rendered differently.
+    """Funktioner är \emph{äkta värden} i Scala%\footnote{I likhet med t.ex. Javascript, men till skillnad från t.ex. Java.}
+. Det betyder att variabler kan ha funktioner som värden och funktionsvärden kan vara argument till funktioner som har funktionsparametrar."""
+      -> """Functions are \emph{actual values} in Scala%\footnote{Like e.g. Javascript, but unlike e.g. Java.}
+. This means that variables can have functions as values and function values can be arguments to functions that have function parameters.""",
+
+    // ── chapter 2, the same emphasis-only failure in two more places ───────────────────────────
+    // lect-w02-codestruct:125 printed "stores data in variables, so-called \Emph{attributet}" -- the
+    // sentence translated and the emphasised word did not, the mirror image of the w03 slides above.
+    // ⚠ brace-unbalanced BY DESIGN: the unit ENDS inside \Emph{...}, so the key has no closing brace
+    // and the value must not add one.
+    """sparar data i variabler, s.k. \Emph{attribut"""
+      -> """stores data in variables, so-called \Emph{attributes""",
+    // w02-programs-exercise-goals:5 had only the verb translated: "Kunna create the collections ...".
+    """Kunna skapa samlingarna Range, Array och Vector med heltal och strängar."""
+      -> """Be able to create the collections Range, Array and Vector with integers and strings.""",
+
+    // w01-intro-exercise:1765, 1773 -- `Kim Kodmagiker` is a PERSON, so the surname stays Swedish, as
+    // `Finkodare` does (dropped from #1032 for that reason) and as `Kodkunnig` now does. The model
+    // translated it into two English words, "Kim Code magician", in both units.
+    // TWO keys because `\\\code{Math.multiplyExact}` splits the first sentence: the unit ends at `att`.
+    // Both taken from scratch/unit-probe.scala's `clean:` line.
+    "Kim Kodmagiker tycker att"
+      -> "Kim Kodmagiker thinks that",
+    "Hjälp Kim Kodmagiker att lägga till fler operatorer på värden av typen \\code{Int}, som gör att det även går att använda \\code{Math.subtractExact} och \\code{Math.addExact} smidigt."
+      -> "Help Kim Kodmagiker add more operators to values of type \\code{Int}, so that \\code{Math.subtractExact} and \\code{Math.addExact} can also be used conveniently.",
   )
