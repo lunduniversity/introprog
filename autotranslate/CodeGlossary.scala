@@ -446,6 +446,14 @@ object CodeGlossary:
     "\\nFelgissningar: " -> "\\nIncorrect guesses: ",
     "Felgissningar: " -> "Incorrect guesses: ",
     "\\nFelgissningar: $bad\\t" -> "\\nIncorrect guesses: $bad\\t",
+    // w04-objects-exercise's lazy-val demo prints this, and the REPL comments beside it ALREADY say
+    // "now!" (lines 313 and 324: `// first when we use zzz "now!" is written`) because a comment is
+    // swedishish-gated text the cache could reach, while the literal is not. So the page documents
+    // output the code does not produce. One entry fixes both the four `println("nu!")` sites and the
+    // three prose references `\code{"nu!"}`, since renderCodeIds treats inline \code as a code region
+    // and codeStr matches the whole literal inside it. Only occurrences are this demo, in
+    // w04-objects-exercise and its old- twin.
+    "nu!" -> "now!",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
     // above. Both spellings are needed because codeStr matches a WHOLE literal exactly -- the dice loop
@@ -585,6 +593,27 @@ object CodeGlossary:
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
     "lect-w05-classes" -> Map("najs" -> "nice"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
+    // `uttryck` as a PLACEHOLDER meaning "some expression" -- `var name = uttryck`,
+    // `lazy val a = uttryck` -- reads Swedish inside otherwise English code. Scoped to three files,
+    // and the scoping is the whole point of this entry.
+    //
+    // A global entry would be a PARTIAL fix in two ways the id map cannot help, because it matches
+    // whole tokens:
+    //   - `uttryck1`, `uttryck2`, `uttryckN` (lect-w02-codestruct:802, lect-w07-seq:362) would keep
+    //     their Swedish beside a renamed bare `uttryck`.
+    //   - the prose leaks ("Scalas match-uttryck är extra kraftfulla", "O-notationen uttrycker ...")
+    //     are prose, which the id map never enters; they need their own overrides.
+    // Worse, `lect-w03-functions` contains BOTH `f(uttryck)` in a code region AND the syntax template
+    // `\code{def} funktionsnamn(parameterdeklarationer): returtyp = uttryck`, which is PROSE (only
+    // `def` is marked up) and so is out of this map's reach. Renaming one and not the other would
+    // introduce a disagreement inside a single deck. That whole template family -- funktionsnamn,
+    // parameterdeklarationer, returtyp, uttryck, uttryck1..N -- is the open question on #1017 and
+    // should be settled in one go, so the two slide decks are deliberately NOT listed here.
+    // Census behind this: 386 occurrences of uttryck/uttrycket/uttrycken/uttrycks across 57 files,
+    // of which 17 are in code regions, measured by applying renderCodeIds with a marker value.
+    "w04-objects-exercise" -> Map("uttryck" -> "expression"),
+    "old-objects-exercise-with-cslib" -> Map("uttryck" -> "expression"),
+    "w01-intro-exercise" -> Map("uttryck" -> "expression"),
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
     // `\code|bakgrund2(grön,gul)|` beside its English twin `\code|setBackgroundV(green, yellow)|`, and a
