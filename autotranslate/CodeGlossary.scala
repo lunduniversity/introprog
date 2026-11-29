@@ -415,6 +415,37 @@ object CodeGlossary:
     // identifiers themselves -- a codeStr hit skips renameInterp.
     "Namn: $efternamn, $förnamn" -> "Name: $lastName, $firstName",
     "Namn:" -> "Name:",
+    // ── the Sten-Sax-Påse game and its solutions (w02-programs-exercise, echoed in w04, w07) ──
+    // The English build renders this cluster HALF translated and one word wrong. `Påse` and `Ingen`
+    // have åäö or are stopwords, so Code.swedishish offered them and the cache answered; `Sten`,
+    // `Sax`, `Datorn` and `Du` have neither, were never offered, and stayed Swedish. The result is
+    // `choices(user) == "Sten" && choices(computer) == "Baggage"`.
+    //
+    // `Påse` is the paper of rock-paper-scissors, not luggage: the cache row `Påse -> Baggage`
+    // (translate-code-cache.tsv:587) translated the everyday word out of context. That row is deleted
+    // in this change, because with a codeStr entry the literal is rewritten before Code.translate ever
+    // sees it, so the row is unreachable -- and a wrong row left lying about is a landmine.
+    //
+    // The English is NOT invented here. BR's own doc comment two lines above the function already
+    // renders `/** Should return "You", "Computer", or "None" */`, so the code is simply made to agree
+    // with the comment that documents it. Choosing "The computer" would have desynced them again.
+    //
+    // codeStr matches a WHOLE literal, so these reach the game's strings and nothing else: every
+    // whole-literal `Datorn`, `Du` and `Ingen` in the corpus is in this one file, and all nine
+    // `Sten`/`Påse`/`Sax` are this same game in w02, w04, w07 and old-objects. NB `Ingen` also exists
+    // in the `id` map as the MAYBE cluster's case name (-> `Empty`); different map, different thing,
+    // and they cannot collide because `id` never enters a string literal.
+    "Sten" -> "Rock", "Påse" -> "Paper", "Sax" -> "Scissors",
+    "Datorn" -> "Computer", "Du" -> "You", "Ingen" -> "None",
+    // The hangman examples' score line (compendium/examples/scalajava/). `Felgissningar` has no åäö
+    // and is not a stopword, so Code.swedishish never offered it and no cache row exists; these are
+    // string literals, which is codeStr's case. THREE entries for one phrase because codeStr matches a
+    // whole literal and the three programs write it three ways -- Hangman.java with a leading \n,
+    // hangman1.scala without, hangman2.scala as an interpolated string carrying $bad and \t. The
+    // interpolated value must respell its own `$bad`, since a codeStr hit skips renameInterp.
+    "\\nFelgissningar: " -> "\\nIncorrect guesses: ",
+    "Felgissningar: " -> "Incorrect guesses: ",
+    "\\nFelgissningar: $bad\\t" -> "\\nIncorrect guesses: $bad\\t",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
     // above. Both spellings are needed because codeStr matches a WHOLE literal exactly -- the dice loop
