@@ -1429,4 +1429,7 @@ The same applies between all primitive types and their wrapper classes:""",
     // post-fix text from unit-probe; it ends mid-sentence because the unit splits at the next \texttt.
     """Kompilera ditt program med \texttt{scala compile .} och leta efter filer som slutar på \texttt{.class} i underkataloger till"""
       -> """Compile your program with \texttt{scala compile .} and look for files ending in \texttt{.class} in subdirectories of""",
+
+    // ── lect-wjava-body: two comments inside \begin{Code} ─────────────────────────────────────
+    """* Tar reda på elementet på plats index""" -> """* Finds the element at position index""",
   )
