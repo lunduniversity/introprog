@@ -611,7 +611,17 @@ object CodeGlossary:
     // should be settled in one go, so the two slide decks are deliberately NOT listed here.
     // Census behind this: 386 occurrences of uttryck/uttrycket/uttrycken/uttrycks across 57 files,
     // of which 17 are in code regions, measured by applying renderCodeIds with a marker value.
-    "w04-objects-exercise" -> Map("uttryck" -> "expression"),
+    // `nu` joins the same scope as `uttryck` because the `"nu!" -> "now!"` codeStr entry fixes only
+    // half of that demo: the three REPL ECHO lines are bare `nu!` on a line of their own, printed
+    // output rather than a literal, so codeStr cannot see them and only the id map can. Verified in the
+    // built pdf, where the literals read "now!" and the echoes underneath still read "nu!".
+    // SCOPED, and the census says why: a global `nu` would rewrite eight code-region lines, and two of
+    // them are Swedish PROSE that happens to sit in a code env --
+    //   old-lthopoly:        Grattis, Valthor är nu den stolta ägaren av V-Huset
+    //   lect-w08-dod-latex:  Från text kan vi nu referera till figur~\ref{fig:exempelbild}
+    // which would become "är now den stolta" and "kan vi now referera", i.e. worse than leaving them.
+    // In this file the only code-region occurrences are the three echoes.
+    "w04-objects-exercise" -> Map("uttryck" -> "expression", "nu" -> "now"),
     "old-objects-exercise-with-cslib" -> Map("uttryck" -> "expression"),
     "w01-intro-exercise" -> Map("uttryck" -> "expression"),
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
