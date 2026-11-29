@@ -1565,12 +1565,12 @@ The same applies between all primitive types and their wrapper classes:""",
     // declares `class Punkt`, and `case class Point` only arrives five tasks later -- so the cross
     // reference dangles. Same defect as Kim Kodkunnig above: a proper noun translated in prose while
     // the code keeps the Swedish spelling.
-    // PINNED TO `Punkt` DELIBERATELY, not renamed. The class cannot be renamed to `Point` yet: the quiz
-    // rows for this very task are pipe-delimited inline code (`\code|Punkt.x|`), which inlineCodeRe is
-    // still blind to until #1024 lands. Renaming the \begin{Code} block alone would leave the quiz
-    // asking about `Punkt.x` against a block declaring `Point`, and the student who pastes the block
-    // as instructed gets "Not found" instead of the answer the quiz gives. When #1024 and the
-    // `Punkt` -> `Point` glossary entry land together, this entry stays and its VALUE becomes `Point`.
+    // The entry still exists because the model translating a class name in prose is a defect whichever
+    // spelling is right -- an untracked rendering drifts again the next time the cache is refreshed.
+    // Its VALUE is now `Point`, matching the `Punkt` -> `Point` glossary entry that this pr adds now
+    // that #1024 has landed and the pipe-delimited quiz rows (`\code|Punkt.x|`) are reachable. The two
+    // MUST move together: a renamed class under prose still saying `Punkt`, or the reverse, is the same
+    // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
-      -> "The class Punkt in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+      -> "The class Point in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
   )

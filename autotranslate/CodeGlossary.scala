@@ -7,6 +7,19 @@ object CodeGlossary:
     "Grönsak" -> "Vegetable", "grönsak" -> "vegetable", "Grönsaker" -> "Vegetables", "grönsaker" -> "vegetables",
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
+    // w05-classes-exercise task 2's class/instance quiz. These were HELD until #1024 widened
+    // inlineCodeRe to the pipe form, because the quiz rows are `\code|Punkt.x|`: renaming the
+    // \begin{Code} block alone would have left the quiz asking about `Punkt.x` against a block
+    // declaring `Point`, and a student pasting the block as instructed would get "Not found" where
+    // the quiz gives "value is not a member of object". #1024 has landed, so both halves move together.
+    // Length-preserving on purpose -- Punkt/Point are both 5 chars and Singelpunkt/SinglePoint both
+    // 11 -- so the quiz table's hand-aligned column padding (`\code|Punkt.x    |`) still lines up.
+    // Census with renderCodeIds and a marker value: 31 code-region lines for `Punkt`, 8 for
+    // `Singelpunkt`. Every one outside w05-classes-exercise, its old- twin and the two generated quiz
+    // files is a `%`-commented REPL transcript in w09-setmap-exercise -- 0 live lines there.
+    // Only `Punkt` is added: `Singelpunkt -> SinglePoint` was already ratified further down, and it
+    // simply had nothing to act on until #1024 made the pipe-delimited quiz rows reachable.
+    "Punkt" -> "Point",
     "vikt" -> "weight", "ärRutten" -> "isRotten", "rutten" -> "rotten",
     // The REPL ECHO of the require above, `requirement failed: negativ vikt: -42`, is plain text in the
     // code env -- neither comment nor literal -- so `vikt` -> `weight` already renames half of it and the
