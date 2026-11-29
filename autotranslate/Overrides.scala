@@ -1541,4 +1541,42 @@ The same applies between all primitive types and their wrapper classes:""",
       -> "In the oral practice each week you show a lab assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts. If there is something you find particularly hard, you get help at a help session to make a plan for which exercises you need to practise more.",
     """I \textbf{muntaträningen} för varje vecka ingår att i dialog med handledare visa att du självständigt med papper och penna kan skriva kod, t.ex. med en funktion eller algoritm, som illustrerar veckans grundläggande koncept."""
       -> """In the \textbf{oral practice} each week you show a lab assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts.""",
+
+    // ── överskugga by context: member OVERRIDING vs name SHADOWING (2026-11-29) ────────────────
+    // BR uses överskugga for both. The model mostly got overriding right, but rendered it as
+    // "overshadow" or "overload" around equals/hashCode/run, called the overriding rules "shadowing
+    // rules", and INVERTED the Any comment ("får överskuggas" = may be overridden, it said "should not
+    // be overshadowed"). Name shadowing (w02 local names) is "shadow", not "overshadow". The w04
+    // Mullvad/Mask shadowing units are left to Hans's open mullvad PRs, which rework that text.
+    """Du kan i dina egna klasser överskugga \code{equals} med en din egna definition av vad likhet ska innebära."""
+      -> """You can override \code{equals} in your own classes with your own definition of what equality should mean.""",
+    // "också om" = "also if"; the model said "even if"
+    """Du \Alert{måste} alltid överskugga \code{hashCode} också om du överskuggar \code{equals} annars funkar inte gurksamlingar (lång story ...)"""
+      -> """You \Alert{must} always override \code{hashCode} too if you override \code{equals}, otherwise collections of cucumbers do not work (long story ...)""",
+    "Om du överskuggar equals vill du nog börja med" -> "If you override equals, you probably want to start with",
+    "När man konstruerar ett objektorienterat språk gäller det att man definierar sunda överskuggningsregler vid arv. Detta är förvånansvärt knepigt."
+      -> "When designing an object-oriented language, it is important to define sound overriding rules for inheritance. This is surprisingly tricky.",
+    "metoder som får överskuggas" -> "methods that may be overridden", // code comment in lect-w06-matching
+    "Överskugga equals vid arv." -> "Override equals with inheritance.",
+    "Känna till reglerna som gäller vid överskuggning av olika sorters medlemmar."
+      -> "Know the rules that apply when overriding different kinds of members.",
+    """Vill man att tråden ska göra något vettigt får man överskugga \code{run} med det man vill ska göras."""
+      -> """If you want the thread to do something useful, you override \code{run} with what you want done.""",
+    """Om man överskuggar den befintliga metoden \code{equals} så kommer metoden \code{==} att fungera annorlunda."""
+      -> """If you override the existing method \code{equals}, the method \code{==} will behave differently.""",
+    """Till exempel måste man även överskugga en metod vid namn \code{hashCode} om man överskuggar \code{equals}, eftersom dessa båda används gemensamt av effektivitetsskäl för att skapa den interna lagringen av objekten i vissa samlingar."""
+      -> """For example, you must also override a method named \code{hashCode} if you override \code{equals}, since the two are used together, for efficiency, to build the internal storage of the objects in some collections.""",
+    """Hur märker man ovan att den överskuggade \code{equals} medför att \code{==} nu ger innehållslikhet?"""
+      -> """How can you tell above that the overridden \code{equals} makes \code{==} test structural equality?""",
+    """I uppgift \ref{task:equals:Complex} får du prova på att följa det fullständiga receptet i 8 steg för att överskugga en \code{equals} enligt konstens alla regler."""
+      -> """In task \ref{task:equals:Complex} you get to try following the complete 8-step recipe for overriding \code{equals} by the book.""",
+    // the model said "You need to override \code{override}"
+    """Det krävs \code{override} om du vill ge en ärvd medlem en \emph{annan} implementation i subtypen, om denna medlemmen redan \emph{har} en implementation i supertypen."""
+      -> """You need \code{override} if you want to give an inherited member a \emph{different} implementation in the subtype, when that member already \emph{has} an implementation in the supertype.""",
+    // this solution text stayed entirely Swedish in the English edition
+    """I de första 3 raderna sker samma som i deluppgift \textit{a}. När nu dessa jämförelser görs mellan \ifswedish\code{Gurka}\else\code{Cucumber}\fi-objekten så överskuggas \code{Any.equals} av den \code{equals} som är specificerad för just \ifswedish\code{Gurka}\else\code{Cucumber}\fi. Eftersom båda objekten \code{g1} jämförs med också är av typen \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} så matchar den med \ifswedish\code{case that: Gurka}\else\code{case that: Cucumber}\fi. Denna i sin tur jämför vikterna hos de båda gurkorna och returnerar en \code{Boolean} huruvida de är lika eller inte, vilket de i båda fallen är."""
+      -> """In the first 3 lines the same happens as in subtask \textit{a}. When these comparisons are now made between the \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} objects, \code{Any.equals} is overridden by the \code{equals} specified for \ifswedish\code{Gurka}\else\code{Cucumber}\fi. Since both objects that \code{g1} is compared with are also of type \ifswedish\code{Gurka}\else\code{Cucumber}\fi{}, it matches \ifswedish\code{case that: Gurka}\else\code{case that: Cucumber}\fi. This in turn compares the weights of the two cucumbers and returns a \code{Boolean} telling whether they are equal or not, which they are in both cases.""",
+    // name SHADOWING, not overriding
+    """Lokala namn \Alert{överskuggar} namn i yttre block om samma."""
+      -> """Local names \Alert{shadow} names in outer blocks with the same name.""",
   )
