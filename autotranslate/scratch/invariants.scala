@@ -47,7 +47,7 @@
   *
   * Exit 0 = clean, exit 1 = a FAILING invariant, exit 2 = the selftest itself broke. Needs no model,
   * no backend and no built pdf; it reads the committed sources and caches, so it is safe in CI and
-  * takes seconds. Add it beside the other ratchets in .github/workflows/main.yml.
+  * takes seconds. It is a scratch tool for now, not wired into CI.
   *
   * WHAT FAILS THE RUN, and what only reports:
   *   FAILS   I4 stranded-by-rename  -- an active regression: correct English under a dead key
