@@ -41,7 +41,14 @@
         .find(i => raw.take(i).count(_ == '"') % 2 == 0).fold(raw)(raw.take)
       sectionRe.findFirstMatchIn(line).foreach { m => section = m.group(1); scope = "" }
       for m <- entryRe.findAllMatchIn(line) do
-        if m.group(2) != null then { scope = m.group(1); depth = open + line.take(m.start).count(_ == '(') - line.take(m.start).count(_ == ')') }
+        // A scope-opening key is itself a key of the OUTER map, so record it too. Without this a
+        // repeated `"w04-objects-exercise" -> Map(...)` went unreported whenever the two entries'
+        // inner keys were disjoint -- and that is the WORSE case: the Map literal discards the whole
+        // second entry rather than one pair, so every rename in it silently does nothing. Found when
+        // an entry added that way left `nu!` in the built pdf while this tool reported 0.
+        if m.group(2) != null then
+          hits += ((section, m.group(1), n + 1))
+          scope = m.group(1); depth = open + line.take(m.start).count(_ == '(') - line.take(m.start).count(_ == ')')
         else hits += ((s"$section${if scope.isEmpty then "" else s"/$scope"}", m.group(1), n + 1))
       open += line.count(_ == '(') - line.count(_ == ')')
       if scope.nonEmpty && open <= depth then scope = ""

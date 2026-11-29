@@ -20,6 +20,17 @@ jobs:
       - name: Compile gate for mirror example translation
         run: scala-cli run autotranslate/scratch/verify-mirror-examples.scala -- .
         shell: bash
+      # A duplicate key in a Map literal is NOT a compile error: Scala keeps the LAST pair and discards
+      # the earlier one in silence. So a second entry for a key that already exists reads as a fix,
+      # compiles, and does nothing -- and no other gate can see it, because the key SET is unchanged,
+      # so the override-orphan count cannot move, and the discarded renames are usually of words with
+      # no åäö, so the Swedish percentage cannot move either. Both halves of that happened in one day:
+      # `"alternativ" -> "selection"` was silently replaced by a later duplicate, and a second
+      # `"w04-objects-exercise" -> Map(...)` discarded a whole scope entry so a fix reached the built
+      # pdf doing nothing. Runs from source in seconds, same shape as the compile gate above.
+      - name: No duplicate keys in the glossary maps
+        run: scala-cli run autotranslate/scratch/dup-keys.scala -- autotranslate/Overrides.scala autotranslate/CodeGlossary.scala
+        shell: bash
 
   # The English mirror must be fully reconstructible from the COMMITTED translate-cache.tsv with NO
   # model backend -- that is what lets a cloner (and this runner) regenerate compendium-en/ offline.
