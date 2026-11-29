@@ -1479,4 +1479,66 @@ The same applies between all primitive types and their wrapper classes:""",
     // (lect-w10-override, the rules for M1 in a supertype and M2 in a subtype), not "shadowed".
     """M2 får inte vara \code{private}. (En privat M1 ärvs inte alls, så den kan inte överskuggas.) Om M2 är \code{private[Y]} måste M1 vara \code{private[X]} där X är Y eller ligger inuti Y."""
       -> """M2 may not be \code{private}. (A private M1 is not inherited at all, so it cannot be overridden.) If M2 is \code{private[Y]}, M1 must be \code{private[X]} where X is Y or lies inside Y.""",
+
+    // ── course-admin jargon, second sweep: the live units the first batch did not reach ─────────
+    // Found by pairing every live sv line containing munta/tenta/extenta/obligatorisk with the same
+    // line in the regenerated en mirror. Model renderings fixed here: "Mount" (munta), "Extend it"
+    // (extenta), "verbal presentation", "sample in spoken word" (stickprov i muntabot), "Optional
+    // registration" and "\textbf{Optional}. The labs are mandatory" (obligatorisk), "bonus points",
+    // "cheat sheet" (snabbreferensen), "not for advanced courses" (överkurs), and Mon-Thu for ons-tors.
+    // muntaträning is "oral practice" throughout, as in the three entries further up; resurstid is a
+    // "help session", as in the resurtider entry further up. Keys from scratch/unit-probe.scala.
+    "Obligatorisk muntaträning w04" -> "Mandatory oral practice w04",
+    "Obligatorisk muntaträning w08--w10" -> "Mandatory oral practice w08--w10",
+    "Denna vecka är det obligatoriskt att göra muntaträning" -> "This week oral practice is mandatory",
+    "Verifiera att du förstått med stickprov i muntabot:" -> "Verify your understanding with spot checks in muntabot:",
+    """Redovisning av din muntaträning \Alert{på resurstid}:"""
+      -> """Present your oral practice \Alert{at a help session}:""",
+    "Någon gång på resurstid vecka w08--w10 ska du göra minst en muntaträning på samma sätt som i lp1:"
+      -> "At a help session some time in weeks w08--w10 you must do at least one oral practice, in the same way as in study period 1:",
+    "Om du redovisar muntaträning i läsvecka N ska redovisningen omfatta minst till och med läsvecka N-1"
+      -> "If you present oral practice in week N, it must cover at least up to and including week N-1",
+    // the unit starts inside \Alert{...}; the model left it half Swedish
+    """Obligatorisk} närvaro på alla \Alert{labbtider} tills alla obligatoriska moment är avklarade!"""
+      -> """Mandatory} attendance at all \Alert{lab sessions} until all mandatory parts are completed!""",
+    """Obligatorisk} \textbf{Muntaträning} ska vara genomförd senast denna vecka."""
+      -> """Mandatory} \textbf{oral practice} must be completed by this week at the latest.""",
+    """Med anledning av AI-genombrottet vintern 2026: Ökat fokus på din \Emph{individuella förmåga} och \Alert{kontinuerlig verifiering} av din utveckling. ''Muntaträning'' (erbjuds varje vecka, formell uppföljn. w04, w08)"""
+      -> """Due to the AI breakthrough in winter 2026: increased focus on your \Emph{individual ability} and \Alert{continuous verification} of your progress. ''Oral practice'' (offered every week, formal follow-up w04, w08)""",
+    """W14: Munta \hfill På schematider endast ons-tors."""
+      -> """W14: Oral exam \hfill At scheduled times, Wed--Thu only.""",
+    "Du ber handledare att få göra muntligt prov på samma sätt som du tidigare bett om att få redovisa labbar. Munta sker på plats i datorsal."
+      -> "You ask a lab assistant to take the oral exam, in the same way as you previously asked to present labs. The oral exam takes place on site in the computer lab.",
+    "Gör den valfria tentan!" -> "Take the optional written exam!",
+    """Alla} som kan \& vill uppmuntras göra den valfria tentan!"""
+      -> """Everyone} who can \& wants to is encouraged to take the optional written exam!""",
+    "Tentan liknar de extentor som finns på kurshemsidan." -> "The exam is similar to the past exams on the course web page.",
+    "Tentan är på plats och skrivs med papper och penna." -> "The exam is held on site and written with pen and paper.",
+    """Läs igenom \Alert{hela} tentan först.""" -> """Read through the \Alert{whole} exam first.""",
+    "Du måste träna mycket på denna del i förväg för att ha god chans att plocka många poäng, se extentor."
+      -> "You must practise this part a lot in advance to have a good chance of scoring many points, see the past exams.",
+    """Ny examination} från 2021: muntligt prov + valfri tenta"""
+      -> """New examination} from 2021: oral exam + optional written exam""",
+    """Tentamen}: Valfri för överbetyg.""" -> """Written exam}: Optional, for a higher grade.""",
+    "Du måste vara godkänd på alla obligaotriska moment för att få tenta." -> "You must have passed all mandatory parts to take the exam.",
+    "Du måste vara godkänd på obligatoriska moment för att få tentera." -> "You must have passed the mandatory parts to take the exam.",
+    "Tentan görs med papper, penna och snabbreferensen som enda hjälpmedel."
+      -> "The exam is written with pen and paper, with the quick reference as the only aid.",
+    """Därför ska du visa dina kodkunskaper på munta och tenta med \Alert{penna och papper}."""
+      -> """Therefore you show your coding skills in the oral exam and the written exam with \Alert{pen and paper}.""",
+    "Gör en extenta." -> "Do a past exam.",
+    // the splitter ends a unit at the abbreviation "enl.", so this sentence arrives as two units
+    "Anmälan enl." -> "Register according to",
+    "LTH:s normala rutiner." -> "LTH's normal procedures.",
+    "OBS!" -> "NOTE!", // the model said "WARNING!"
+    """Obligatorisk anmälan} i LTH:s ordinarie tentasystem."""
+      -> """Mandatory registration} in LTH's regular exam system.""",
+    """Obligatorium}. Laborationerna är obligatoriska och en viktig del av kursens examination."""
+      -> """Mandatory}. The labs are mandatory and an important part of the course examination.""",
+    "Denna symbol visar att uppgiften är allmänbildande, men överkurs och kommer ej på tentamen."
+      -> "This symbol shows that the exercise is good general knowledge, but beyond the course, and will not be on the exam.",
+    "I muntaträningen för varje vecka ingår att i dialog med handledare visa att du självständigt med papper och penna kan skriva kod, t.ex. med en funktion eller algoritm, som illustrerar veckans grundläggande koncept. Om det år något du tycker är speciellt svårt så får du hjälp på resurtid att göra en plan för vilka övningar du behöver träna mer på."
+      -> "In the oral practice each week you show a lab assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts. If there is something you find particularly hard, you get help at a help session to make a plan for which exercises you need to practise more.",
+    """I \textbf{muntaträningen} för varje vecka ingår att i dialog med handledare visa att du självständigt med papper och penna kan skriva kod, t.ex. med en funktion eller algoritm, som illustrerar veckans grundläggande koncept."""
+      -> """In the \textbf{oral practice} each week you show a lab assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts.""",
   )
