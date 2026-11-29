@@ -1432,4 +1432,16 @@ The same applies between all primitive types and their wrapper classes:""",
 
     // ── lect-wjava-body: two comments inside \begin{Code} ─────────────────────────────────────
     """* Tar reda på elementet på plats index""" -> """* Finds the element at position index""",
+    // JMutablePoint3D.java:14 and :33, found by reading the solutions appendix. Same dead-row shape as
+    // the entries above, with one extra twist worth recording: BOTH already HAVE code-cache rows
+    //   565  Motsv. default-argument.                    -> Default argument.
+    //   567  Nyckelordet void liknar Unit i Scala, men   -> The keyword void resembles Unit in Scala, but
+    // and both still print Swedish, because `Code.swedishish` is false for each (no åäö, no stopword)
+    // so `Code.piece` never offers the comment and the row is never consulted. A cache row is not
+    // evidence that a string is reachable -- these rows predate the current gate and have been dead
+    // ever since. The English below is taken FROM those rows rather than rewritten, so the cache and
+    // the override agree if the gate ever changes; `Motsv.` is an abbreviation of `motsvarar`, so it
+    // reads as the neighbouring entries do rather than as the row's terser "Default argument."
+    "Motsv. default-argument." -> "Corresponds to a default argument.",
+    "Nyckelordet void liknar Unit i Scala, men" -> "The keyword void resembles Unit in Scala, but",
   )
