@@ -410,12 +410,31 @@ x är 43, y är 42
 \TaskSolved \what
 
 \SubtaskSolved  Pseudokoden kan se ut såhär:
+% The block below is PSEUDOCODE: Swedish prose that happens to sit in a Code env, so it carries no
+% comment and no string literal and the translator never sees it -- renderCodeIds reaches identifiers
+% only. A language clamp is the mechanism for text that is genuinely divergent rather than translatable
+% in place; word-by-word id entries would be the alternative and would put `från`, `till` and `värdet`
+% into a map that reaches every code region in the file.
+% NB: do NOT name the clamp macro in a comment here. Latex.ifswedishRanges finds the tag with a plain
+% indexOf and does not skip LaTeX comments, so a mention opens a bogus range; matchFi then counts the
+% real clamp below as a nested open, wants two \fi, finds one, and runs to end of file -- which silently
+% marks the whole rest of the module as a protected Swedish branch. That is how the Sten-Sax-Pase game
+% 760 lines further down stopped being translated.
+\ifswedish
 \begin{Code}
 Deklarera heltalsvariabel temp.
 Kopiera värdet från x till temp.
 Kopiera värdet från y till x.
 Kopiera värdet från temp till y.
 \end{Code}
+\else
+\begin{Code}
+Declare integer variable temp.
+Copy the value from x to temp.
+Copy the value from y to x.
+Copy the value from temp to y.
+\end{Code}
+\fi
 
 
 \SubtaskSolved
