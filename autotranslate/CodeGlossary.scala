@@ -452,8 +452,17 @@ object CodeGlossary:
     "banan" -> "banana",
     // w06's exception demo, paired with the scoped id entries in perFileId: these are the quoted
     // literals the code throws and prints, those are the bare words the REPL echoes back.
-    "stormvind" -> "storm wind",
-    "Fångad av en " -> "Caught by a ",
+    // LOVESTORM, not "storm wind" (BR on #993). `Fångad av en stormvind` is the 1991 Eurovision
+    // winner, and the song's own English title is "Captured by a Lovestorm" -- so this is a
+    // TRANSLATED TITLE, not a compound noun to be rendered literally, and the joke survives only if
+    // the English uses the title the song actually has. Lower case in the literal because it is the
+    // exception's message, mid-sentence.
+    // Two spellings: the slides throw `Exception("stormvind")`, w06-patterns-exercise throws
+    // `Exception("stormvind!")`. codeStr matches a whole literal, so each needs its own entry --
+    // the same reason the dice demo needs both `"GRATTIS! "` and `"GRATTIS!"`.
+    "stormvind" -> "lovestorm",
+    "stormvind!" -> "lovestorm!",
+    "Fångad av en " -> "Captured by a ",
     "akta dig!!!" -> "watch out!!!",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
@@ -626,8 +635,19 @@ object CodeGlossary:
     // only the id map reaches. `av` and `en` are ordinary Swedish words and would be catastrophic as
     // global entries. Measured first: in THIS file's code regions each of the four occurs exactly 3
     // times, all on those echo lines, so the scope fires nowhere else.
-    "lect-w06-exceptions" -> Map("Fångad" -> "Caught", "av" -> "by", "en" -> "a",
-      "stormvind" -> "storm wind"),
+    // `Captured by a lovestorm`, matching the song's own English title (BR on #993) and the two
+    // codeStr literals above, so the echo says exactly what the code printed.
+    "lect-w06-exceptions" -> Map("Fångad" -> "Captured", "av" -> "by", "en" -> "a",
+      "stormvind" -> "lovestorm"),
+    // The SAME demo in the compendium, where the prose also names the message:
+    //   \item Ett undantag med felmeddelandet \code{stormvind!} kastas ...
+    // `\code{}` content is a code region, so only the id map reaches that bare token -- and without
+    // it the page would throw `Exception("lovestorm!")` while the sentence describing it still said
+    // `stormvind!`. The literal renames via codeStr, the prose reference via this, both or neither.
+    // ONLY `stormvind`. Measured with renderCodeIds and a marker value: in this file `av`, `en`
+    // and `Fångad` have ZERO code-region occurrences -- the printed line is a literal that
+    // codeStr handles, and this demo shows no echo -- so entries for them would match nothing.
+    "w06-patterns-exercise" -> Map("stormvind" -> "lovestorm"),
     // ONE entry per file: a Map literal keeps the LAST duplicate key and silently drops the rest, so a
     // second `"w01-intro-exercise" -> Map(...)` elsewhere in this map would delete everything here.
     //
