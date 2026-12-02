@@ -592,7 +592,7 @@ object CodeGlossary:
     // because `najs` also appears in lect-w07-enums at `val res0: String = najs` -- and that line is a
     // bug in the SWEDISH source, which feeds `Veg.Tomato("nice")` and then echoes `najs`. Renaming it
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
-    "lect-w05-classes" -> Map("najs" -> "nice"),
+    "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
@@ -670,7 +670,14 @@ object CodeGlossary:
     // `ord` (97 corpus-wide) and `meningar` (13) are ordinary words; here they are the counters in
     // `println(s"# ord : ${count.words(s)}")`. Merged into the existing entry for the same reason.
     "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences", "funkar" -> "works"),
-    "lect-w07-seq" -> Map("fyll" -> "fill"),
+    "lect-w07-seq" -> Map("fyll" -> "fill", "hej" -> "hi"),
+    // `hej` in four more files whose ONLY hej literal is the bare `"hej"`, which the global codeStr
+    // already renders `hi`. Scoped and not global, because other files mix in compound literals
+    // (`"hej 42"`, `"hej hej hemskt mycket hej"`, `"hej w!"`, `"hejsan"`) that a bare-token entry
+    // cannot reach -- renaming the echo there would CREATE the desync instead of closing it.
+    "lect-w09-collections" -> Map("hej" -> "hi"),
+    "w07-sequences-exercise" -> Map("hej" -> "hi"),
+    "w09-setmap-lab" -> Map("hej" -> "hi"),
     "lect-wjava-body" -> Map("fyll" -> "fill"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
