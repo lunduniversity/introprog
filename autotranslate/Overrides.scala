@@ -643,15 +643,15 @@ object Overrides:
     """Nu har du skrivit ett program som uppmanar en blockmullvad att fortsätta gräva."""
       -> """Now you have written a program that urges a block mole to keep digging.""",
     """Det programmet är inte så användbart, eftersom mullvadar inte kan läsa."""
-      -> """That program is not very useful, since block moles cannot read.""",
+      -> """That program is not very useful, since moles cannot read.""",
     // ⚠ brace-unbalanced BY DESIGN: the unit opens inside \emph{...}, so the key carries the closing
     // brace and the value must supply it too.
     """Skapa rektangelprocedur och underjorden.} Du ska nu skriva en procedur med namnet \code{rectangle} som ritar en rektangel med hjälp av proceduren \code{block}. Sen ska du använda \code{rectangle} i \code{Main.drawWorld} för att rita upp mullvadens underjordiska värld."""
-      -> """Create a rectangle procedure and the underground.} You will now write a procedure named \code{rectangle} that draws a rectangle using the procedure \code{block}. Then you will use \code{rectangle} in \code{Main.drawWorld} to draw the block mole's underground world.""",
+      -> """Create a rectangle procedure and the underground.} You will now write a procedure named \code{rectangle} that draws a rectangle using the procedure \code{block}. Then you will use \code{rectangle} in \code{Main.drawWorld} to draw the mole's underground world.""",
     """Mullvaden kan för tillfället gräva sig utanför fönstret."""
-      -> """The block mole can currently dig its way outside the window.""",
+      -> """The mole can currently dig its way outside the window.""",
     """Mullvadar är inte så intresserade av livet ovanför jord, men det kan vara trevligt att se hur långt ner mullvaden grävt sig."""
-      -> """Block moles are not very interested in life above ground, but it can be nice to see how far down the block mole has dug.""",
+      -> """Moles are not very interested in life above ground, but it can be nice to see how far down the mole has dug.""",
     """Fånga blockmasken.""" -> """Catch the block worm.""",
     """Gör så att texten \code{"WORM CAUGHT!"} skrivs ut i terminalen om blockmullvaden är på samma plats som blockmasken."""
       -> """Make the text \code{"WORM CAUGHT!"} print in the terminal if the block mole is in the same place as the block worm.""",
