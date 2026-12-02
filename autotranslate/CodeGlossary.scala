@@ -4,6 +4,14 @@ object CodeGlossary:
   // VEGO cluster — ratified 2026-06-30 (vegomatch.scala + vego1-4 + w06-patterns), compile-verified.
   // whole-identifier rename (token-exact). longest keys are fine; token replace is exact-match, not substring.
   val id: Map[String, String] = Map(
+    // The two lines the REPL echoes under `doThisTwice { println("good day") }`
+    // (w03-functions-exercise:651-652, same demo in old-objects-exercise-with-cslib). They are BARE
+    // text in the code env -- neither comment nor literal -- so only this map reaches them, while the
+    // literal they echo is reached by the paired `goddag` entry in codeStr. The value carries a space
+    // because this is printed OUTPUT, not an identifier: the same id+codeStr pairing as `krona`/`klave`,
+    // one map for the bare token a transcript echoes, the other for the quoted literal that produced it.
+    // Scope: `goddag` occurs nowhere else in the corpus as a code token.
+    "goddag" -> "good day",
     "Grönsak" -> "Vegetable", "grönsak" -> "vegetable", "Grönsaker" -> "Vegetables", "grönsaker" -> "vegetables",
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
@@ -134,6 +142,20 @@ object CodeGlossary:
     "ärRätt" -> "isRight",
     "tvåGånger" -> "twice",
     "fakultet" -> "factorial",
+    // ── chapters 1-3, from Hans's reading list, where he supplied the English ──────────────────
+    // All five are COINED example names, not ordinary Swedish words, and each is confined to one
+    // exercise file -- `valdFärg` 2 occurrences in w01-intro-lab, the rest 2-6 in
+    // w03-functions-exercise -- so global is safe and there is no prose to collide with.
+    // `nöff` is the pig's snort, and w10 already ratifies that sound as `Oink`. No collision: that
+    // entry is the SOUND as data (`"Nöffnöff"`), this one is a METHOD NAME, and the two live in
+    // different demos. Hans's call. The method's own string is paired below so the name and what it
+    // prints cannot drift -- its cache row currently says `nope`, a third spelling.
+    "nöff" -> "oink",
+    "valdFärg" -> "selectedColor",
+    "ngtnamn" -> "someName",
+    "bortkastad" -> "discarded",
+    "bortkastad2" -> "discarded2",
+    "görDettaTvåGånger" -> "doThisTwice",
     // `upprepa` -> `repeat` is ratified in #993 but deliberately HELD OUT of this batch: it is a Kojo
     // command, not an example name of ours. lect-w03-functions builds its own version on the slide
     // titled "Hur fungerar egentligen `upprepa` i Kojo?", and w01-intro-lab uses it in Kojo code next to
@@ -402,6 +424,38 @@ object CodeGlossary:
     // the w05-classes slide agree with the one next door. Paired with the perFileId `najs` entry below:
     // the literal is printed by the code, and the REPL echoes it back BARE on the following line.
     "najs toString" -> "nice toString",
+    // The block passed to `doThisTwice` prints it, w03-functions-exercise:650. No cache row exists:
+    // `goddag` has neither åäö nor a stopword, so `swedishish` never offered it. codeStr has no such
+    // gate, which is why the literal is reachable here when a cache row could never have been made.
+    // PAIRED with the `goddag` entry in the `id` map: this one translates the literal the code prints,
+    // that one the two bare lines the REPL echoes back underneath it. Half of the pair alone leaves the
+    // transcript printing `good day` above output reading `goddag`, which is the #990/#1023 desync.
+    "goddag" -> "good day",
+    // `selleri` is GLOBAL rather than scoped, and the scoping was my mistake: the first version only
+    // looked at *.tex and so missed compendium/examples/Switch.java and Match.scala, where
+    // `String favorite = "selleri"` is the input the whole demo prints about. codeStr matches WHOLE
+    // literals, so this cannot reach lect-w10-extends, whose `s"Det går precis lika bra med selleri!"`
+    // is a longer literal an Overrides entry already renders "Celery works just as well!".
+    "selleri" -> "celery",
+    // The string `def oink` returns, `"nöff " * x`. PAIRED with the `nöff` -> `oink` id entry above:
+    // one renames the method, this one the literal it prints, and half the pair leaves a method called
+    // `oink` printing something else. Trailing space is part of the literal. The entry has to be here
+    // rather than left to the cache, which renders it `nope` (translate-code-cache.tsv:1109).
+    // `oink` not `nuff` (BR on #993), matching the ratified `Nöffnöff` -> `Oink` two lines below --
+    // which is the entry I should have followed in the first place instead of coining `nuff`.
+    "nöff " -> "oink ",
+    // The Scanner demo's INPUT literal, lect-wjava-body:1238. codeStr matches a whole literal, and
+    // this one is `hej 42 42.0   42 slut` rather than a bare `hej`, so the global `"hej" -> "hi"`
+    // entry never touches it. Without this the slide reads `Scanner("hej 42 42.0   42 slut")` above
+    // an output ending `end` -- an input disagreeing with its own echo.
+    // `end` here, NOT the `until` used for Range(start, slut). Two reasons, both BR's on #993:
+    // there `slut` is the end-bound parameter, which Scala's own api spells `until`, while here it
+    // is just the last word of sample input text; and `end` is a soft keyword in the .cls
+    // morekeywords list, so it renders bold purple in a Code env -- but NOT here, because the REPL
+    // environment sets `language=,otherkeywords={}` in both .cls files and highlights nothing.
+    // Spacing copied exactly: three spaces before the last 42, which is what makes hasNextInt
+    // answer false and then true as the demo walks the input.
+    "hej 42 42.0   42 slut" -> "hi 42 42.0   42 end",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
     "Muuuuuuu" -> "Mooooo", "Nöffnöff" -> "Oink", "Gnääääägg" -> "Neigh",
     // PERSON: the researcher's title value (Task 5 REPL: new Researcher(..., "Doktorand")) — BR-ratified 2026-07-21.
@@ -553,6 +607,35 @@ object CodeGlossary:
     // bug in the SWEDISH source, which feeds `Veg.Tomato("nice")` and then echoes `najs`. Renaming it
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
     "lect-w05-classes" -> Map("najs" -> "nice"),
+    // `slut` -> `end`. The soft-keyword objection does not hold here, and Scala settles it: `Range`
+    // itself declares `def end: Int`, so a parameter named `end` is demonstrably legal -- only the
+    // `end marker` form, a line beginning `end foo`, is special, and this one sits inside parens.
+    // `stop` was considered and rejected: ten lines below the bullet the same slide runs
+    // `hugeRange.end`, which returns exactly that second argument, so any other name would have the
+    // slide teach one word and the REPL answer with another. I8 will REPORT this as a soft-keyword
+    // hit, which is what that check does for scoped entries; it is not wrong here.
+    // ⚠ SCOPED. `slut` is the ordinary Swedish word for "end" and occurs 38 times across 26 files,
+    // nearly all of it prose. The id map stays out of prose, so that alone is not the hazard -- the
+    // hazard is lect-wjava-body, where a Scanner demo holds the literal `"hej 42 42.0   42 slut"` and
+    // the REPL echoes a bare `slut` token on its own line. A global entry renames the echo and not the
+    // string it came from, which is the desync class of #990. The one place `slut` is a parameter name
+    // is `\code{Range(start, slut)}` in this file.
+    // `god` joins this entry -- the vegetable-opinions demo prints `s"god $g"` and the REPL echoes
+    // `Vector(god cucumber, god tomato, ...)`. Scoped: `god` occurs 18 times corpus-wide and every
+    // one of them is Swedish PROSE ("god nytta", "i god tid"). The id map stays out of prose, but
+    // scoping documents that and keeps a future code-region `god` from being caught by accident.
+    // `until`, not `end` (BR on #993). The one `slut` here is the parameter in `\code{Range(start,
+    // slut)}`, and the REPL on the same slide prints `Range 0 until 2147483647` -- so `until` is what
+    // the page already says, and unlike `end` it is not in the .cls morekeywords list, so it does not
+    // render in keyword colour in a non-keyword position. That typographic cost is what I had missed
+    // when arguing for `end`; the Scanner echo in lect-wjava-body keeps `end`, per the same call.
+    // `god` maps to `tasty`: the demo prints `s"god $g"` about vegetables, matching the ratified `gott` family.
+    // `hej` joins this entry: the global codeStr already renders the quoted `"hej"` as `"hi"`,
+    // but nothing reached the bare echo, so input and output disagreed. Safe here because the
+    // only hej literal in this file IS the bare one -- files mixing in `"hej 42"` or
+    // `"hej hej hemskt mycket hej"` need their own literal entries first.
+    "lect-w02-codestruct" -> Map("slut" -> "until", "god" -> "tasty", "selleri" -> "celery",
+                                 "hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
@@ -600,7 +683,30 @@ object CodeGlossary:
     // `println(s"# ord : ${count.words(s)}")`. Merged into the existing entry for the same reason.
     "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences", "funkar" -> "works"),
     "lect-w07-seq" -> Map("fyll" -> "fill"),
-    "lect-wjava-body" -> Map("fyll" -> "fill"),
+    // `slut` joins this entry rather than opening a second "lect-wjava-body" one: a Map literal keeps
+    // the LAST duplicate, so a second entry would have silently thrown `fyll` away. Its own defect is
+    // the mirror image of w02's -- the Scanner literal already renders "hello 42 42.0   42 end" while
+    // the bare echo of that last token, eleven lines down, still prints `slut`.
+    // The SwitchForgotBreak output transcript (J.1.14) printed "Skriv vegetable: / gurka / gott! /
+    // mycket gott!" -- the id map had already renamed `grönsak`, so three bare tokens were all that
+    // was left. "good", not "tasty": the program's own source renders `är gott!` as "is good!",
+    // and the transcript has to match the listing directly above it. "Write", not "Enter":
+    // the listing renders `Skriv grönsak:` as "Write vegetable:" from its cache row, and an
+    // idiomatic "Enter" here would have the prompt differ between the program and its own output.
+    // Scoped, and this is not a formality: Skriv/gott/mycket occur 160/51/131 times corpus-wide
+    // across 46/12/55 files. Inside THIS file's code envs they occur on exactly those three lines.
+    // `hej` joins this entry because `slut` -> `end` would otherwise HALF-rename the Scanner demo.
+    // Its transcript has three parts that must agree: the input literal
+    // `new java.util.Scanner("hej 42 42.0   42 slut")`, the echo `res2: String = hej`, and the final
+    // echo `slut`. The id map reaches the two echoes but never a literal, so renaming `slut` alone
+    // gave an input saying `slut` and an output saying `end` -- a desync my own entry introduced,
+    // since before it both halves were uniformly Swedish. The literal is handled by the whole-literal
+    // codeStr entry added alongside this; `hej` here makes the `res2` echo follow it.
+    // Scope measured with renderCodeIds and a marker: in THIS file `hej` is on 5 code-region lines,
+    // all of them outputs or command-line arguments of literals the global codeStr already renders
+    // `hi` -- so they are the unrenamed halves of pairs, and renaming them closes those too.
+    "lect-wjava-body" -> Map("fyll" -> "fill", "slut" -> "end", "hej" -> "hi",
+                             "Skriv" -> "Write", "gott" -> "tasty", "mycket" -> "very"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
     // has unclamped case class Hund/Katt and is deliberately left uniformly Swedish).
@@ -681,6 +787,10 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // The s-interpolated literal the opinions demo builds, paired with the `god` id entry above so the
+    // literal and the echo it produces cannot disagree -- the #990 desync class. Scoped for the same
+    // reason as its partner.
+    "lect-w02-codestruct" -> Map("god $g" -> "tasty $g"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
