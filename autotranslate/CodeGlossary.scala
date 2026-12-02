@@ -630,7 +630,12 @@ object CodeGlossary:
     // render in keyword colour in a non-keyword position. That typographic cost is what I had missed
     // when arguing for `end`; the Scanner echo in lect-wjava-body keeps `end`, per the same call.
     // `god` maps to `tasty`: the demo prints `s"god $g"` about vegetables, matching the ratified `gott` family.
-    "lect-w02-codestruct" -> Map("slut" -> "until", "god" -> "tasty", "selleri" -> "celery"),
+    // `hej` joins this entry: the global codeStr already renders the quoted `"hej"` as `"hi"`,
+    // but nothing reached the bare echo, so input and output disagreed. Safe here because the
+    // only hej literal in this file IS the bare one -- files mixing in `"hej 42"` or
+    // `"hej hej hemskt mycket hej"` need their own literal entries first.
+    "lect-w02-codestruct" -> Map("slut" -> "until", "god" -> "tasty", "selleri" -> "celery",
+                                 "hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
