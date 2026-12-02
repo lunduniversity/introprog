@@ -64,6 +64,14 @@ object Overrides:
     "Skalas med skalare."          -> "Peeled with a peeler.", // skalare = peeler, NOT scaler
     "Antal skördade grönsaker:"    -> "Number of harvested vegetables:",
     "Antal ätvärda grönsaker:"     -> "Number of vegetables worth eating:",
+    // the Scala comment heading Task 10's main program, w01-intro-lab.tex:449. This is exactly the
+    // case `alsoTranslate` exists for: `Code.piece` gates a comment on `swedishish`, and
+    // `HUVUDPROGRAM:` has no åäö and is not a stopword, so the heuristic never offers it and no
+    // cache row for it could fire. Being an Override key opens that second gate (Translate.scala
+    // passes `alsoTranslate = overrides.contains` to the code-env path), and then this entry
+    // resolves it. Its sibling fifty lines down, `// HUVUDPROGRAM, mätningar:`, has always
+    // translated through the ordinary cache purely because `mätningar` carries an ä.
+    "HUVUDPROGRAM:"                -> "MAIN PROGRAM:",
     "alternativ"          -> "selection",
     "repetition"          -> "repetition",
     "identifierare"       -> "identifier",
