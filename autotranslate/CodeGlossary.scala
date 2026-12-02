@@ -681,6 +681,15 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // the one half of a NullPointerException that stayed Swedish. The REPL prints two lines about
+    // the same call: `Cannot invoke "rs$line$1$Gurka4.vikt()"` and, directly under it, `at
+    // rs$line$1$Gurka4.kompisVikt(rs$line$1:8)`. The second renamed itself -- it is bare text, so
+    // renderCodeIds saw `Gurka4` and `kompisVikt` as tokens -- while the first did not, because
+    // ids never enter a string literal and the JVM puts that name in quotes. So the page blamed
+    // Gurka4.vikt for a crash in Cucumber4.buddyWeight. A whole-literal key is the only thing
+    // that reaches it; the $ sequences survive because a codeStr hit skips renameInterp.
+    "w05-classes-exercise" -> Map(
+      "rs$line$1$Gurka4.vikt()" -> "rs$line$1$Cucumber4.weight()"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
