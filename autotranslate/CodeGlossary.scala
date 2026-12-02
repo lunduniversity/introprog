@@ -444,11 +444,20 @@ object CodeGlossary:
     "gurka nr $i" -> "cucumber nr $i",
     " gurka " -> " cucumber ",
     // task 21's remaining values. Whole-literal keys, so the ~50 PROSE occurrences of `gott` are not
-    // reachable from here at all. `"inte gott" -> "not tasty"` already existed fifty lines above, so
-    // without this the line read `then "gott" else "not tasty"` -- half Swedish, half English, inside
-    // one expression. `tasty` and not `good` (BR on #993): this is food, and the `str` list in this
-    // same file has used tasty throughout all along.
+    // reachable from here at all. `tasty` and not `good` (BR on #993): this is food, and the `str`
+    // list in this same file has used tasty throughout all along.
+    //
+    // BOTH branches of the expression, and the second one is the point. `str` already carries
+    // `"inte gott" -> "not tasty"` fifty lines above, and I first assumed that covered the `else`.
+    // It does not -- `str` never reaches a whole literal inside a code env -- so with only `gott`
+    // here the build fell through to a cache row and printed
+    //     scala> if vegetable == "tomato" then "tasty" else "not good"
+    //     res0: String = not tasty
+    // in w01-intro-exercise.tex:1074-1075: the expression and the REPL's own echo of its result,
+    // two lines apart, disagreeing about one Swedish phrase. The echo is bare text and reached by
+    // the perFileId `gott`/`inte` entries below; only a whole-literal key reaches the `else`.
     "gott" -> "tasty",
+    "inte gott" -> "not tasty",
     "banan" -> "banana",
     // w06's exception demo, paired with the scoped id entries in perFileId: these are the quoted
     // literals the code throws and prints, those are the bare words the REPL echoes back.
