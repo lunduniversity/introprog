@@ -553,6 +553,25 @@ object CodeGlossary:
     // bug in the SWEDISH source, which feeds `Veg.Tomato("nice")` and then echoes `najs`. Renaming it
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
     "lect-w05-classes" -> Map("najs" -> "nice"),
+    // "fem gurkor är fler än fyra tomater" -- the sliding-window demo's sample sentence, and the
+    // ECHO half of the literal entry in perFileCodeStr below. The English build read it as
+    // nonsense: the literal said `Vector("fem", "gurkor", "is", "fler", "than", "fyra",
+    // "tomater")`, because `är` and `än` are whole literals the cache could reach and the other
+    // five words are not, while the echo under it said `Vector(fem, cucumbers, är, fler, än,
+    // fyra, tomater)`, renaming a DIFFERENT word. One sentence, three vocabularies.
+    // Safe to take whole: every code-region hit of all seven words in this file is this one
+    // sentence (checked by printing the lines renderCodeIds would touch, not by counting them),
+    // and the demo is structural -- sliding(2), sliding(3) and an adjacency Map -- so no letter
+    // or word count is quoted that translating could falsify. The element count stays 7.
+    // SCOPED, because `är`, `än`, `fler` and `fem` are ordinary Swedish words: elsewhere in code
+    // regions they sit in pseudocode prose (`\Output{... om $xs$ är tom}`), in program output
+    // (`Summan av de 1000 första talen är: 500500`) and in w07's `val fem = new Mutant(5)`.
+    // The ants-and-elephants twin of this sentence in lect-w09-collections needs the same pair
+    // of entries, but that file's perFileId entry is opened by #1032, so it waits for that PR
+    // rather than opening a second entry for the same file here.
+    "w09-setmap-exercise" -> Map(
+      "fem" -> "five", "gurkor" -> "cucumbers", "är" -> "are", "fler" -> "more",
+      "än" -> "than", "fyra" -> "four", "tomater" -> "tomatoes"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
@@ -681,6 +700,13 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // the LITERAL half of the sliding-window sentence whose echo is in perFileId above, entered
+    // as a pair so the Vector being built and the Vector printed back cannot drift apart again.
+    // `är` and `än` are already English here via the global cache, which is precisely what made
+    // the line half a sentence; giving the other five words the same treatment is what closes it.
+    "w09-setmap-exercise" -> Map(
+      "fem" -> "five", "gurkor" -> "cucumbers", "är" -> "are", "fler" -> "more",
+      "än" -> "than", "fyra" -> "four", "tomater" -> "tomatoes"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
