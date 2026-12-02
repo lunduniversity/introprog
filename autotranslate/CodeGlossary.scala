@@ -410,11 +410,13 @@ object CodeGlossary:
     // versions in lect-w06-matching (6.1.7) and the three Java copies in examples/match/ -- Switch,
     // SwitchForgotBreak and SwitchNoBreak (J.1.12, J.1.14). These are the SHORT variant of the demo,
     // bare "gott!" rather than "gurka är gott!", so the cache rows for the long form never reach them.
-    // Wording follows what the long form already renders -- "is good!" -- and "not as good..."
-    // matches the default branch unified earlier in this PR, so all four branches agree.
-    "gott!" -> "good!",
-    "ganska gott..." -> "quite good...",
-    "mindre gott..." -> "not as good...",
+    // TASTY, not "good" (BR on #993): `gott` describes FOOD here, and the ratified wording is already
+    // in this file -- the `str` list a few lines above says "quite tasty..." / "less tasty..." /
+    // "tasty!", and the hand-written English clamps in lect-w06-matching:168-171 say the same. My
+    // first version said "good", which contradicted both from thirty lines away in the same map file.
+    "gott!" -> "tasty!",
+    "ganska gott..." -> "quite tasty...",
+    "mindre gott..." -> "less tasty...",
     // SwitchNoBreak.java:17 writes this one literal with a LEADING SPACE -- `println(" mindre
     // gott...")` -- where its two siblings write it without. codeStr matches a whole literal exactly,
     // so the entry above misses it and that line alone stayed Swedish in the built English pdf. Same
@@ -423,7 +425,7 @@ object CodeGlossary:
     // fall-through demo, where all three branches print, and a space that might be there on purpose to
     // mark that is not something a translation pass should quietly drop. Worth asking BR whether it is
     // deliberate; if not, deleting it from the .java makes this entry unnecessary.
-    " mindre gott..." -> " not as good...",
+    " mindre gott..." -> " less tasty...",
     "Skyddad division!" -> "Protected division!",
     "Oskyddad division!" -> "Unprotected division!",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
