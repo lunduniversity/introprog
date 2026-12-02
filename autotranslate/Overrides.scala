@@ -587,7 +587,7 @@ object Overrides:
     // The rest of the same task. Written with the Swedish names inside `\code{}` on purpose: that is
     // the form renderCodeIds renames, so these values stay correct if the ratified English ever changes.
     """I den tvådimensionella Underjorden bor Mullvaden och Masken."""
-      -> """In the two-dimensional \code{Underjorden} live \code{Mullvaden} and \code{Masken}.""",
+      -> """In the two-dimensional underground live the mole and the worm.""",
     """Masken har gömt sig för Mullvaden och befinner sig på en plats långt bort."""
       -> """The worm has hidden from the mole and is in a place far away.""",
     """Masken har även gjort delar av sin position osynlig för omvärlden:"""
