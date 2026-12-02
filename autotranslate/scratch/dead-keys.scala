@@ -43,9 +43,33 @@ def sources: Seq[Path] =
 /** collapse whitespace so a key spanning a newline still matches the file's text */
 def flat(s: String): String = s.replaceAll("\\s+", " ").trim
 
+/** Drop `\Eng{...}` the way Latex.mask does with stripEng = true.
+  *
+  * Without this the check reports FALSE DEAD keys, which is the one failure mode it promises not to
+  * have. An override key comes from unit-probe's `clean:` line, i.e. from the EN side, where the gloss
+  * is already stripped; the source still carries it. So
+  *
+  *   key     I Scala kan man skapa ... en så kallad \Emph{hjälpkonstruktor} genom att ...
+  *   source  I Scala kan man skapa ... en så kallad \Emph{hjälpkonstruktor} \Eng{auxilliary
+  *           constructor} genom att ...
+  *
+  * never matched, and lect-w05-classes:883 was reported dead while being perfectly live. BR caught
+  * this on #1057. Nesting is not handled because `\Eng{}` arguments are plain glosses -- a brace
+  * inside one would be a source defect of its own.
+  *
+  * NB when auditing this tool's output: a reported-dead key whose first words you can still grep in
+  * the source is usually a TRUE positive, not a false one. The common cause is a clamp added after
+  * the key was written --
+  *   key     ... \code{vikt} får namnet \code{v} ...
+  *   source  ... \ifswedish\code{vikt}\else\code{weight}\fi{} får namnet \code{v} ...
+  * -- which changes the unit out from under the key, i.e. precisely what this reports. Grepping a
+  * PREFIX distinguishes nothing; only the whole key does. */
+val engRe = """\\Eng\{[^}]*\}""".r
+def stripEng(s: String): String = engRe.replaceAllIn(s, "")
+
 @main def deadKeys(): Unit =
   val files = sources
-  val hay = files.map(f => flat(Files.readString(f))).mkString("\n")
+  val hay = files.map(f => flat(stripEng(Files.readString(f)))).mkString("\n")
   println(s"scanned ${files.size} source files, ${hay.length} chars")
 
   val keys = Overrides.overridingTranslations.keys.toVector.sorted
