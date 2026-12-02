@@ -1521,25 +1521,28 @@ The same applies between all primitive types and their wrapper classes:""",
 \footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. You will then use this class to create regular polygons with an immutable case class \code{Polygon}.""",
 
     // ── 5.2.3 Task 12: one person, four names ────────────────────────────────────────────────────
-    // `Kim Kodkunnig` is a PERSON's name and stays Swedish — BR's own precedent (`Finkodare` was
-    // dropped from #1032 for exactly this reason). The model translated the surname afresh in each of
-    // the four units, giving the reader four different people: Kim Codecraft, Kim Kodkunnigs, Kim
-    // Code, Kim Coding. The third is worse than inconsistent — `använder Kim Kodkunnig` came back as
+    // ANGLICISED to `Kim Codesavvy` (BR on #993: invented surnames are anglicised and gender
+    // neutral). This SUPERSEDES the earlier reasoning here, which argued the surname should stay
+    // Swedish from the `Finkodare` precedent I set on #1032 -- `Finkodare` itself is now `Finecoder`.
+    // The defect being fixed is unchanged, and it is the reason a single ratified spelling matters:
+    // the model translated the surname afresh in each of the four units, giving the reader four
+    // different people: Kim Codecraft, Kim Kodkunnigs, Kim Code, Kim Coding. The third is worse than
+    // inconsistent — `använder Kim Kodkunnig` came back as
     // "does Kim Codeuse a companion object", i.e. the VERB was absorbed into the surname and the
     // sentence lost its predicate. Per-unit drift of a coined name is the #1038 pattern.
     // All four keys hit compendium/modules/{w05,old}-classes-exercise.tex, which carry the same prose.
     "Kim Kodkunnig skapade för länge sedan denna klass som används på många ställen i befintlig kod:"
-      -> "Kim Kodkunnig created this class long ago, and it is used in many places in existing code:",
+      -> "Kim Codesavvy created this class long ago, and it is used in many places in existing code:",
     "Vad händer om du försöker instansiera Kim Kodkunnigs klass direkt med nyckelordet \\code{new}?"
-      -> "What happens if you try to instantiate Kim Kodkunnig's class directly with the keyword \\code{new}?",
+      -> "What happens if you try to instantiate Kim Codesavvy's class directly with the keyword \\code{new}?",
     "Varför använder Kim Kodkunnig ett kompanjonsobjekt med en fabriksmetod? Vilka accessregler gäller mellan ett kompanjonsobjekt och klassen med samma namn?"
-      -> "Why does Kim Kodkunnig use a companion object with a factory method? What access rules apply between a companion object and the class with the same name?",
+      -> "Why does Kim Codesavvy use a companion object with a factory method? What access rules apply between a companion object and the class with the same name?",
     // TWO keys, not one: the splitter breaks this \Subtask at the sentence boundary (the
     // placeholder-dense sentence split), so an override fusing both sentences matches nothing. Caught
     // as a +1 orphan; the lesson is the one already written at the top of this file -- copy the key
     // from unit-probe's `clean:` line and do not extend it from the .tex.
     "Hjälp Kim Kodkunnig att ändra attributrepresentationen så att det oföränderliga tillståndet utgörs av en 2-tupel \\code{val p: (Int, Int)} i stället."
-      -> "Help Kim Kodkunnig change the attribute representation so that the immutable state consists of a 2-tuple \\code{val p: (Int, Int)} instead.",
+      -> "Help Kim Codesavvy change the attribute representation so that the immutable state consists of a 2-tuple \\code{val p: (Int, Int)} instead.",
     // The second sentence also DROPPED the quotes around ''utsidan'' ("from the outside just as
     // before"), which are BR's own scare quotes on an informal term.
     "Befintlig kod ska inte behöva ändras och klassen \\code{Point} ska bete sig från ''utsidan'' precis som innan."
