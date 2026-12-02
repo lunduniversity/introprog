@@ -444,9 +444,11 @@ object CodeGlossary:
     "gurka nr $i" -> "cucumber nr $i",
     " gurka " -> " cucumber ",
     // task 21's remaining values. Whole-literal keys, so the ~50 PROSE occurrences of `gott` are not
-    // reachable from here at all. `"inte gott" -> "not good"` already existed, so without these the
-    // line read `then "gott" else "not good"`.
-    "gott" -> "good",
+    // reachable from here at all. `"inte gott" -> "not tasty"` already existed fifty lines above, so
+    // without this the line read `then "gott" else "not tasty"` -- half Swedish, half English, inside
+    // one expression. `tasty` and not `good` (BR on #993): this is food, and the `str` list in this
+    // same file has used tasty throughout all along.
+    "gott" -> "tasty",
     "banan" -> "banana",
     // w06's exception demo, paired with the scoped id entries in perFileId: these are the quoted
     // literals the code throws and prints, those are the bare words the REPL echoes back.
@@ -636,13 +638,14 @@ object CodeGlossary:
     // `sant`/`falskt`: values are Scala KEYWORDS, so a global entry would emit `val true`.
     // `Jättegurkan`/`är`/`meter`/`lång`: task 35's echo is bare output -- a cache row for it is dead on
     //   arrival. These are prose words, scoped to death: each occurs exactly once in this file's code.
-    // `gott`/`inte`: task 21's echoed value. Without `inte` the solution would read `inte good` while
-    //   the literal above it says `"not good"`; `inte` occurs exactly once in this file's code regions.
+    // `gott`/`inte`: task 21's echoed value, `tasty` per BR on #993 since this is food. Without
+    //   `inte` the solution would read `inte tasty` while the literal above it says `"not tasty"`;
+    //   `inte` occurs exactly once in this file's code regions.
     // `har`/`bokstäver`: task 26's expected output, which maps 1:1.
     "w01-intro-exercise" -> Map("akta" -> "watch", "dig" -> "out",
       "sant" -> "true", "falskt" -> "false",
       "Jättegurkan" -> "The giant cucumber", "är" -> "is", "meter" -> "meters", "lång" -> "long",
-      "gott" -> "good", "inte" -> "not", "har" -> "has", "bokstäver" -> "letters",
+      "gott" -> "tasty", "inte" -> "not", "har" -> "has", "bokstäver" -> "letters",
       "Namnet" -> "The name"),
     // `typ` -> `kind`, scoped here after the w08 regression described in the id map above. BR ratified
     // "`kind` is fine where it means a type; leave it where it is filler" (#993) -- this file is the
