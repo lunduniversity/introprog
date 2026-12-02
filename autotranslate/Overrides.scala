@@ -1515,15 +1515,18 @@ The same applies between all primitive types and their wrapper classes:""",
     """Kunna skapa samlingarna Range, Array och Vector med heltal och strängar."""
       -> """Be able to create the collections Range, Array and Vector with integers and strings.""",
 
-    // w01-intro-exercise:1765, 1773 -- `Kim Kodmagiker` is a PERSON, so the surname stays Swedish, as
-    // `Finkodare` does (dropped from #1032 for that reason) and as `Kodkunnig` now does. The model
-    // translated it into two English words, "Kim Code magician", in both units.
+    // w01-intro-exercise:1765, 1773. The model had translated the surname afresh in each unit, giving
+    // "Kim Code magician" -- two English words, and a different rendering per unit.
+    // ANGLICISED to `Kim Codemagician` (BR on #993): invented surnames are anglicised and gender
+    // neutral, which SUPERSEDES the keep-it-Swedish precedent I argued from `Finkodare` on #1032. The
+    // name is coined and descriptive rather than a real Swedish surname, so it translates like the
+    // rest of the invented vocabulary; `Finkodare` itself is now `Finecoder` in #1061.
     // TWO keys because `\\\code{Math.multiplyExact}` splits the first sentence: the unit ends at `att`.
     // Both taken from scratch/unit-probe.scala's `clean:` line.
     "Kim Kodmagiker tycker att"
-      -> "Kim Kodmagiker thinks that",
+      -> "Kim Codemagician thinks that",
     "Hjälp Kim Kodmagiker att lägga till fler operatorer på värden av typen \\code{Int}, som gör att det även går att använda \\code{Math.subtractExact} och \\code{Math.addExact} smidigt."
-      -> "Help Kim Kodmagiker add more operators to values of type \\code{Int}, so that \\code{Math.subtractExact} and \\code{Math.addExact} can also be used conveniently.",
+      -> "Help Kim Codemagician add more operators to values of type \\code{Int}, so that \\code{Math.subtractExact} and \\code{Math.addExact} can also be used conveniently.",
 
     // ── `äkta värden` is FIRST-CLASS VALUES (BR on #993) ────────────────────────────────────────
     // The sense here is not purity -- `äkta funktion` is the pure one, rendered "pure function" --
