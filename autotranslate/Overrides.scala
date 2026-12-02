@@ -1501,12 +1501,12 @@ The same applies between all primitive types and their wrapper classes:""",
       -> """You are to develop a game for two players sitting at the same keyboard, where the left player controls one block mole with the keys A,S,D,W, and the right player controls another block mole with the arrow keys.""",
     """I bilden till vänster ser du hur spelet kan se ut. Det finns en ljusbrun och en mörkbrun mullvad. Poängräkningen visas överst i himlen. Det finns fyra rosa blockmaskar (se uppgift \ref{lab:blockmole:task:blockworm} i laboration \code{blockmole}) som mullvadarna tävlar om att försöka fånga. När en blockmask teleporterar sig till en ny slumpmässig position lämnar den jord efter sig. När en mullvad gräver sig upp till gräsytan blir det hål i gräset.
 Det ger poäng att gräva tunnlar och att fånga blockmaskar."""
-      -> """In the picture on the left you see what the game can look like. There is a light brown and a dark brown block mole. The score is shown at the top of the sky. There are four pink block worms (see task \ref{lab:blockmole:task:blockworm} in lab \code{blockmole}) that the block moles compete to catch. When a block worm teleports to a new random position it leaves soil behind it. When a block mole digs its way up to the grass surface, holes appear in the grass.
+      -> """In the picture on the left you see what the game can look like. There is a light brown and a dark brown mole. The score is shown at the top of the sky. There are four pink block worms (see task \ref{lab:blockmole:task:blockworm} in lab \code{blockmole}) that the moles compete to catch. When a block worm teleports to a new random position it leaves soil behind it. When a mole digs its way up to the grass surface, holes appear in the grass.
 Digging tunnels and catching block worms give points.""",
     """Varje mullvad rör sig i sin aktuella riktning tills användaren ändrar riktning genom att trycka på ''sin'' motsvarande knapp, t.ex. W eller pil-upp."""
-      -> """Each block mole moves in its current direction until the user changes direction by pressing ''its'' corresponding key, e.g. W or arrow-up.""",
+      -> """Each mole moves in its current direction until the user changes direction by pressing ''its'' corresponding key, e.g. W or arrow-up.""",
     """Då en mullvad går i mörkbrun jord ska ljusbruna tunnlar grävas."""
-      -> """When a block mole moves through dark brown soil, light brown tunnels should be dug.""",
+      -> """When a mole moves through dark brown soil, light brown tunnels should be dug.""",
     """Då en blockmullvad når fönstrets kant eller himlen ska dess riktning reverseras."""
       -> """When a block mole reaches the edge of the window or the sky, its direction should be reversed.""",
     """Det ska finnas lagom många blockmaskar (se labb \code{blockmole} uppg."""
@@ -1522,13 +1522,13 @@ Digging tunnels and catching block worms give points.""",
     """Om en blockmullvad krockar med en annan blockmullvad ska något hända, t.ex. att dess riktning reverseras."""
       -> """If a block mole collides with another block mole, something should happen, e.g. that its direction is reversed.""",
     """Nedan finns exempelvis en funktion som ger bakgrundsfärgen för en viss y-koordinat, vilken är användbar när du ska återställa bakgrunden efter att en mullvad har flyttat sig."""
-      -> """Below there is, for example, a function that gives the background colour for a given y-coordinate, which is useful when you need to restore the background after a block mole has moved.""",
+      -> """Below there is, for example, a function that gives the background colour for a given y-coordinate, which is useful when you need to restore the background after a mole has moved.""",
     """För att slippa mullvadsflimmer kan du ''\emph{rita först -- sudda sen}'' enligt nedan.\footnote{Inom spelutveckling använder man oftast istället så kallad \emph{double buffering} (eller till och med \emph{triple buffering}) för att få helt flimmerfri grafik."""
-      -> """To avoid block mole flicker you can ''\emph{draw first -- erase afterwards}'' as below.\footnote{In game development one usually instead uses so-called \emph{double buffering} (or even \emph{triple buffering}) to get completely flicker-free graphics.""",
+      -> """To avoid mole flicker you can ''\emph{draw first -- erase afterwards}'' as below.\footnote{In game development one usually instead uses so-called \emph{double buffering} (or even \emph{triple buffering}) to get completely flicker-free graphics.""",
     // The last one, and the only CODE comment among them: lect sketch at :191. Its code-cache row
     // (translate-code-cache.tsv:1356) translated the sentence but left the noun -- "change direction
     // for resp. mullvad" -- so the creature stayed Swedish inside a comment while the prose around it
     // became English. `resp.` is the Swedish abbreviation for `respektive`, which is "each" here, not
     // an English "resp.". An override beats the cache row, so no cache edit is needed.
-    """ändra riktning på resp. mullvad""" -> """change direction for each block mole""",
+    """ändra riktning på resp. mullvad""" -> """change direction for each mole""",
   )
