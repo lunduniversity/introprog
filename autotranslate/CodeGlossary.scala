@@ -4,6 +4,17 @@ object CodeGlossary:
   // VEGO cluster — ratified 2026-06-30 (vegomatch.scala + vego1-4 + w06-patterns), compile-verified.
   // whole-identifier rename (token-exact). longest keys are fine; token replace is exact-match, not substring.
   val id: Map[String, String] = Map(
+    // The two LABELS every pseudocode block prints. `\begin{algorithm}` is a verbatim env, so its
+    // body is a code region and `\SetKwInOut{Input}{Indata}\SetKwInOut{Output}{Utdata}` is reached
+    // by this map -- but nothing had renamed the labels, so all 17 algorithm blocks in the study
+    // guide head their rows `Indata :` and `Utdata :` in the ENGLISH edition.
+    // Global rather than scoped, and measured rather than assumed: with a marker through
+    // renderCodeIds, every code-region occurrence of either word in the corpus is one of those 17
+    // `\SetKwInOut` lines, except two inside an `\ifswedish` clamp (the w01 block diagram, whose
+    // `\else` branch already says Input/Output and is the branch the English build typesets).
+    // Prose mentions -- `\emph{Indata:}`, `\item Indata:` -- are not code regions and are
+    // unaffected; they are the model's business.
+    "Indata" -> "Input", "Utdata" -> "Output",
     "Grönsak" -> "Vegetable", "grönsak" -> "vegetable", "Grönsaker" -> "Vegetables", "grönsaker" -> "vegetables",
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
