@@ -597,7 +597,11 @@ object CodeGlossary:
     // in this file `typ` is on 3 code-region lines and `värde` on 4, and all 7 are this one program.
     // w05-classes-exercise keeps `kind`: there `typ` is `class Bil(val typ: String)`, the kind of
     // car, which is a different word that happens to share a Swedish spelling.
-    "w01-intro-lab" -> Map("typ" -> "typeName", "värde" -> "value"),
+    // `räknaSnabbt` is Task 10's main program, and the only Swedish identifier in a block where
+    // `timer`, `timeLong`, `timeInt`, `show` and `report` are already English in the SOURCE.
+    // Measured: 2 code-region sites, the `def` and one inline \code{} mention of it, both this one.
+    "w01-intro-lab" -> Map("typ" -> "typeName", "värde" -> "value",
+                           "räknaSnabbt" -> "countFast"),
     // `fyll` -> `fill` is ratified in #993's w07 table, but it is a Kojo command AND one of our own
     // example names, in different files. Scoped to the three where it is genuinely ours:
     //   Scala: w04-objects-exercise (`def fyll(p: Pt)(s: Int)`), lect-w07-seq (`fyll(42, ...)`),
@@ -693,6 +697,20 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // Task 10's timing report, which the build left as `"Counted to " + i + " on " + t +
+    // " sekunder."` -- two of the three concatenated literals English and the third Swedish.
+    // `sekunder.` had no entry at all. `på` had one, the global code-cache row `på -> on`, and
+    // `on` is wrong here: this `på` is a DURATION, "counted to N in T seconds", not a position.
+    // Scoped rather than fixing that row, because the same bare literal is the middle of the
+    // `"hej" + " på " + "dej"` greeting elsewhere, where it means neither -- one Swedish
+    // preposition, three English words depending on what it sits between.
+    // The third is the turtle-timing println higher up the same file; its `${t2 - t1}` is copied
+    // through verbatim, since a codeStr hit replaces the literal wholesale and skips renameInterp.
+    "w01-intro-lab" -> Map(
+      " sekunder." -> " seconds.",
+      " på " -> " in ",
+      "$n kvadratvarv tog ${t2 - t1} millisekunder" ->
+        "$n square laps took ${t2 - t1} milliseconds"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
