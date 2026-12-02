@@ -58,6 +58,9 @@
   *   reports I8 global SOFT keyword -- compiles; wrong colour. The remedy (another word, or de-style
   *                                     it in the .cls) is BR's call, so this must not block a PR
   *   reports I10, I11               -- both are standing debt measured in the dozens
+  *   FAILS   I12 over its baseline  -- a RATCHET against autotranslate/partial-rename-baseline.txt,
+  *                                     so the existing backlog does not redden the build but a new
+  *                                     partial rename does. Skipped when no mirror is on disk.
   *
   * This is deliberately NOT a ratchet with a committed baseline number. A stranded key is a REGRESSION
   * -- it means correct English stopped being applied -- so the right threshold is zero, not "no worse
@@ -504,6 +507,73 @@ object Inv:
     println(f"      $f%-52s [${p.replace("\n", "\\n")}]")
   if !verbose && variants.size > 12 then println(s"      ... ${variants.size - 12} more (--list for all)")
 
+  // ---- I12: partial rename inside one code environment -------------------------------------------
+  // THE TRANSCRIPT DESYNC, as a gate. A ratified name must be renamed EVERYWHERE inside a code
+  // environment or NOWHERE. Renamed in some places and not others means the page shows one thing
+  // under two names -- a REPL whose input and its own echo disagree, which is fully English, fully
+  // fluent, and factually false. Every existing gate is blind to it: the key set does not change, so
+  // the orphan count cannot move; the unit resolves, so the fallback count cannot move; and the
+  // surviving Swedish is usually a word with no åäö, so the Swedish percentage cannot move either.
+  //
+  // This is the family that kept recurring through 2026-11: #990/#1023, the `goddag` echo, `//
+  // defined class Gurka`, `nu!`, `Punkt` in the quiz answer cells, and the Scanner demo where
+  // `slut -> end` renamed the echo while the input literal kept `slut`. In every case the cause is
+  // the same: different mechanisms reach different positions. `id` reaches a bare token but never a
+  // literal; `codeStr` reaches a whole literal but not a bare token; neither reaches a comment in a
+  // .tex code env, and until recently neither reached inside apostrophes.
+  //
+  // Counting rather than guessing: for each entry (sv -> en) applicable to a file, count whole-token
+  // occurrences of `sv` in each SOURCE env and in the matching MIRROR env. Equal counts mean nothing
+  // was renamed there (a different problem -- unreachable, not desynced). Zero in the mirror means
+  // all of it was. Anything strictly between is a partial rename, and that is what this reports.
+  //
+  // Clamped envs are skipped: inside `\ifswedish` both branches are hand-final, so the Swedish branch
+  // keeping Swedish is correct and would otherwise look like a partial rename in every clamped file.
+  // Needs the mirror, like I9, and says so rather than silently passing when it is absent.
+  val pairsForDesync = Inv.texFiles(root).flatMap(f => Inv.mirrorOf(root, f).map(f -> _))
+  case class Partial(file: String, env: Int, sv: String, en: String, srcN: Int, mirN: Int)
+  val partials = scala.collection.mutable.ArrayBuffer.empty[Partial]
+  if pairsForDesync.isEmpty then
+    println()
+    println("=== I12 partial rename: SKIPPED, no mirror on disk (run autotranslate first) ===")
+  else
+    val envAlt2 = Inv.codeEnvs.toSeq.map(java.util.regex.Pattern.quote).mkString("|")
+    val envRe2 = ("(?s)(\\\\begin\\{(" + envAlt2 + ")\\})(.*?)(\\\\end\\{\\2\\})").r
+    // Drop %-commented lines before counting, exactly as Code.translate does with skipTexComments.
+    // They are disabled code: never rendered, never translated, and a Swedish name left on one is not
+    // a desync. Without this, lect-w05-classes reported `Björn` partial twice purely because three
+    // `% scala> println(s"Björn ...")` lines sit in otherwise-renamed envs.
+    def live(env: String): String =
+      env.linesIterator.filterNot(_.trim.startsWith("%")).mkString("\n")
+    def tokenCount(hay: String, tok: String): Int =
+      java.util.regex.Pattern.compile(raw"(?<![\p{L}\p{N}_])" + java.util.regex.Pattern.quote(tok) +
+        raw"(?![\p{L}\p{N}_])").matcher(live(hay)).results().count().toInt
+    for (src, mir) <- pairsForDesync if !src.getFileName.toString.startsWith("old-") do
+      val rel = root.relativize(src).toString
+      val svText = Files.readString(src)
+      val clamps = Latex.ifswedishRanges(svText)
+      val svEnvs = envRe2.findAllMatchIn(svText)
+        .filterNot(m => clamps.exists(r => m.start >= r.start && m.start < r.end))
+        .map(_.group(3)).toVector
+      val enEnvs = envRe2.findAllMatchIn(Files.readString(mir)).map(_.group(3)).toVector
+      // envs are emitted 1:1 by the mirror; if the counts differ the pairing is unsafe, so skip the
+      // file rather than report against the wrong env.
+      if svEnvs.size == enEnvs.size then
+        val entries = (CodeGlossary.id ++ CodeGlossary.overridesFor(rel)).toVector ++
+                      (CodeGlossary.codeStr ++ CodeGlossary.codeStrFor(rel)).toVector
+        for (i, (svEnv, enEnv)) <- svEnvs.zip(enEnvs).zipWithIndex.map(_.swap) do
+          for (sv, en) <- entries if sv.forall(c => c.isLetterOrDigit || c == '_') && sv.length > 2 do
+            val n = tokenCount(svEnv, sv)
+            if n > 0 then
+              val m = tokenCount(enEnv, sv)
+              if m > 0 && m < n then partials += Partial(rel, i, sv, en, n, m)
+    println()
+    println(s"=== I12 partial rename: ${partials.size} name(s) renamed in SOME places in one code env ===")
+    println("    a transcript whose input and its own echo disagree is fluent English and false")
+    for p <- (if verbose then partials.toVector else partials.toVector.take(12)) do
+      println(f"      ${p.file}%-46s env ${p.env}%3d  ${p.sv} -> ${p.en}: ${p.srcN} in source, ${p.mirN} left")
+    if !verbose && partials.size > 12 then println(s"      ... ${partials.size - 12} more (--list for all)")
+
   // ---- I11: override key boundary ---------------------------------------------------------------
   // The build's orphan ratchet counts override keys that matched nothing, but it needs a full run and
   // names only the first ten. This derives the same set from the sources alone, and -- the point --
@@ -746,6 +816,29 @@ object Inv:
   // rename does compile and only renders in the wrong colour -- a real defect, but a typographic one
   // whose remedy (pick another word, or de-style it in the .cls) is BR's call, so it reports.
   val globalReserved = globalHits.filter((_, en) => reserved(en))
+  // I12 is a RATCHET, not a hard zero: there is a real backlog of partial renames, several of them
+  // blocked on a vocabulary decision rather than on mechanism. Failing the run on day one would just
+  // teach everyone to skim past the failure line -- which is exactly what the orphan gate's standing
+  // red did here in November, and how a `[Latex.ifswedishRanges] WARNING` sat unread in a run log
+  // twice while a module went untranslated. Skipped entirely when no mirror is on disk.
+  val partialBaseline =
+    val f = root.resolve("autotranslate").resolve("partial-rename-baseline.txt")
+    if !Files.isRegularFile(f) then Int.MaxValue
+    else Files.readAllLines(f).asScala.map(_.trim).filter(l => l.nonEmpty && !l.startsWith("#"))
+      .lastOption.flatMap(_.toIntOption).getOrElse(Int.MaxValue)
+  val partialOverBaseline = pairsForDesync.nonEmpty && partials.size > partialBaseline
+  if pairsForDesync.nonEmpty && partialBaseline != Int.MaxValue then
+    if partialOverBaseline then
+      println(s"  [I12] FAIL: measured ${partials.size} exceeds committed baseline $partialBaseline")
+      println( "    a name renamed in some places and not others inside one code environment. Find")
+      println( "    the half the chosen mechanism cannot reach -- a bare token needs `id`, a whole")
+      println( "    literal needs `codeStr` -- and add the matching entry so both move together.")
+    else if partials.size < partialBaseline then
+      println(s"  [I12] OK: measured ${partials.size} within baseline $partialBaseline " +
+              s"— ratchet can tighten: commit ${partials.size}")
+    else println(s"  [I12] OK: measured ${partials.size} within baseline $partialBaseline")
+
   println(s"summary: ${stranded.size} stranded by rename, ${disguised.size} disguised failures, " +
-          s"${boundary.size} boundary keys, ${variants.size} whitespace-variant literals")
-  if stranded.nonEmpty || globalReserved.nonEmpty then System.exit(1)
+          s"${boundary.size} boundary keys, ${variants.size} whitespace-variant literals, " +
+          s"${partials.size} partial renames")
+  if stranded.nonEmpty || globalReserved.nonEmpty || partialOverBaseline then System.exit(1)
