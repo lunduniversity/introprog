@@ -675,7 +675,21 @@ object CodeGlossary:
       "sant" -> "true", "falskt" -> "false",
       "Jättegurkan" -> "The giant cucumber", "är" -> "is", "meter" -> "meters", "lång" -> "long",
       "gott" -> "tasty", "inte" -> "not", "har" -> "has", "bokstäver" -> "letters",
-      "Namnet" -> "The name"),
+      "Namnet" -> "The name",
+      // Two exercises in this file are BROKEN, not merely half translated, because the global
+      // codeStr renames the literal `"hej"` and nothing reached the output it produces.
+      //   Task 11 asks the reader to reorder `print("san"); print("!"); println("hi")` so that it
+      //   prints the word shown underneath -- and the word shown is still `hejsan!`. No ordering
+      //   of hi/san/! yields it, and the printed solution does not either.
+      //   The `"hi" * 3` task answers itself with `value: "hejhejhej"`.
+      // Fixed by making the OUTPUT follow the code: `hisan!` and `san!hi`. That is not a word, but
+      // the exercise is about statement order and print vs println, and a correct exercise in a
+      // made-up greeting beats a charming one the reader cannot solve. Keeping the pun would mean
+      // splitting an English word across the three calls (`hel`+`lo`), which cannot be scoped: six
+      // other `"hej"` literals in this same file -- the string-repeat task, three error demos and
+      // the nested println -- all want `hi`.
+      // `hej` also closes `hej w!` and `hej z!`, whose literals the hej cache rows now render `hi`.
+      "hej" -> "hi", "hejsan" -> "hisan"),
     // `typ` -> `kind`, scoped here after the w08 regression described in the id map above. BR ratified
     // "`kind` is fine where it means a type; leave it where it is filler" (#993) -- this file is the
     // where-it-means-a-type case, `class Bil(val typ: String)` -> `class Car(val kind: String)`, three
@@ -788,6 +802,16 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // the LITERAL halves of the two w01 exercises fixed in perFileId above.
+    // `hejhejhej` is the answer to `"hi" * 3`, quoted in prose as \code{"hejhejhej"}; an inline
+    // \code is a code region, so a whole-literal key reaches it. No arithmetic rides on it -- the
+    // solution states the value only, not its length.
+    // `hejsan svejsan` is collateral: it is the only OTHER bare `hejsan` in the file, in the
+    // missing-parenthesis solution, and the perFileId entry renames its echo. Renaming the literal
+    // too keeps that pair agreeing. Both halves stay a nonsense rhyme, which is what the Swedish is.
+    "w01-intro-exercise" -> Map(
+      "hejhejhej" -> "hihihi",
+      "hejsan svejsan" -> "hisan svejsan"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
