@@ -7,6 +7,14 @@ object CodeGlossary:
     "Grönsak" -> "Vegetable", "grönsak" -> "vegetable", "Grönsaker" -> "Vegetables", "grönsaker" -> "vegetables",
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
+    // `banan` completes the package path those two already half-renamed. w04's packaging
+    // exercise declares `package gurka.tomat.banan` and then lists the compiled tree,
+    // `./gurka/tomat/banan/p1/p11` and so on, so with only the first two ratified the page
+    // shows `package cucumber.tomato.banan` -- two thirds of one dotted name in English.
+    // Measured with renderCodeIds + a marker: `banan` is on 17 code-region lines, in w04, its
+    // old- twin and one commented REPL line in w13, and every one of them is this path.
+    // The FRUIT `"banan"` is a different thing in a different map, a whole string literal.
+    "banan" -> "banana",
     "vikt" -> "weight", "ärRutten" -> "isRotten", "rutten" -> "rotten",
     "slumpvikt" -> "randomWeight", "slumprutten" -> "randomRotten",
     "slumpgurka" -> "randomCucumber", "slumptomat" -> "randomTomato", "slumpgrönsak" -> "randomVegetable",
@@ -402,6 +410,19 @@ object CodeGlossary:
     // the w05-classes slide agree with the one next door. Paired with the perFileId `najs` entry below:
     // the literal is printed by the code, and the REPL echoes it back BARE on the following line.
     "najs toString" -> "nice toString",
+    // the gurka/tomat PRINT demos, whose output is already English and whose code is not.
+    // `gurka` and `tomat` are ratified ids, so the bare words a transcript echoes are renamed,
+    // but an id never enters a string literal -- so two slides show Swedish code above English
+    // output. lect-w03-functions' `upprepa` control structure has `print(" gurka")` /
+    // `print(" tomat")` directly above a transcript reading `cucumber cucumber tomato ...`, and
+    // lect-w02-codestruct's Range loops have `print(s" gurka $i")` answered by ` cucumber 0
+    // cucumber 1 ...`. Four separate keys because codeStr matches a WHOLE literal and these are
+    // four distinct ones; the leading space is part of each. The `$i` is copied through
+    // unchanged, since a codeStr hit replaces the literal wholesale and skips renameInterp.
+    " gurka" -> " cucumber",
+    " tomat" -> " tomato",
+    " gurka $i" -> " cucumber $i",
+    " tomat $i" -> " tomato $i",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
     "Muuuuuuu" -> "Mooooo", "Nöffnöff" -> "Oink", "Gnääääägg" -> "Neigh",
     // PERSON: the researcher's title value (Task 5 REPL: new Researcher(..., "Doktorand")) — BR-ratified 2026-07-21.
