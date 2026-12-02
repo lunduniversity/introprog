@@ -585,7 +585,19 @@ object CodeGlossary:
     // the same where-it-means-a-type case in the Kojo "strange names" program: the parameter `typ: String`
     // and its uses `namn+": "+typ`, `typ.size`. It rendered `kind` under the old global entry; scoping it
     // in #1017 would otherwise quietly revert it to `typ`.
-    "w01-intro-lab" -> Map("typ" -> "kind"),
+    // `typeName`, NOT `kind`. The comment above was right that this parameter means a TYPE and the
+    // value contradicted it. `typ: String` holds the name of a type -- the calls pass `"Int"` -- and
+    // the program prints it as `namn+": "+typ`, producing `x: Int`. In a programming course `kind`
+    // is worse than vague: kinds classify types, so it names a different concept in the one context
+    // where the distinction matters. The literal `type` is not available, being reserved in Scala
+    // and illegal as a parameter name, so the English spells out what the Swedish abbreviates.
+    // `värde` joins it: same program, same four-parameter header, and leaving it behind is why the
+    // block read `def cucumber(x: Double, y: Double, name: String, kind: String, värde:String)` --
+    // three parameters renamed and the fourth Swedish. Measured with renderCodeIds and a marker:
+    // in this file `typ` is on 3 code-region lines and `värde` on 4, and all 7 are this one program.
+    // w05-classes-exercise keeps `kind`: there `typ` is `class Bil(val typ: String)`, the kind of
+    // car, which is a different word that happens to share a Swedish spelling.
+    "w01-intro-lab" -> Map("typ" -> "typeName", "värde" -> "value"),
     // `fyll` -> `fill` is ratified in #993's w07 table, but it is a Kojo command AND one of our own
     // example names, in different files. Scoped to the three where it is genuinely ours:
     //   Scala: w04-objects-exercise (`def fyll(p: Pt)(s: Int)`), lect-w07-seq (`fyll(42, ...)`),
