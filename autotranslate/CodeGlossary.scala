@@ -59,6 +59,16 @@ object CodeGlossary:
     // an `old-` module, but the earlier comment here claimed ZERO and that was simply wrong. The
     // `Namn:` lines in w12-assignment-bank are prose (`\textbf{...}`, no code env) and are not reached.
     "Namn" -> "Name",
+    // The bare halves of the w01 solution outputs (`\item Output: \code{falskt}`, `\code{1:krona 2:klave}`).
+    // Paired with the codeStr entries on the same words: the quoted literal is what the code prints,
+    // these are the answer the book prints beside it. The id map only enters CODE regions, so the prose
+    // occurrences are never touched. `sant`/`falskt` are NOT here -- their values are Scala keywords, so
+    // a global entry would turn a future `val sant` into `val true`; they are scoped in perFileId below.
+    "krona" -> "heads", "klave" -> "tails",
+    // `morot` joins the ratified vego family (Gurka/Tomat are already global): it is a command-line
+    // argument in lect-w02-codestruct's `scala run ... -- 2 morot gurka tomat` and its echo, where both
+    // of its neighbours already render English. 3 occurrences corpus-wide, all this demo.
+    "morot" -> "carrot",
     "Akademiker" -> "Academic", "Forskare" -> "Researcher", "IckeAkademiker" -> "NonAcademic",
     // lowercase val-name forms (Task 5 REPL: `val akademiker = new Academic(...)`) — same words as the classes
     // above, just lowercased per Scala val-naming convention — BR-ratified 2026-07-21.
@@ -415,6 +425,54 @@ object CodeGlossary:
     // identifiers themselves -- a codeStr hit skips renameInterp.
     "Namn: $efternamn, $förnamn" -> "Name: $lastName, $firstName",
     "Namn:" -> "Name:",
+    // w01 solutions (1.3.1). Each literal is printed by code AND quoted back as bare text in the worked
+    // solution, so each needs a codeStr entry here and an id entry for the bare form -- translate one
+    // side only and the solution stops matching the code it solves. `krona`/`klave` are the two FACES of
+    // a coin; the model had read `krona` as the Scandinavian currency and emitted "krone", so code and
+    // answer disagreed twice over. `TRE` gets no id entry: it has no bare occurrence anywhere.
+    "TRE" -> "THREE",
+    "sant" -> "true",
+    "falskt" -> "false",
+    "krona" -> "heads",
+    "klave" -> "tails",
+    // w01's if/while/for demos print these and the REPL echoes them back bare. The echo was ALREADY
+    // English -- `gurka`/`tomat` are ratified identifiers and the id map reaches bare output -- while the
+    // literals producing it were not, so the page showed `println("gurka")` above output saying
+    // `cucumber`. Same pair, different map: one renames tokens, this one whole literals.
+    "gurka" -> "cucumber",
+    "tomat" -> "tomato",
+    "gurka nr $i" -> "cucumber nr $i",
+    " gurka " -> " cucumber ",
+    // task 21's remaining values. Whole-literal keys, so the ~50 PROSE occurrences of `gott` are not
+    // reachable from here at all. `tasty` and not `good` (BR on #993): this is food, and the `str`
+    // list in this same file has used tasty throughout all along.
+    //
+    // BOTH branches of the expression, and the second one is the point. `str` already carries
+    // `"inte gott" -> "not tasty"` fifty lines above, and I first assumed that covered the `else`.
+    // It does not -- `str` never reaches a whole literal inside a code env -- so with only `gott`
+    // here the build fell through to a cache row and printed
+    //     scala> if vegetable == "tomato" then "tasty" else "not good"
+    //     res0: String = not tasty
+    // in w01-intro-exercise.tex:1074-1075: the expression and the REPL's own echo of its result,
+    // two lines apart, disagreeing about one Swedish phrase. The echo is bare text and reached by
+    // the perFileId `gott`/`inte` entries below; only a whole-literal key reaches the `else`.
+    "gott" -> "tasty",
+    "inte gott" -> "not tasty",
+    "banan" -> "banana",
+    // w06's exception demo, paired with the scoped id entries in perFileId: these are the quoted
+    // literals the code throws and prints, those are the bare words the REPL echoes back.
+    // LOVESTORM, not "storm wind" (BR on #993). `Fångad av en stormvind` is the 1991 Eurovision
+    // winner, and the song's own English title is "Captured by a Lovestorm" -- so this is a
+    // TRANSLATED TITLE, not a compound noun to be rendered literally, and the joke survives only if
+    // the English uses the title the song actually has. Lower case in the literal because it is the
+    // exception's message, mid-sentence.
+    // Two spellings: the slides throw `Exception("stormvind")`, w06-patterns-exercise throws
+    // `Exception("stormvind!")`. codeStr matches a whole literal, so each needs its own entry --
+    // the same reason the dice demo needs both `"GRATTIS! "` and `"GRATTIS!"`.
+    "stormvind" -> "lovestorm",
+    "stormvind!" -> "lovestorm!",
+    "Fångad av en " -> "Captured by a ",
+    "akta dig!!!" -> "watch out!!!",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
     // above. Both spellings are needed because codeStr matches a WHOLE literal exactly -- the dice loop
@@ -552,7 +610,7 @@ object CodeGlossary:
     // because `najs` also appears in lect-w07-enums at `val res0: String = najs` -- and that line is a
     // bug in the SWEDISH source, which feeds `Veg.Tomato("nice")` and then echoes `najs`. Renaming it
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
-    "lect-w05-classes" -> Map("najs" -> "nice"),
+    "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
@@ -576,6 +634,62 @@ object CodeGlossary:
     // would start corrupting the Kojo table the moment it merges. Every other `bredd`/`höjd` in the
     // corpus is prose, which the id map does not enter.
     "w04-objects-lab" -> Map("bredd" -> "width", "höjd" -> "height"),
+    // w01's edit/compile/test loop is pseudocode in a Code env, so the id map is the only thing that
+    // reaches it; the prose above the block already reads "edit; compile; find errors". Scoped because
+    // `upprepa` is a control-structure demo name in 6 other files and `kompilera` is an ordinary Swedish
+    // verb with 58 corpus occurrences -- in THIS file each occurs exactly once, in that one block.
+    // (`testa` -> `test` is already ratified globally.)
+    "lect-w01-intro" -> Map("upprepa" -> "repeat", "editera" -> "edit", "kompilera" -> "compile"),
+    // The bare half of w06's exception demo: the REPL echoes `Fångad av en stormvind` three times, which
+    // only the id map reaches. `av` and `en` are ordinary Swedish words and would be catastrophic as
+    // global entries. Measured first: in THIS file's code regions each of the four occurs exactly 3
+    // times, all on those echo lines, so the scope fires nowhere else.
+    // `Captured by a lovestorm`, matching the song's own English title (BR on #993) and the two
+    // codeStr literals above, so the echo says exactly what the code printed.
+    "lect-w06-exceptions" -> Map("Fångad" -> "Captured", "av" -> "by", "en" -> "a",
+      "stormvind" -> "lovestorm"),
+    // The SAME demo in the compendium, where the prose also names the message:
+    //   \item Ett undantag med felmeddelandet \code{stormvind!} kastas ...
+    // `\code{}` content is a code region, so only the id map reaches that bare token -- and without
+    // it the page would throw `Exception("lovestorm!")` while the sentence describing it still said
+    // `stormvind!`. The literal renames via codeStr, the prose reference via this, both or neither.
+    // ONLY `stormvind`. Measured with renderCodeIds and a marker value: in this file `av`, `en`
+    // and `Fångad` have ZERO code-region occurrences -- the printed line is a literal that
+    // codeStr handles, and this demo shows no echo -- so entries for them would match nothing.
+    "w06-patterns-exercise" -> Map("stormvind" -> "lovestorm"),
+    // ONE entry per file: a Map literal keeps the LAST duplicate key and silently drops the rest, so a
+    // second `"w01-intro-exercise" -> Map(...)` elsewhere in this map would delete everything here.
+    //
+    // `akta`/`dig`: `\item[4:] \code{akta dig!!!}` has no prose, so unit-probe finds no translation
+    //   unit and Overrides has no key to attach to. `dig` is a Swedish pronoun with 223 corpus
+    //   occurrences, but in this file its other uses are prose (`lär dig`, `Tänk dig`), which the id map
+    //   never enters, and the two inside the string literal are copied verbatim by copyStr.
+    // `sant`/`falskt`: values are Scala KEYWORDS, so a global entry would emit `val true`.
+    // `Jättegurkan`/`är`/`meter`/`lång`: task 35's echo is bare output -- a cache row for it is dead on
+    //   arrival. These are prose words, scoped to death: each occurs exactly once in this file's code.
+    // `gott`/`inte`: task 21's echoed value, `tasty` per BR on #993 since this is food. Without
+    //   `inte` the solution would read `inte tasty` while the literal above it says `"not tasty"`;
+    //   `inte` occurs exactly once in this file's code regions.
+    // `har`/`bokstäver`: task 26's expected output, which maps 1:1.
+    "w01-intro-exercise" -> Map("akta" -> "watch", "dig" -> "out",
+      "sant" -> "true", "falskt" -> "false",
+      "Jättegurkan" -> "The giant cucumber", "är" -> "is", "meter" -> "meters", "lång" -> "long",
+      "gott" -> "tasty", "inte" -> "not", "har" -> "has", "bokstäver" -> "letters",
+      "Namnet" -> "The name",
+      // Two exercises in this file are BROKEN, not merely half translated, because the global
+      // codeStr renames the literal `"hej"` and nothing reached the output it produces.
+      //   Task 11 asks the reader to reorder `print("san"); print("!"); println("hi")` so that it
+      //   prints the word shown underneath -- and the word shown is still `hejsan!`. No ordering
+      //   of hi/san/! yields it, and the printed solution does not either.
+      //   The `"hi" * 3` task answers itself with `value: "hejhejhej"`.
+      // Fixed by making the OUTPUT follow the code: `hisan!` and `san!hi`. That is not a word, but
+      // the exercise is about statement order and print vs println, and a correct exercise in a
+      // made-up greeting beats a charming one the reader cannot solve. Keeping the pun would mean
+      // splitting an English word across the three calls (`hel`+`lo`), which cannot be scoped: six
+      // other `"hej"` literals in this same file -- the string-repeat task, three error demos and
+      // the nested println -- all want `hi`.
+      // `hej` also closes `hej w!` and `hej z!`, whose literals the hej cache rows now render `hi`.
+      "hej" -> "hi", "hejsan" -> "hisan"),
     // `typ` -> `kind`, scoped here after the w08 regression described in the id map above. BR ratified
     // "`kind` is fine where it means a type; leave it where it is filler" (#993) -- this file is the
     // where-it-means-a-type case, `class Bil(val typ: String)` -> `class Car(val kind: String)`, three
@@ -599,7 +713,14 @@ object CodeGlossary:
     // `ord` (97 corpus-wide) and `meningar` (13) are ordinary words; here they are the counters in
     // `println(s"# ord : ${count.words(s)}")`. Merged into the existing entry for the same reason.
     "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences", "funkar" -> "works"),
-    "lect-w07-seq" -> Map("fyll" -> "fill"),
+    "lect-w07-seq" -> Map("fyll" -> "fill", "hej" -> "hi"),
+    // `hej` in four more files whose ONLY hej literal is the bare `"hej"`, which the global codeStr
+    // already renders `hi`. Scoped and not global, because other files mix in compound literals
+    // (`"hej 42"`, `"hej hej hemskt mycket hej"`, `"hej w!"`, `"hejsan"`) that a bare-token entry
+    // cannot reach -- renaming the echo there would CREATE the desync instead of closing it.
+    "lect-w09-collections" -> Map("hej" -> "hi"),
+    "w07-sequences-exercise" -> Map("hej" -> "hi"),
+    "w09-setmap-lab" -> Map("hej" -> "hi"),
     "lect-wjava-body" -> Map("fyll" -> "fill"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
@@ -681,6 +802,16 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // the LITERAL halves of the two w01 exercises fixed in perFileId above.
+    // `hejhejhej` is the answer to `"hi" * 3`, quoted in prose as \code{"hejhejhej"}; an inline
+    // \code is a code region, so a whole-literal key reaches it. No arithmetic rides on it -- the
+    // solution states the value only, not its length.
+    // `hejsan svejsan` is collateral: it is the only OTHER bare `hejsan` in the file, in the
+    // missing-parenthesis solution, and the perFileId entry renames its echo. Renaming the literal
+    // too keeps that pair agreeing. Both halves stay a nonsense rhyme, which is what the Swedish is.
+    "w01-intro-exercise" -> Map(
+      "hejhejhej" -> "hihihi",
+      "hejsan svejsan" -> "hisan svejsan"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
