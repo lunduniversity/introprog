@@ -1501,7 +1501,7 @@ The same applies between all primitive types and their wrapper classes:""",
     // functions are first-class VALUES -- so the two are deliberately rendered differently.
     """Funktioner är \emph{äkta värden} i Scala%\footnote{I likhet med t.ex. Javascript, men till skillnad från t.ex. Java.}
 . Det betyder att variabler kan ha funktioner som värden och funktionsvärden kan vara argument till funktioner som har funktionsparametrar."""
-      -> """Functions are \emph{actual values} in Scala%\footnote{Like e.g. Javascript, but unlike e.g. Java.}
+      -> """Functions are \emph{first-class values} in Scala%\footnote{Like e.g. Javascript, but unlike e.g. Java.}
 . This means that variables can have functions as values and function values can be arguments to functions that have function parameters.""",
 
     // ── chapter 2, the same emphasis-only failure in two more places ───────────────────────────
@@ -1524,4 +1524,24 @@ The same applies between all primitive types and their wrapper classes:""",
       -> "Kim Kodmagiker thinks that",
     "Hjälp Kim Kodmagiker att lägga till fler operatorer på värden av typen \\code{Int}, som gör att det även går att använda \\code{Math.subtractExact} och \\code{Math.addExact} smidigt."
       -> "Help Kim Kodmagiker add more operators to values of type \\code{Int}, so that \\code{Math.subtractExact} and \\code{Math.addExact} can also be used conveniently.",
+
+    // ── `äkta värden` is FIRST-CLASS VALUES (BR on #993) ────────────────────────────────────────
+    // The sense here is not purity -- `äkta funktion` is the pure one, rendered "pure function" --
+    // but that functions ARE values: assignable, passable, returnable. The glossary already pairs
+    // the English with `förstklassiga värden`, so this follows the term that exists rather than a
+    // new one. The four units below are every remaining site BR listed.
+    //
+    // Two of them were not merely off-term. `lect-w03-functions:395` rendered "A function is a
+    //   \Alert{actual value}." -- wrong article, and a double space where \Alert{} was restored.
+    // `w03-functions-exercise-goals:9` rendered "functions that RETURN actual values", which is a
+    //   different claim from "functions AS values" and would teach the wrong thing.
+    "Funktioner är äkta värden i Scala"
+      -> "Functions are first-class values in Scala",
+    "En funktion är ett \\Alert{äkta värde}."
+      -> "A function is a \\Alert{first-class value}.",
+    // one key, three files: lect-w03-functions:61 and :858, and lect-wjava-body:390
+    "funktioner som äkta värden"
+      -> "functions as first-class values",
+    "Kunna använda funktioner som äkta värden."
+      -> "Be able to use functions as first-class values.",
   )
