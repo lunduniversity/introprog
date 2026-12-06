@@ -145,6 +145,15 @@ object Latex:
     * The mirror's code-env / inline-code translation uses this to LEAVE hand-clamped code alone: both branches
     * of a `\ifswedish<sv>\else<en>\fi` clamp are already final, so translating inside one would mutate the
     * Swedish branch (e.g. rename `väsnas`->`makeNoise` while its neighbours stay Swedish -> a mixed listing). */
+  /** Clamp ranges that ran to end of file over code environments -- see the note at the recording
+    * site below. Appended to by `ifswedishRanges`, read by Main to FAIL a full run. Caller sets the
+    * label (the file being scanned) so the message can name it; empty means the corpus is clean. */
+  val unbalancedClampsWithCode = scala.collection.mutable.ArrayBuffer.empty[String]
+
+  /** The file currently being scanned, so a recorded clamp can name it. Set by Translate per file;
+    * empty is fine (the offset alone still identifies the range). */
+  var scanLabel: String = ""
+
   def ifswedishRanges(s: String): Seq[(start: Int, end: Int)] =
     val out = scala.collection.mutable.ArrayBuffer[(start: Int, end: Int)]()
     val tag = "\\ifswedish"; var i = 0
@@ -164,6 +173,14 @@ object Latex:
           val hasCode = verbatimEnvs.exists(env => swallowed.contains("\\begin{" + env + "}")) ||
             swallowed.contains("\\code{") || swallowed.contains("\\jcode{") || swallowed.contains("\\lstinline{")
           if hasCode then
+            // RECORDED, not just printed. This is never benign: the swallowed region holds code envs,
+            // so they are silently skipped -- not translated, and not counted by any ratchet either,
+            // which is exactly why it has to fail rather than warn. On 2026-11-29 one such range cost
+            // two builds: an explanatory comment that merely NAMED \ifswedish opened a bogus range,
+            // matchFi then read the real clamp below it as a nested open, and the remaining 760 lines
+            // of the module stopped being translated. The warning was in the log twice and was missed.
+            // Same shape as Translate.usedOverrideKeys: the detector records, Main does the gating.
+            unbalancedClampsWithCode += s"${if scanLabel.isEmpty then "" else scanLabel + " "}offset $k"
             System.err.println(s"[Latex.ifswedishRanges] WARNING: \\ifswedish at offset $k has no matching \\fi " +
               "(range runs to end of file) and swallows code env(s): they go untranslated and ungated.")
         out += ((start = k, end = e)); i = e
