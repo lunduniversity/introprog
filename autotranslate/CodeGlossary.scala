@@ -572,6 +572,26 @@ object CodeGlossary:
     "w09-setmap-exercise" -> Map(
       "fem" -> "five", "gurkor" -> "cucumbers", "är" -> "are", "fler" -> "more",
       "än" -> "than", "fyra" -> "four", "tomater" -> "tomatoes"),
+    // Chapter 2.3's REPL transcripts, which print their own output in Swedish under English code.
+    // Three tasks, one cause: a transcript's output is BARE text, neither comment nor literal, so
+    // `Code.translate` copies it verbatim and only this map can reach it, one token at a time.
+    //   Task 3  the code reads `val sum = (1 to n).sum` and prints
+    //           `The sum of the first $n numbers is: $sum` -- the literal has a cache row keyed on
+    //           the post-rename text, so even `$summa` was respelled -- and the two transcripts
+    //           around it still read `Summan av de 1000 första talen är: 500500`.
+    //   Task 8  `println(s"x is $x, y is $y")` answered by `x är 43, y är 42`.
+    //   Task 9  `scala run swap-args.scala -- hej alla barn` echoing `barn alla hej`, plus the
+    //           NumberFormatException two tasks earlier that quotes the same argument back.
+    // `är`, `av`, `de` and `alla` are ordinary Swedish words, so this is scoped -- but within this
+    // file it is also SAFE, which took a corrected measurement to see. The pseudocode blocks here
+    // (`\Input{Array $args$ med strängar som alla innehåller heltal}`) look like they would collide,
+    // and they do not: `\begin{algorithm}` is a code env for MASKING but is not in
+    // `Translate.scalaCodeEnvs`, so the id map never enters it. Every line these nine keys touch in
+    // this file is one of the transcripts above, or a `%`-disabled one that is never typeset.
+    "w02-programs-exercise" -> Map(
+      "Summan" -> "The sum", "av" -> "of", "de" -> "the", "första" -> "first",
+      "talen" -> "numbers", "är" -> "is",
+      "hej" -> "hi", "alla" -> "all", "barn" -> "children"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
