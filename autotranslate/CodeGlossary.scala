@@ -475,7 +475,7 @@ object CodeGlossary:
     // one renames the method, this one the literal it prints, and half the pair leaves a method called
     // `oink` printing something else. Trailing space is part of the literal. The entry has to be here
     // rather than left to the cache, which renders it `nope` (translate-code-cache.tsv:1109).
-    // `oink` not `nuff` (BR on #993), matching the ratified `Nöffnöff` -> `Oink` two lines below --
+    // `oink` not `nuff` (BR on #993), matching the ratified `Nöffnöff` -> `Oink oink` below --
     // which is the entry I should have followed in the first place instead of coining `nuff`.
     "nöff " -> "oink ",
     // The Scanner demo's INPUT literal, lect-wjava-body:1238. codeStr matches a whole literal, and
@@ -781,8 +781,8 @@ object CodeGlossary:
     // the bare echo of that last token, eleven lines down, still prints `slut`.
     // The SwitchForgotBreak output transcript (J.1.14) printed "Skriv vegetable: / gurka / gott! /
     // mycket gott!" -- the id map had already renamed `grönsak`, so three bare tokens were all that
-    // was left. "good", not "tasty": the program's own source renders `är gott!` as "is good!",
-    // and the transcript has to match the listing directly above it. "Write", not "Enter":
+    // was left. "tasty" (BR on #993): the listing's own `är gott!` / `mycket gott!` cache rows say
+    // tasty too, and the transcript has to match the listing directly above it. "Write", not "Enter":
     // the listing renders `Skriv grönsak:` as "Write vegetable:" from its cache row, and an
     // idiomatic "Enter" here would have the prompt differ between the program and its own output.
     // Scoped, and this is not a formality: Skriv/gott/mycket occur 160/51/131 times corpus-wide
