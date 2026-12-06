@@ -2,6 +2,7 @@
 //> using jvm 21
 //> using dep com.lihaoyi::os-lib:0.11.8
 //> using file ../CodeGlossary.scala
+//> using file ../Code.scala
 //> using file ../Latex.scala
 
 // COMPILE GATE for the mirror's example-code translation (#947/#948 + the personExample s-interp fix).

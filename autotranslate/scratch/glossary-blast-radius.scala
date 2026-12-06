@@ -2,6 +2,7 @@
 //> using jvm 21
 //> using dep com.lihaoyi::os-lib:0.11.8
 //> using file ../CodeGlossary.scala
+//> using file ../Code.scala
 
 // Glossary blast-radius check (born as the PR #943 review probe, promoted here post-merge).
 // Runs the production CodeGlossary over every .scala/.java file that Main.scala would mirror,

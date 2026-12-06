@@ -2,6 +2,7 @@
 //> using jvm 21
 //> using file ../Latex.scala
 //> using file ../CodeGlossary.scala
+//> using file ../Code.scala
 //> using file SwedishScore.scala
 
 // TRIAGE for the hand-written `compendium-todo` inventory: for every fragment listed there, find where
