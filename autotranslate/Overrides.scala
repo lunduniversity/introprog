@@ -706,6 +706,40 @@ object Overrides:
       """Akka offers automatic multithreading with so-called thread pools and enables advanced parallel programming at a high abstraction level, where you don't have to create instances of the class \code{Thread} yourself. Instead you can simply place your code wrapped in \code|Future{ "körs parallellt" }| after importing what is needed.""",
 
     // ── w06-patterns-exercise: remaining clean prose (Färg/Gurka kept as code) ──
+    // 6.2.1 Task 4. The sentence clamps EIGHT card terms and leaves the ninth bare, so the English
+    // read "the outer object Kortlek" above a block declaring `object Deck`. Done here and NOT by
+    // clamping `\textbf{Kortlek}` in the source: this sentence is its own 130-character unit, so
+    // editing it kills its cache key, and the first attempt did exactly that -- the whole sentence
+    // came back Swedish, which is worse than the one Swedish word it set out to fix.
+    // `Deck` is not coined: `:284` already reads \ifswedish\code{Kortlek}\else\code{Deck}\fi.
+    """Passa även på att skriva en \code{import}-sats för det yttre objektet \textbf{Kortlek}, så medlemmarna av objektet kan nås enkelt.""" ->
+      """Also make sure to write an \code{import} statement for the outer object \textbf{Deck}, so that the members of the object can be accessed easily.""",
+    // 6.2.1 Task 6's solution, in two units. The guard letter is the whole point of the task and it
+    // is wrong in English: the demo matches on `startsWith`, and the English value is `cucumber`,
+    // so the sentence must say $c$. The `\else` branch of the binding is corrected with it.
+    // An override rather than a clamp for the same reason as above -- these are live units with
+    // cache rows, and changing the Swedish text in place would strand them.
+    """har dock en gard att strängen måste börja med $g$ vilket gör så endast \ifswedish\code{val g = "gurka"}\else\code{val g = "cucumber"}\fi{} matchar med denna.""" ->
+      """has however a guard that the string must start with $c$ which makes only \ifswedish\code{val g = "gurka"}\else\code{val c = "cucumber"}\fi{} match it.""",
+    """plockas dock upp av \code{vadsomhelst} som är utan gard.""" ->
+      """is however picked up by \code{anything}, which has no guard.""",
+    // 6.2.1 Task 3's opening paragraph, which reached the reader entirely in Swedish. Not a cache
+    // miss: the cache holds TWO rows for it, 317 and 345 masked characters, and BOTH store the
+    // Swedish as its own English -- give-up rows, which every gate reads as a success.
+    // The key is the unit-probe `clean:` line, 388 characters, NOT retyped from the .tex: the
+    // splitter cuts after "Vad skrivs ut nedan?" and before "Varför?", so the unit ends
+    // mid-paragraph, and the interior line break carries a trailing space that is part of the key.
+    // Written with explicit \n so that space stays visible and survives editing.
+    // The `\ifswedish\code{rutten}\else\code{rotten}\fi{}` is copied through rather than resolved:
+    // an override value is used verbatim, and leaving the clamp intact keeps this entry correct if
+    // it is ever applied to the Swedish side.
+    "Scalas \\code{match}-uttryck är extra kraftfulla om de används tillsammans med \\code{case}-klasser: då kan attribut extraheras automatiskt och bindas till lokala variabler direkt i case-grenen som nedan exempel visar (notera att \\code{v} och \\ifswedish\\code{rutten}\\else\\code{rotten}\\fi{} inte behöver deklareras explicit). Detta kallas för \\textbf{mönstermatchning}. \n" +
+    "Vad skrivs ut nedan?" ->
+      ("Scala's \\code{match} expressions are especially powerful when used with \\code{case} classes: " +
+       "attributes can then be extracted automatically and bound to local variables directly in the " +
+       "case branch, as the example below shows (note that \\code{v} and " +
+       "\\ifswedish\\code{rutten}\\else\\code{rotten}\\fi{} do not need to be declared explicitly). " +
+       "This is called \\textbf{pattern matching}. \nWhat is printed below?"),
     """Skapa med hjälp av en editor igen en funktion \code{def parafärg(f: Färg): Färg}, nästintill likadan som den som vi skapade i deluppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. Funktionen ska återigen utnyttja match-uttryck för att returnera paralellfärgen till argumentet som ges.""" ->
       """Using an editor again, create a function \code{def parafärg(f: Färg): Färg}, almost identical to the one we created in subtask \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. The function should again use a match expression to return the parallel suit of the given argument.""",
     """Tredje grenen matchar \code{Vector("på", "dej")} där första värdet binds inte till någon variabel eftersom understreck finns på motsvarande plats, medan andra värdet binds till \code{b}.""" ->
