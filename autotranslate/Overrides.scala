@@ -1110,6 +1110,22 @@ object Overrides:
     // Swedish deterministically and shows up as neither a fallback nor an orphan -- the #983 class.
     "Grund" -> "Basic",
     "Namn:" -> "Name:",
+    // The LAB SIGN-OFF ROW of the same form (progress-forms.tex:60-61), which #1042 did not reach.
+    // Two separate defects on one line.
+    //
+    // `gk` is the abbreviation of `godkänd`, and the cache row translated the words around it and
+    // left the abbreviation itself: `kompl+datum,gk+datum` became `compl+date,gk+date`. An English
+    // reader is asked to write `gk` in a column and has nothing telling them what it stands for.
+    // `ap` for approved, matching how the surrounding prose already renders `godkänd`.
+    //
+    // `Handl.` is `handledare`, the SUPERVISOR who signs the lab off -- the prose two lines above
+    // says so: "Se till att handledaren noterar nedan när du har blivit godkänd". The model read it
+    // as "Handwritten", and `namnförtydligande` -- a name printed in block letters beside a
+    // signature -- as "name clarification". So the English form asked for a handwritten signature
+    // and a clarification, where the Swedish asks the supervisor to sign and print their name.
+    // Fluent English, wrong instruction, and no gate can see it: both rows are cache HITS.
+    "kompl+datum,gk+datum" -> "compl+date,ap+date",
+    "Handl. underskr. + namnförtydl." -> "Supervisor signature + printed name",
     // The bank-statement forms in w12-assignment-bank carry the same label, but NOT the same unit:
     // each one opens inside \textbf, so the key is `Namn: \textbf{<name>` with an unbalanced brace
     // and the name inside it. The bare `Namn:` entry above does not reach them -- checked, rather
