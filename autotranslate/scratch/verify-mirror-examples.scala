@@ -92,6 +92,15 @@
           regressions += f.relativeTo(root).toString
           say(s"  REGRESSION: ${f.relativeTo(root)} — compiles in Swedish but NOT after rename")
       else skipped += 1                                     // not self-contained (imports/deps/@main) — not gatable here
+  // HAND-WRITTEN English examples (compendium/examples/en/) exist where no rename can produce correct
+  // English -- e.g. Match.scala, whose char-literal guards test the Swedish initial letter. An \else
+  // branch includes them, and nothing else compiles them, so each must compile standalone here.
+  val handEn = files.filter(_.relativeTo(dir).segments.headOption.contains("en"))
+  for f <- handEn do
+    if compiles(os.read(f), f.last) || compiles(os.read(f), f.last, isolated = true) then checked += 1
+    else
+      regressions += f.relativeTo(root).toString
+      say(s"  REGRESSION: ${f.relativeTo(root)} — hand-written English example does not compile")
   say(s"\n=== mirror example compile gate: $checked ok, $skipped skipped (not standalone), ${regressions.size} REGRESSIONS ===")
   if regressions.nonEmpty then say("FAIL — translation broke compilation in: " + regressions.mkString(", "))
   else say("PASS — every rewritten, self-contained example still compiles.")
