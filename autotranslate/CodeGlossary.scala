@@ -766,7 +766,7 @@ object CodeGlossary:
     // because `najs` also appears in lect-w07-enums at `val res0: String = najs` -- and that line is a
     // bug in the SWEDISH source, which feeds `Veg.Tomato("nice")` and then echoes `najs`. Renaming it
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
-    "lect-w05-classes" -> Map("najs" -> "nice"),
+    "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi"),
     // "fem gurkor är fler än fyra tomater" -- the sliding-window demo's sample sentence, and the
     // ECHO half of the literal entry in perFileCodeStr below. The English build read it as
     // nonsense: the literal said `Vector("fem", "gurkor", "is", "fler", "than", "fyra",
@@ -847,7 +847,6 @@ object CodeGlossary:
     // `"hej hej hemskt mycket hej"` need their own literal entries first.
     "lect-w02-codestruct" -> Map("slut" -> "until", "god" -> "tasty", "selleri" -> "celery",
                                  "hej" -> "hi"),
-    "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // `uttryck` as a PLACEHOLDER meaning "some expression" -- `var name = uttryck`,
     // `lazy val a = uttryck` -- reads Swedish inside otherwise English code. Scoped to three files,
@@ -879,8 +878,8 @@ object CodeGlossary:
     // In this file the only code-region occurrences are the three echoes.
     // (`uttryck` and `nu` for this file are MERGED into the existing "w04-objects-exercise" entry
     // further down -- a second entry for the same key would be silently discarded by the Map literal.)
+    // (`uttryck` for w01-intro-exercise is likewise MERGED into that file's single entry further down.)
     "old-objects-exercise-with-cslib" -> Map("uttryck" -> "expression"),
-    "w01-intro-exercise" -> Map("uttryck" -> "expression"),
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
     // `\code|bakgrund2(grön,gul)|` beside its English twin `\code|setBackgroundV(green, yellow)|`, and a
@@ -943,6 +942,7 @@ object CodeGlossary:
     // `har`/`bokstäver`: task 26's expected output, which maps 1:1.
     "w01-intro-exercise" -> Map("akta" -> "watch", "dig" -> "out",
       "sant" -> "true", "falskt" -> "false",
+      "uttryck" -> "expression", // the "some expression" placeholder, see old-objects-exercise above
       "Jättegurkan" -> "The giant cucumber", "är" -> "is", "meter" -> "meters", "lång" -> "long",
       "gott" -> "tasty", "inte" -> "not", "har" -> "has", "bokstäver" -> "letters",
       "Namnet" -> "The name",
@@ -1004,7 +1004,6 @@ object CodeGlossary:
     // echoes are bare output that only the id map reaches.
     "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences",
                                   "funkar" -> "works", "uttryck" -> "expression", "nu" -> "now"),
-    "lect-w07-seq" -> Map("fyll" -> "fill"),
     // `slut` joins this entry rather than opening a second "lect-wjava-body" one: a Map literal keeps
     // the LAST duplicate, so a second entry would have silently thrown `fyll` away. Its own defect is
     // the mirror image of w02's -- the Scanner literal already renders "hello 42 42.0   42 end" while
@@ -1037,7 +1036,6 @@ object CodeGlossary:
     "lect-w09-collections" -> Map("hej" -> "hi"),
     "w07-sequences-exercise" -> Map("hej" -> "hi"),
     "w09-setmap-lab" -> Map("hej" -> "hi"),
-    "lect-wjava-body" -> Map("fyll" -> "fill"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
     // has unclamped case class Hund/Katt and is deliberately left uniformly Swedish).
