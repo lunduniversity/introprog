@@ -1930,10 +1930,11 @@ Digging tunnels and catching block worms give points.""",
     // the code keeps the Swedish spelling.
     // The entry still exists because the model translating a class name in prose is a defect whichever
     // spelling is right -- an untracked rendering drifts again the next time the cache is refreshed.
-    // Its VALUE is now `Point`, matching the `Punkt` -> `Point` glossary entry that this pr adds now
+    // Its VALUE is now `Coord` (BR, 2026-12-06: keeps it apart from task 8's `case class Point`),
+    // matching the `Punkt` -> `Coord` glossary entry that this pr adds now
     // that #1024 has landed and the pipe-delimited quiz rows (`\code|Punkt.x|`) are reachable. The two
     // MUST move together: a renamed class under prose still saying `Punkt`, or the reverse, is the same
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
-      -> "The class Point in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+      -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
   )
