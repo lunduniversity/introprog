@@ -110,10 +110,35 @@
   // NB (#958.6): the per-file setup (read tex, rel, extraId, opt-out, clampRanges) recurs in the two gates below.
   // Kept as deliberate duplication — this is a scratch tool and the three loops differ enough (leak-check needs
   // no clamp/extraId) that a shared higher-order helper would add more indirection than it removes.
+  // COMMENTS are not the rename side's job: the mirror translates comment text through the prose cache
+  // (Code.translate), so a quoted key inside `// ... "nu!"` or `/** "Datorn" */` is translated there and
+  // is NOT a leak. Strip comments (and LaTeX %-lines) before looking, keeping string literals intact --
+  // a `//` inside a string is not a comment. Same lexing order as Code.translate.
+  def stripComments(src: String): String =
+    val sb = StringBuilder(); val n = src.length; var i = 0
+    while i < n do
+      val c = src(i)
+      def texCommentLine: Boolean =
+        var w = i
+        while w < n && (src(w) == ' ' || src(w) == '\t') do w += 1
+        w < n && src(w) == '%'
+      if (i == 0 || src(i - 1) == '\n') && texCommentLine then
+        val e = src.indexOf('\n', i); i = if e < 0 then n else e
+      else if c == '/' && i + 1 < n && src(i + 1) == '/' then
+        val e = src.indexOf('\n', i); i = if e < 0 then n else e
+      else if c == '/' && i + 1 < n && src(i + 1) == '*' then
+        val cl = src.indexOf("*/", i + 2); i = if cl < 0 then n else cl + 2
+      else if c == '"' then
+        var j = i + 1
+        while j < n && src(j) != '"' && src(j) != '\n' do { if src(j) == '\\' then j += 1; j += 1 }
+        val end = math.min(j + 1, n); sb ++= src.substring(i, end); i = end
+      else { sb += c; i += 1 }
+    sb.toString
+
   for f <- texFiles do
     val tex = os.read(f)
     def scan(body: String): Unit =
-      val en = CodeGlossary.renderCodeIds(body)
+      val en = stripComments(CodeGlossary.renderCodeIds(body))
       for k <- CodeGlossary.codeStr.keys if en.contains("\"" + k + "\"") do
         leaks += s"""${f.relativeTo(root)}: ratified code-string "$k" left untranslated"""
     for m <- envRe.findAllMatchIn(tex) do scan(m.group(2))
