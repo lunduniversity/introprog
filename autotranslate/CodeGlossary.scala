@@ -47,7 +47,6 @@ object CodeGlossary:
     // `Coord`, not `Point` (BR, 2026-12-06): task 8 of the same chapter declares `case class Point`,
     // and the Swedish keeps the two classes apart by name (Punkt vs Point). Coord is also 5 chars.
     "Punkt" -> "Coord",
-    "vikt" -> "weight", "ärRutten" -> "isRotten", "rutten" -> "rotten",
     // The REPL ECHO of the require above, `requirement failed: negativ vikt: -42`, is plain text in the
     // code env -- neither comment nor literal -- so `vikt` -> `weight` already renames half of it and the
     // English reads "requirement failed: negativ weight: -42". This completes the phrase. Scope-checked:
