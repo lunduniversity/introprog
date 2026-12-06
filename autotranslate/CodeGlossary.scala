@@ -752,11 +752,12 @@ object CodeGlossary:
     // `print(" hi")` above output still reading ` hej 42 42 ...`. Exactly 2 code-region lines in
     // this file carry a bare `hej`, and they are those two outputs: the `print("hej")` on the
     // `twice` slide is a LITERAL, which ids never enter, and `hejsan` is a different token.
-    // NB one spot in this file is deliberately NOT addressed here: `twice { print("hej");
-    // print("san ") }` prints `hisan` under a transcript reading `hejsan hejsan`, because the
-    // demo splits one word across two calls. It needs a split that works in both languages
-    // (`"hel"` + `"lo "`), which is a wording call rather than a glossary entry.
-    "lect-w03-functions" -> Map("hej" -> "hi"),
+    // `twice { print("hej"); print("san ") }` splits `hejsan` across two calls. BR (2026-12-06): no
+    // coined "hisan"; hejsan is "hi there". So the literal `"san "` becomes `" there "` (perFileCodeStr
+    // below) and the bare echo `hejsan hejsan` becomes `hi there hi there`, which is exactly what
+    // `"hi" + " there " + "hi" + " there "` prints. `"hejsan".contains("ejsa")` on this slide is a
+    // literal, which the id map never enters, so it stays true.
+    "lect-w03-functions" -> Map("hej" -> "hi", "hejsan" -> "hi there"),
     // `slut` -> `end`. The soft-keyword objection does not hold here, and Scala settles it: `Range`
     // itself declares `def end: Int`, so a parameter named `end` is demonstrably legal -- only the
     // `end marker` form, a line beginning `end foo`, is special, and this one sits inside parens.
@@ -814,7 +815,8 @@ object CodeGlossary:
     // reaches it; the prose above the block already reads "edit; compile; find errors". Scoped because
     // `upprepa` is a control-structure demo name in 6 other files and `kompilera` is an ordinary Swedish
     // verb with 58 corpus occurrences -- in THIS file each occurs exactly once, in that one block.
-    // (`testa` -> `test` is already ratified globally.)
+    // (`testa` -> `test` is already ratified globally.) The Kojo hold on `upprepa` (id map above) is
+    // about a GLOBAL entry reaching Kojo code; here it is pseudocode, scoped to the one block.
     "lect-w01-intro" -> Map("upprepa" -> "repeat", "editera" -> "edit", "kompilera" -> "compile"),
     // The bare half of w06's exception demo: the REPL echoes `Fångad av en stormvind` three times, which
     // only the id map reaches. `av` and `en` are ordinary Swedish words and would be catastrophic as
@@ -858,14 +860,14 @@ object CodeGlossary:
       //   prints the word shown underneath -- and the word shown is still `hejsan!`. No ordering
       //   of hi/san/! yields it, and the printed solution does not either.
       //   The `"hi" * 3` task answers itself with `value: "hejhejhej"`.
-      // Fixed by making the OUTPUT follow the code: `hisan!` and `san!hi`. That is not a word, but
-      // the exercise is about statement order and print vs println, and a correct exercise in a
-      // made-up greeting beats a charming one the reader cannot solve. Keeping the pun would mean
-      // splitting an English word across the three calls (`hel`+`lo`), which cannot be scoped: six
-      // other `"hej"` literals in this same file -- the string-repeat task, three error demos and
-      // the nested println -- all want `hi`.
+      // Fixed with hejsan = "hi there" (BR, 2026-12-06: no coined "hisan"). `"hej"` stays `"hi"` (six
+      // other `"hej"` literals in this file want it), and the scoped literal `"san"` becomes
+      // `" there"` (perFileCodeStr below), so the three calls still assemble the shown word:
+      // `"hi" + " there" + "!"` prints `hi there!`, and the unswapped order prints ` there!hi`.
+      // The bare echoes follow: `hejsan!` -> `hi there!`, `san!hej` -> ` there!hi`, and the
+      // missing-parenthesis echo `hejsan svejsan!` -> `hi there folks!` (its literal is below too).
       // `hej` also closes `hej w!` and `hej z!`, whose literals the hej cache rows now render `hi`.
-      "hej" -> "hi", "hejsan" -> "hisan"),
+      "hej" -> "hi", "hejsan" -> "hi there", "san" -> " there", "svejsan" -> "folks"),
     // `typ` -> `kind`, scoped here after the w08 regression described in the id map above. BR ratified
     // "`kind` is fine where it means a type; leave it where it is filler" (#993) -- this file is the
     // where-it-means-a-type case, `class Bil(val typ: String)` -> `class Car(val kind: String)`, three
@@ -1029,10 +1031,12 @@ object CodeGlossary:
     // solution states the value only, not its length.
     // `hejsan svejsan` is collateral: it is the only OTHER bare `hejsan` in the file, in the
     // missing-parenthesis solution, and the perFileId entry renames its echo. Renaming the literal
-    // too keeps that pair agreeing. Both halves stay a nonsense rhyme, which is what the Swedish is.
+    // too keeps that pair agreeing. `"san"` is the second of the three calls in the reorder task.
     "w01-intro-exercise" -> Map(
       "hejhejhej" -> "hihihi",
-      "hejsan svejsan" -> "hisan svejsan"),
+      "san" -> " there",
+      "hejsan svejsan" -> "hi there folks"),
+    "lect-w03-functions" -> Map("san " -> " there "),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
