@@ -403,7 +403,7 @@ object CodeGlossary:
     // the literal is printed by the code, and the REPL echoes it back BARE on the following line.
     "najs toString" -> "nice toString",
     // ANIMAL cluster onomatopoeia (w10-inheritance-exercise Task 3) — BR-ratified 2026-07-20: English sounds.
-    "Muuuuuuu" -> "Mooooo", "Nöffnöff" -> "Oink", "Gnääääägg" -> "Neigh",
+    "Muuuuuuu" -> "Mooooo", "Nöffnöff" -> "Oink oink", "Gnääääägg" -> "Neigh",
     // PERSON: the researcher's title value (Task 5 REPL: new Researcher(..., "Doktorand")) — BR-ratified 2026-07-21.
     "Doktorand" -> "PhD student",
     // The name-printing demo (w03-functions-exercise REPL ~500, lect-w03-functions 168-172). These are here
