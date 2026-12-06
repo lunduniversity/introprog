@@ -605,7 +605,7 @@ object CodeGlossary:
     // in the `id` map as the MAYBE cluster's case name (-> `Empty`); different map, different thing,
     // and they cannot collide because `id` never enters a string literal.
     "Sten" -> "Rock", "Påse" -> "Paper", "Sax" -> "Scissors",
-    "Datorn" -> "Computer", "Du" -> "You", "Ingen" -> "None",
+    "Datorn" -> "The computer", "Du" -> "You", "Ingen" -> "Nobody",
     // The hangman examples' score line (compendium/examples/scalajava/). `Felgissningar` has no åäö
     // and is not a stopword, so Code.swedishish never offered it and no cache row exists; these are
     // string literals, which is codeStr's case. THREE entries for one phrase because codeStr matches a
