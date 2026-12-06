@@ -698,6 +698,16 @@ object CodeGlossary:
       // the inline mention `\code{val x = "urka"}` in Task 6's solution, which sits OUTSIDE the
       // unit the override covers and must follow the demo's English value. The Swedish REPL block
       // keeps "urka": it is inside \ifswedish, and clamped regions are skipped entirely.
+      // Task 10's bomb demo: the string returned when nothing blows up, and the recover message.
+      // The prose naming `tyst` four times is in Overrides; both halves have to move together.
+      "tyst" -> "silent",
+      // one English word for `desarmerad`, and it is the one the SOLUTION already uses: the item
+      // for `getOrElse` on a Failure reads "the string \textit{the bomb is disarmed!} is returned"
+      // while the code three lines up still said `bomben desarmerad!`. Same shape as HITTAT!/FOUND!
+      // -- the prose settled the wording and only the code had to follow. "defused" was my first
+      // choice for the recover message and is changed to match rather than give one word two.
+      "desarmerad bomb: " -> "disarmed bomb: ",
+      "bomben desarmerad!" -> "the bomb is disarmed!",
       "urka" -> "ucumber",
       "saknas" -> "missing",
       "HITTAT!" -> "FOUND!",

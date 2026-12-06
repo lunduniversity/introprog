@@ -53,7 +53,28 @@
 
 \Subtask \label{subtask:vegomatch} Skriv nedan program med en kodeditor och spara i filen \texttt{Match.scala}. Kompilera och kör och och ge som argument din favoritgrönsak. Vad händer? Förklara hur ett \code{match}-uttryck fungerar.
 
+\ifswedish
 \scalainputlisting[numbers=left,basicstyle=\ttfamily\fontsize{11}{12}\selectfont]{examples/Match.scala}
+\else
+% The English edition cannot use the mirrored Match.scala here: its `case 'g'` is the first letter
+% of `gurka`, and the English vegetable is `cucumber`, so a reader who runs it with cucumber falls
+% to the default branch and is told "cucumber is not as good...". A char literal is reached by no
+% translation mechanism -- renderCodeIds copies one verbatim and codeStr matches whole STRINGS --
+% so the English program is given here, identical to the mirror but for that one letter.
+\begin{Code}[numbers=left,basicstyle=\ttfamily\fontsize{11}{12}\selectfont]
+object Match:
+  def main(args: Array[String]): Unit =
+    val favorite = if args.length > 0 then args(0) else "celery"
+    println("Your favorite vegetable: " + favorite)
+    val firstChar = favorite.toLowerCase.charAt(0)
+    val meThink = firstChar match
+      case 'c' => "cucumber is good!"
+      case 't' => "tomato is good!" 
+      case 'b' => "broccoli is good!"
+      case  _  =>  s"$favorite is not as good..."
+    println(s"I think that $meThink")
+\end{Code}
+\fi
 
 \Subtask Vad blir det för felmeddelande om du tar bort case-grenen för defaultvärden och indata väljs så att inga case-grenar matchar? Är det ett exekveringsfel eller ett kompileringsfel?
 
@@ -102,7 +123,7 @@ Utgå från koden i uppgift \ref{task:vegomatch}\ref{subtask:vegomatch} och byt 
 \end{Code}
 \else
 \begin{Code}
-    case 'g' if math.random() > 0.5 => "cucumber is tasty sometimes..."
+    case 'c' if math.random() > 0.5 => "cucumber is tasty sometimes..."
 \end{Code}
 \fi
 Kompilera om och kör programmet upprepade gånger med olika indata tills alla grenar i \code{match}-uttrycket har exekverats. Förklara vad som händer.

@@ -723,6 +723,75 @@ object Overrides:
       """has however a guard that the string must start with $c$ which makes only \ifswedish\code{val g = "gurka"}\else\code{val c = "cucumber"}\fi{} match it.""",
     """plockas dock upp av \code{vadsomhelst} som är utan gard.""" ->
       """is however picked up by \code{anything}, which has no guard.""",
+    // 6.2.1 Task 8's SOLUTION, which quotes the literal this branch renames. The code now prints
+    // `missing`, and this sentence still said `saknas` -- a desync introduced by that rename.
+    // Missed on the first pass because the solution is typeset in APPENDIX L, hundreds of pages
+    // from the task, so grepping the module's own mirror for prose mentions found nothing. Search
+    // the whole pdf, not the module, when checking whether a literal is named in prose.
+    // "is executed" is restored while here: the build's English dropped the Swedish `utförs` and
+    // left the sentence without a main verb.
+    """appliceras ännu en gång på \code{ejMening} men denna gång inkluderas metoden \code{orElse}. Om ett värde inte existerar hos en \code{Option}, alltså är av typen \code{None}, så utförs koden i \code{orElse}-metoden som i detta fall skriver ut \textit{saknas} för värdet som saknas.""" ->
+      """is applied once more on \code{ejMening} but this time includes the method \code{orElse}. If a value does not exist for an \code{Option}, that is, it is of type \code{None}, then the code in the \code{orElse} method is executed, which in this case prints \textit{missing} for the missing value.""",
+    // 6.2.1 Task 13's footnote, and the sentence it hangs off. One give-up row (identity, sv == en)
+    // covers both, which is why this unit stayed Swedish while the two sentences before it, in a
+    // different unit, translated fine.
+    // The key ends mid-construct -- it carries the trailing `%` line-continuation and the OPENING
+    // `\footnote{` with no closing brace, because the \href inside the footnote is masked and the
+    // splitter cuts there. The value has to carry both verbatim or the footnote loses its brace.
+    // The cache row is left in place: the override wins over it, and deleting a row whose unit I
+    // have not re-keyed is what pushed the fallback count up earlier today.
+    """I Scala får man ett objekts hash-kod med metoden \code{##}.%
+\footnote{Om du är nyfiken på hash-koder, läs mer här:""" ->
+      """In Scala, an object's hash code is obtained with the method \code{##}.%
+\footnote{If you are curious about hash codes, read more here:""",
+    // 6.2.1 Task 2's TASK text names the branch too: "replace the case branch for \code{'g'}
+    // matching". In English the branch is `case 'c'`, so the instruction pointed at a branch the
+    // reader's program does not have.
+    // The whole 561-character unit has to be the key, because the splitter swallows the clamp and
+    // both Code blocks into it -- so the value carries them verbatim. It is the build's own output
+    // with one character changed; the two Code blocks are byte-identical to what it already emits.
+    // Not reachable any other way: `\code{'g'}` is inline code, but a scoped `g` rename would also
+    // hit `val g = Cucumber(100, true)` and `g match` in unrelated demos in this same file.
+    """Utgå från koden i uppgift \ref{task:vegomatch}\ref{subtask:vegomatch} och byt ut case-grenen för \code{'g'}-matchning till nedan variant med en gard med nyckelordet \code{if} (notera att det inte behövs parenteser runt villkoret):
+\ifswedish
+\begin{Code}
+    case 'g' if math.random() > 0.5 => "gurka är gott ibland..."
+\end{Code}
+\else
+\begin{Code}
+    case 'c' if math.random() > 0.5 => "cucumber is tasty sometimes..."
+\end{Code}
+\fi
+Kompilera om och kör programmet upprepade gånger med olika indata tills alla grenar i \code{match}-uttrycket har exekverats.""" ->
+      """Starting from the code in task \ref{task:vegomatch} \ref{subtask:vegomatch}, replace the case branch for \code{'c'} matching with the following variant with a guard using the keyword \code{if} (note that parentheses are not needed around the condition):
+\ifswedish
+\begin{Code}
+    case 'g' if math.random() > 0.5 => "gurka är gott ibland..."
+\end{Code}
+\else
+\begin{Code}
+    case 'c' if math.random() > 0.5 => "cucumber is tasty sometimes..."
+\end{Code}
+\fi
+Compile and run the program repeatedly with different input until all branches in the \code{match} expression have been executed.""",
+    // 6.2.1 Task 2's solution names the branch it is talking about. The branch is `case 'c'` in
+    // English -- the guard letter is the first letter of the vegetable -- so the prose has to say
+    // so too. An override, not a clamp: the sentence is a live unit with a cache row, and editing
+    // it in place would strand that row and bring the whole sentence back in Swedish.
+    """Garden som införts vid \code{case 'g'} slumpar fram ett tal mellan 0 och 1 och om talet inte är större än $0.5$ så blir det ingen matchning med \code{case 'g'} och programmet testar vidare tills default-caset.""" ->
+      """The guard introduced at \code{case 'c'} generates a random number between 0 and 1, and if the number is not greater than $0.5$, there is no match with \code{case 'c'} and the program continues to test further until the default case.""",
+    // 6.2.1 Task 10. The string the bomb demo returns when nothing blows up is `tyst`, and the
+    // solution text names it four times. THREE of those four kept the Swedish word while the
+    // fourth already said "silent" -- so the page contradicted itself as well as the code.
+    // The literal is handled in perFileCodeStr; these are the prose mentions, which sit in
+    // \textit{} and are therefore out of every code mechanism's reach.
+    // Each value is the build's own English with the one word changed, so nothing else moves.
+    """skapas som har lika stor chans att returnera strängen \textit{tyst} såsom anropa \code{def pang}.""" ->
+      """is created to have an equal chance of returning the string \textit{silent} as calling \code{def bang}.""",
+    """Metoden \code{getOrElse} anropas på den \code{Success} som finns i \code{goodOpt}. Eftersom detta är en \code{Success} med en normal sträng sparad i sig returneras denna sträng, \textit{tyst}.""" ->
+      """The method \code{getOrElse} is called on the \code{Success} that exists in \code{goodOpt}. Since this is a \code{Success} with a normal string saved in it, this string is returned, \textit{silent}.""",
+    """Metoden \code{toOption} appliceras på alla \code{Success} och \code{Failure} i \code{xs}. De med ett exception, alltså \code{Failure}, blir en \code{None} medan de med värden i \code{Success} ger en \code{Some} med strängen \textit{tyst} i sig.""" ->
+      """The method \code{toOption} is applied to all \code{Success} and \code{Failure} in \code{xs}. Those with an exception, that is \code{Failure}, become a \code{None} while those with values in \code{Success} give a \code{Some} containing the string \textit{silent}.""",
     // 6.2.1 Task 3's opening paragraph, which reached the reader entirely in Swedish. Not a cache
     // miss: the cache holds TWO rows for it, 317 and 345 masked characters, and BOTH store the
     // Swedish as its own English -- give-up rows, which every gate reads as a success.
