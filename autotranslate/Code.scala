@@ -65,6 +65,36 @@ object Code:
     * all, and stop the per-`--all` cache churn). So skip any line whose first non-space char is `%` — copied
     * verbatim, never translated. Default false: a real `.scala` line never starts with `%` (it's modulo, an
     * infix op: `a % b`), so the raw-source path (`--codetest` / workspace) is unaffected. */
+  /** End offset (exclusive) of a REAL Scala char literal starting at `i`, or 0 if `src(i)` is just an
+    * apostrophe. A char literal is one character, or an escape -- `'x'`, `'\n'`, `'A'` -- and
+    * nothing longer.
+    *
+    * The old scanner treated ANY `'` as opening a char literal and skipped to the next one, copying
+    * everything between them verbatim. That is right for `'A'` and wrong for apostrophes in prose
+    * output, which this corpus has: `w01-intro-exercise:1358` prints
+    *
+    *     Namnet 'Kim Finkodare' har 12 bokstäver.
+    *
+    * so `'Kim Finkodare'` was copied verbatim and no rename could reach the surname -- while the same
+    * name in the string literal three lines above, and in the bare echo below, both renamed fine. That
+    * is a half-rename, which in this corpus is reliably worse than no rename: the page then shows one
+    * person under two names. Making the test exact lets identifier renames into apostrophe-quoted
+    * output, where they belong, and still copies genuine char literals untouched.
+    *
+    * Unpaired apostrophes get better too: `don't` previously opened a span that swallowed text up to
+    * the next `'` anywhere later in the block. */
+  def charLiteralEnd(src: String, i: Int): Int =
+    val n = src.length
+    def at(k: Int) = if k < n then src(k) else '\u0000'
+    if at(i) != '\'' then 0
+    else if at(i + 1) == '\\' then
+      if at(i + 2) == 'u' then
+        val hex = (i + 3 until math.min(i + 7, n)).forall(k => "0123456789abcdefABCDEF".contains(src(k)))
+        if hex && at(i + 7) == '\'' then i + 8 else 0
+      else if at(i + 3) == '\'' then i + 4 else 0            // '\n', '\t', '\\', '\'' ...
+    else if at(i + 1) != '\'' && at(i + 2) == '\'' then i + 3 // 'x'
+    else 0
+
   def translate(src: String, tr: String => String, skipTexComments: Boolean = false,
       alsoTranslate: String => Boolean = _ => false): String =
     val sb = StringBuilder(); val n = src.length; var i = 0
@@ -103,6 +133,11 @@ object Code:
         sb ++= "\""; sb ++= piece(src.substring(i + 1, math.min(j, n))); if j < n then sb ++= "\""
         i = math.min(j + 1, n)
       else if c == '\'' then                                        // char literal — skip verbatim
+        // NB this scanner has the same over-match `charLiteralEnd` was written for: a bare
+        // apostrophe opens a span that runs to the next one. Deliberately NOT changed here. Nothing
+        // currently needs it, and altering what Code.translate offers the translator could add or
+        // drop cache keys and move the cache-only fallback gate -- unmeasured risk for no present
+        // benefit. The rename side (CodeGlossary.renderCodeIds) is where the defect actually bit.
         var j = i + 1
         while j < n && src(j) != '\'' do { if src(j) == '\\' then j += 1; j += 1 }
         sb ++= src.substring(i, math.min(j + 1, n)); i = math.min(j + 1, n)

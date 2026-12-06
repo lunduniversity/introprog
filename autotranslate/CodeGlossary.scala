@@ -8,6 +8,14 @@ object CodeGlossary:
     "Gurka" -> "Cucumber", "gurka" -> "cucumber", "ingenGurka" -> "noCucumber",
     "Tomat" -> "Tomato", "tomat" -> "tomato",
     "vikt" -> "weight", "ärRutten" -> "isRotten", "rutten" -> "rotten",
+    // ANGLICISED invented surname (BR on #993), replacing the earlier keep-Finkodare call. The id
+    // entry reaches the BARE echo `Finkodare har 9 bokstäver.` and the apostrophe-quoted count
+    // sentence `Namnet 'Kim Finkodare' har 12 bokstäver.`, the latter only since the char-literal
+    // fix in this same change -- before it, that one span was copied verbatim and the page showed
+    // one person under two names. Paired with the codeStr entry on the quoted literal below.
+    // `Finecoder` has 9 letters like `Finkodare`, so "9 bokstäver" and the 12 of "Kim Finecoder"
+    // both still hold -- the count sentences need no change, which is why BR picked it.
+    "Finkodare" -> "Finecoder",
     "slumpvikt" -> "randomWeight", "slumprutten" -> "randomRotten",
     "slumpgurka" -> "randomCucumber", "slumptomat" -> "randomTomato", "slumpgrönsak" -> "randomVegetable",
     "slumpbroccoli" -> "randomBroccoli", // exercise variant (w06): Broccoli stays (English), slump-prefix -> random
@@ -406,6 +414,8 @@ object CodeGlossary:
     "Muuuuuuu" -> "Mooooo", "Nöffnöff" -> "Oink oink", "Gnääääägg" -> "Neigh",
     // PERSON: the researcher's title value (Task 5 REPL: new Researcher(..., "Doktorand")) — BR-ratified 2026-07-21.
     "Doktorand" -> "PhD student",
+    // the quoted half of the `Finkodare` pair above: `scala> val e = "Finkodare"`
+    "Finkodare" -> "Finecoder",
     // The name-printing demo (w03-functions-exercise REPL ~500, lect-w03-functions 168-172). These are here
     // and NOT in the code cache because the cache cannot reach them: `Code.piece` only offers a string to the
     // translator when `swedishish` holds, and neither literal has åäö while `Namn` is not in
@@ -528,7 +538,13 @@ object CodeGlossary:
         if i+1 < n then { out ++= "*/"; i += 2 } else while i < n do { out += s(i); i += 1 }
       else if c == '"' && i+2 < n && s(i+1)=='"' && s(i+2)=='"' then { flush(); copyStr(true, isInterp) }
       else if c == '"' then { flush(); copyStr(false, isInterp) }
-      else if c == '\'' then { flush(); copyChar() }
+      // Only a REAL char literal is copied verbatim. See Code.charLiteralEnd: `'x'`, `'\n'`,
+      // `'A'` and nothing longer. A bare apostrophe -- `Namnet 'Kim Finkodare' har ...` in
+      // w01-intro-exercise:1358, or an English `don't` -- used to open a span that swallowed text to
+      // the next quote, so no rename could reach inside. That is how `Finkodare` stayed Swedish in
+      // the printed count sentence while the same name renamed fine in the literal three lines above
+      // and in the bare echo below: a half-rename, one person under two names on one page.
+      else if c == '\'' && Code.charLiteralEnd(s, i) > 0 then { flush(); copyChar() }
       else { code += c; i += 1 }
     flush()
     out.toString
