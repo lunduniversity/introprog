@@ -1721,4 +1721,71 @@ Digging tunnels and catching block worms give points.""",
     // became English. `resp.` is the Swedish abbreviation for `respektive`, which is "each" here, not
     // an English "resp.". An override beats the cache row, so no cache edit is needed.
     """ändra riktning på resp. mullvad""" -> """change direction for each mole""",
+    // ── lect-w03-functions: sentences translated ONLY inside their emphasis ────────────────────
+    // A recognisable failure, and the same one that hit the w05 primärkonstruktor slide: a unit dense
+    // with inline \Alert{}/\Emph{} falls back, but the emphasis children are translated on their own,
+    // so the slide prints a SWEDISH sentence with English words in the highlighted spots --
+    //   "Om en funktion \Emph{declared} \Alert{with} tom parameterlista så \emph{shall} den ..."
+    // It reads as a typesetting accident rather than as missing translation, and no gate sees it: the
+    // unit is a fallback, which the ratchet counts but never names, and the result is not an orphan.
+    // English supplied by Hans from the built pdf; the emphasis structure is preserved span for span.
+    """Namngivna argument går fint att \Alert{kombinera} med defaultargument."""
+      -> """Named arguments can be easily \Alert{combined} with default arguments.""",
+    """Om en funktion \Emph{deklareras} \Alert{med} tom parameterlista \code{()} så \emph{ska} den \Emph{anropas} \Alert{med} tom parameterlista."""
+      -> """If a function is \Emph{declared} \Alert{with} an empty parameter list \code{()} then it \emph{must} be \Emph{called} \Alert{with} an empty parameter list.""",
+    """En äkta funktion har \Alert{inga sidoeffekter}, t.ex. utskrift, skriva/läsa filer,  eller uppdateringar av variabler \Alert{synliga utanför} funktionen."""
+      -> """A pure function has \Alert{no side effects}, e.g. printing, writing/reading files,  or updates of variables \Alert{visible outside} the function.""",
+    // "pure", not "true": the slide two bullets above this one glosses the term itself as
+    // \Emph{äkta} \Eng{pure}, and the mirror says "pure function" in nine other places. The first
+    // version of this entry said "true function" and so contradicted its own slide.
+    // NB `äkta` carries a second sense in w03 that is NOT purity -- `äkta värden` below means
+    // functions are first-class VALUES -- so the two are deliberately rendered differently.
+    """Funktioner är \emph{äkta värden} i Scala%\footnote{I likhet med t.ex. Javascript, men till skillnad från t.ex. Java.}
+. Det betyder att variabler kan ha funktioner som värden och funktionsvärden kan vara argument till funktioner som har funktionsparametrar."""
+      -> """Functions are \emph{first-class values} in Scala%\footnote{Like e.g. Javascript, but unlike e.g. Java.}
+. This means that variables can have functions as values and function values can be arguments to functions that have function parameters.""",
+
+    // ── chapter 2, the same emphasis-only failure in two more places ───────────────────────────
+    // lect-w02-codestruct:125 printed "stores data in variables, so-called \Emph{attributet}" -- the
+    // sentence translated and the emphasised word did not, the mirror image of the w03 slides above.
+    // ⚠ brace-unbalanced BY DESIGN: the unit ENDS inside \Emph{...}, so the key has no closing brace
+    // and the value must not add one.
+    """sparar data i variabler, s.k. \Emph{attribut"""
+      -> """stores data in variables, so-called \Emph{attributes""",
+    // w02-programs-exercise-goals:5 had only the verb translated: "Kunna create the collections ...".
+    """Kunna skapa samlingarna Range, Array och Vector med heltal och strängar."""
+      -> """Be able to create the collections Range, Array and Vector with integers and strings.""",
+
+    // w01-intro-exercise:1765, 1773. The model had translated the surname afresh in each unit, giving
+    // "Kim Code magician" -- two English words, and a different rendering per unit.
+    // ANGLICISED to `Kim Codemagician` (BR on #993): invented surnames are anglicised and gender
+    // neutral, which SUPERSEDES the keep-it-Swedish precedent I argued from `Finkodare` on #1032. The
+    // name is coined and descriptive rather than a real Swedish surname, so it translates like the
+    // rest of the invented vocabulary; `Finkodare` itself is now `Finecoder` in #1061.
+    // TWO keys because `\\\code{Math.multiplyExact}` splits the first sentence: the unit ends at `att`.
+    // Both taken from scratch/unit-probe.scala's `clean:` line.
+    "Kim Kodmagiker tycker att"
+      -> "Kim Codemagician thinks that",
+    "Hjälp Kim Kodmagiker att lägga till fler operatorer på värden av typen \\code{Int}, som gör att det även går att använda \\code{Math.subtractExact} och \\code{Math.addExact} smidigt."
+      -> "Help Kim Codemagician add more operators to values of type \\code{Int}, so that \\code{Math.subtractExact} and \\code{Math.addExact} can also be used conveniently.",
+
+    // ── `äkta värden` is FIRST-CLASS VALUES (BR on #993) ────────────────────────────────────────
+    // The sense here is not purity -- `äkta funktion` is the pure one, rendered "pure function" --
+    // but that functions ARE values: assignable, passable, returnable. The glossary already pairs
+    // the English with `förstklassiga värden`, so this follows the term that exists rather than a
+    // new one. The four units below are every remaining site BR listed.
+    //
+    // Two of them were not merely off-term. `lect-w03-functions:395` rendered "A function is a
+    //   \Alert{actual value}." -- wrong article, and a double space where \Alert{} was restored.
+    // `w03-functions-exercise-goals:9` rendered "functions that RETURN actual values", which is a
+    //   different claim from "functions AS values" and would teach the wrong thing.
+    "Funktioner är äkta värden i Scala"
+      -> "Functions are first-class values in Scala",
+    "En funktion är ett \\Alert{äkta värde}."
+      -> "A function is a \\Alert{first-class value}.",
+    // one key, three files: lect-w03-functions:61 and :858, and lect-wjava-body:390
+    "funktioner som äkta värden"
+      -> "functions as first-class values",
+    "Kunna använda funktioner som äkta värden."
+      -> "Be able to use functions as first-class values.",
   )
