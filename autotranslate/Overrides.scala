@@ -825,6 +825,109 @@ object Overrides:
       """Akka offers automatic multithreading with so-called thread pools and enables advanced parallel programming at a high abstraction level, where you don't have to create instances of the class \code{Thread} yourself. Instead you can simply place your code wrapped in \code|Future{ "körs parallellt" }| after importing what is needed.""",
 
     // ── w06-patterns-exercise: remaining clean prose (Färg/Gurka kept as code) ──
+    // 6.2.1 Task 4. The sentence clamps EIGHT card terms and leaves the ninth bare, so the English
+    // read "the outer object Kortlek" above a block declaring `object Deck`. Done here and NOT by
+    // clamping `\textbf{Kortlek}` in the source: this sentence is its own 130-character unit, so
+    // editing it kills its cache key, and the first attempt did exactly that -- the whole sentence
+    // came back Swedish, which is worse than the one Swedish word it set out to fix.
+    // `Deck` is not coined: `:284` already reads \ifswedish\code{Kortlek}\else\code{Deck}\fi.
+    """Passa även på att skriva en \code{import}-sats för det yttre objektet \textbf{Kortlek}, så medlemmarna av objektet kan nås enkelt.""" ->
+      """Also make sure to write an \code{import} statement for the outer object \textbf{Deck}, so that the members of the object can be accessed easily.""",
+    // 6.2.1 Task 6's solution, in two units. The guard letter is the whole point of the task and it
+    // is wrong in English: the demo matches on `startsWith`, and the English value is `cucumber`,
+    // so the sentence must say $c$. The `\else` branch of the binding is corrected with it.
+    // An override rather than a clamp for the same reason as above -- these are live units with
+    // cache rows, and changing the Swedish text in place would strand them.
+    """har dock en gard att strängen måste börja med $g$ vilket gör så endast \ifswedish\code{val g = "gurka"}\else\code{val g = "cucumber"}\fi{} matchar med denna.""" ->
+      """has however a guard that the string must start with $c$ which makes only \ifswedish\code{val g = "gurka"}\else\code{val c = "cucumber"}\fi{} match it.""",
+    """plockas dock upp av \code{vadsomhelst} som är utan gard.""" ->
+      """is however picked up by \code{anything}, which has no guard.""",
+    // 6.2.1 Task 8's SOLUTION, which quotes the literal this branch renames. The code now prints
+    // `missing`, and this sentence still said `saknas` -- a desync introduced by that rename.
+    // Missed on the first pass because the solution is typeset in APPENDIX L, hundreds of pages
+    // from the task, so grepping the module's own mirror for prose mentions found nothing. Search
+    // the whole pdf, not the module, when checking whether a literal is named in prose.
+    // "is executed" is restored while here: the build's English dropped the Swedish `utförs` and
+    // left the sentence without a main verb.
+    """appliceras ännu en gång på \code{ejMening} men denna gång inkluderas metoden \code{orElse}. Om ett värde inte existerar hos en \code{Option}, alltså är av typen \code{None}, så utförs koden i \code{orElse}-metoden som i detta fall skriver ut \textit{saknas} för värdet som saknas.""" ->
+      """is applied once more on \code{ejMening} but this time includes the method \code{orElse}. If a value does not exist for an \code{Option}, that is, it is of type \code{None}, then the code in the \code{orElse} method is executed, which in this case prints \textit{missing} for the missing value.""",
+    // 6.2.1 Task 13's footnote, and the sentence it hangs off. One give-up row (identity, sv == en)
+    // covers both, which is why this unit stayed Swedish while the two sentences before it, in a
+    // different unit, translated fine.
+    // The key ends mid-construct -- it carries the trailing `%` line-continuation and the OPENING
+    // `\footnote{` with no closing brace, because the \href inside the footnote is masked and the
+    // splitter cuts there. The value has to carry both verbatim or the footnote loses its brace.
+    // The cache row is left in place: the override wins over it, and deleting a row whose unit I
+    // have not re-keyed is what pushed the fallback count up earlier today.
+    """I Scala får man ett objekts hash-kod med metoden \code{##}.%
+\footnote{Om du är nyfiken på hash-koder, läs mer här:""" ->
+      """In Scala, an object's hash code is obtained with the method \code{##}.%
+\footnote{If you are curious about hash codes, read more here:""",
+    // 6.2.1 Task 2's TASK text names the branch too: "replace the case branch for \code{'g'}
+    // matching". In English the branch is `case 'c'`, so the instruction pointed at a branch the
+    // reader's program does not have.
+    // The whole 561-character unit has to be the key, because the splitter swallows the clamp and
+    // both Code blocks into it -- so the value carries them verbatim. It is the build's own output
+    // with one character changed; the two Code blocks are byte-identical to what it already emits.
+    // Not reachable any other way: `\code{'g'}` is inline code, but a scoped `g` rename would also
+    // hit `val g = Cucumber(100, true)` and `g match` in unrelated demos in this same file.
+    """Utgå från koden i uppgift \ref{task:vegomatch}\ref{subtask:vegomatch} och byt ut case-grenen för \code{'g'}-matchning till nedan variant med en gard med nyckelordet \code{if} (notera att det inte behövs parenteser runt villkoret):
+\ifswedish
+\begin{Code}
+    case 'g' if math.random() > 0.5 => "gurka är gott ibland..."
+\end{Code}
+\else
+\begin{Code}
+    case 'c' if math.random() > 0.5 => "cucumber is tasty sometimes..."
+\end{Code}
+\fi
+Kompilera om och kör programmet upprepade gånger med olika indata tills alla grenar i \code{match}-uttrycket har exekverats.""" ->
+      """Starting from the code in task \ref{task:vegomatch} \ref{subtask:vegomatch}, replace the case branch for \code{'c'} matching with the following variant with a guard using the keyword \code{if} (note that parentheses are not needed around the condition):
+\ifswedish
+\begin{Code}
+    case 'g' if math.random() > 0.5 => "gurka är gott ibland..."
+\end{Code}
+\else
+\begin{Code}
+    case 'c' if math.random() > 0.5 => "cucumber is tasty sometimes..."
+\end{Code}
+\fi
+Compile and run the program repeatedly with different input until all branches in the \code{match} expression have been executed.""",
+    // 6.2.1 Task 2's solution names the branch it is talking about. The branch is `case 'c'` in
+    // English -- the guard letter is the first letter of the vegetable -- so the prose has to say
+    // so too. An override, not a clamp: the sentence is a live unit with a cache row, and editing
+    // it in place would strand that row and bring the whole sentence back in Swedish.
+    """Garden som införts vid \code{case 'g'} slumpar fram ett tal mellan 0 och 1 och om talet inte är större än $0.5$ så blir det ingen matchning med \code{case 'g'} och programmet testar vidare tills default-caset.""" ->
+      """The guard introduced at \code{case 'c'} generates a random number between 0 and 1, and if the number is not greater than $0.5$, there is no match with \code{case 'c'} and the program continues to test further until the default case.""",
+    // 6.2.1 Task 10. The string the bomb demo returns when nothing blows up is `tyst`, and the
+    // solution text names it four times. THREE of those four kept the Swedish word while the
+    // fourth already said "silent" -- so the page contradicted itself as well as the code.
+    // The literal is handled in perFileCodeStr; these are the prose mentions, which sit in
+    // \textit{} and are therefore out of every code mechanism's reach.
+    // Each value is the build's own English with the one word changed, so nothing else moves.
+    """skapas som har lika stor chans att returnera strängen \textit{tyst} såsom anropa \code{def pang}.""" ->
+      """is created to have an equal chance of returning the string \textit{silent} as calling \code{def bang}.""",
+    """Metoden \code{getOrElse} anropas på den \code{Success} som finns i \code{goodOpt}. Eftersom detta är en \code{Success} med en normal sträng sparad i sig returneras denna sträng, \textit{tyst}.""" ->
+      """The method \code{getOrElse} is called on the \code{Success} that exists in \code{goodOpt}. Since this is a \code{Success} with a normal string saved in it, this string is returned, \textit{silent}.""",
+    """Metoden \code{toOption} appliceras på alla \code{Success} och \code{Failure} i \code{xs}. De med ett exception, alltså \code{Failure}, blir en \code{None} medan de med värden i \code{Success} ger en \code{Some} med strängen \textit{tyst} i sig.""" ->
+      """The method \code{toOption} is applied to all \code{Success} and \code{Failure} in \code{xs}. Those with an exception, that is \code{Failure}, become a \code{None} while those with values in \code{Success} give a \code{Some} containing the string \textit{silent}.""",
+    // 6.2.1 Task 3's opening paragraph, which reached the reader entirely in Swedish. Not a cache
+    // miss: the cache holds TWO rows for it, 317 and 345 masked characters, and BOTH store the
+    // Swedish as its own English -- give-up rows, which every gate reads as a success.
+    // The key is the unit-probe `clean:` line, 388 characters, NOT retyped from the .tex: the
+    // splitter cuts after "Vad skrivs ut nedan?" and before "Varför?", so the unit ends
+    // mid-paragraph, and the interior line break carries a trailing space that is part of the key.
+    // Written with explicit \n so that space stays visible and survives editing.
+    // The `\ifswedish\code{rutten}\else\code{rotten}\fi{}` is copied through rather than resolved:
+    // an override value is used verbatim, and leaving the clamp intact keeps this entry correct if
+    // it is ever applied to the Swedish side.
+    "Scalas \\code{match}-uttryck är extra kraftfulla om de används tillsammans med \\code{case}-klasser: då kan attribut extraheras automatiskt och bindas till lokala variabler direkt i case-grenen som nedan exempel visar (notera att \\code{v} och \\ifswedish\\code{rutten}\\else\\code{rotten}\\fi{} inte behöver deklareras explicit). Detta kallas för \\textbf{mönstermatchning}. \n" +
+    "Vad skrivs ut nedan?" ->
+      ("Scala's \\code{match} expressions are especially powerful when used with \\code{case} classes: " +
+       "attributes can then be extracted automatically and bound to local variables directly in the " +
+       "case branch, as the example below shows (note that \\code{v} and " +
+       "\\ifswedish\\code{rutten}\\else\\code{rotten}\\fi{} do not need to be declared explicitly). " +
+       "This is called \\textbf{pattern matching}. \nWhat is printed below?"),
     """Skapa med hjälp av en editor igen en funktion \code{def parafärg(f: Färg): Färg}, nästintill likadan som den som vi skapade i deluppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. Funktionen ska återigen utnyttja match-uttryck för att returnera paralellfärgen till argumentet som ges.""" ->
       """Using an editor again, create a function \code{def parafärg(f: Färg): Färg}, almost identical to the one we created in subtask \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. The function should again use a match expression to return the parallel suit of the given argument.""",
     """Tredje grenen matchar \code{Vector("på", "dej")} där första värdet binds inte till någon variabel eftersom understreck finns på motsvarande plats, medan andra värdet binds till \code{b}.""" ->
@@ -1227,6 +1330,16 @@ object Overrides:
     //
     // `Namn:` had an IDENTITY row, sv == en (translate-cache.tsv:8248): a cache HIT that renders
     // Swedish deterministically and shows up as neither a fallback nor an orphan -- the #983 class.
+    // w12-assignment-music: a sentence and the footnote hanging off it, on one give-up row, so the
+    // paragraph switches to Swedish mid-way while the text around it is English.
+    // The key ends MID-CONSTRUCT: it carries the opening `\footnote{` with no closing brace,
+    // because the \href inside the footnote is masked and the splitter cuts there. The value
+    // carries it verbatim or the footnote loses its brace. Same shape as the `Namn: \textbf{<name>`
+    // keys, and as the hash-code footnote in w06-patterns-exercise.
+    """Metoden \code{playBlocking} har följande parametrar, default-argument och returtyp:
+\footnote{Om du är nyfiken kan du studera implementationen av \code{Synth}-modulen här:""" ->
+      """The method \code{playBlocking} has the following parameters, default arguments and return type:
+\footnote{If you are curious, you can study the implementation of the \code{Synth} module here:""",
     "Grund" -> "Basic",
     "Namn:" -> "Name:",
     // The LAB SIGN-OFF ROW of the same form (progress-forms.tex:60-61), which #1042 did not reach.

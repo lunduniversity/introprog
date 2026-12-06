@@ -1189,6 +1189,37 @@ object CodeGlossary:
       " på " -> " in ",
       "$n kvadratvarv tog ${t2 - t1} millisekunder" ->
         "$n square laps took ${t2 - t1} milliseconds"),
+    // Three printed literals in 6.2.1 that stayed Swedish in otherwise English exercises.
+    //   `HITTAT!` is the one that CONTRADICTS the page: the solution already reads "prints
+    //   \textit{FOUND!}" (the model translated the prose mention), above code still saying
+    //   `println("HITTAT!")`. The prose fixed the wording, so this just makes the code agree.
+    //   `saknas` is the value `orElse` supplies when an Option is empty, printed twice; "missing"
+    //   is the word the surrounding prose already uses ("handle values that may be missing").
+    //   `fel fel fel` is the message of a deliberately thrown IllegalArgumentException.
+    // All three occur ONLY in this file, so scoping costs nothing and keeps `fel` and `saknas` --
+    // ordinary Swedish words -- out of the global map. perFileCodeStr rather than perFileId
+    // because these are whole string literals; #1032 already owns this file's perFileId entry
+    // (`stormvind`), and a second entry for one file in one map is silently discarded.
+    // No echoes to pair with: these REPL blocks show input lines only, since the task asks the
+    // reader to explain what each line does rather than showing its output.
+    "w06-patterns-exercise" -> Map(
+      // the inline mention `\code{val x = "urka"}` in Task 6's solution, which sits OUTSIDE the
+      // unit the override covers and must follow the demo's English value. The Swedish REPL block
+      // keeps "urka": it is inside \ifswedish, and clamped regions are skipped entirely.
+      // Task 10's bomb demo: the string returned when nothing blows up, and the recover message.
+      // The prose naming `tyst` four times is in Overrides; both halves have to move together.
+      "tyst" -> "silent",
+      // one English word for `desarmerad`, and it is the one the SOLUTION already uses: the item
+      // for `getOrElse` on a Failure reads "the string \textit{the bomb is disarmed!} is returned"
+      // while the code three lines up still said `bomben desarmerad!`. Same shape as HITTAT!/FOUND!
+      // -- the prose settled the wording and only the code had to follow. "defused" was my first
+      // choice for the recover message and is changed to match rather than give one word two.
+      "desarmerad bomb: " -> "disarmed bomb: ",
+      "bomben desarmerad!" -> "the bomb is disarmed!",
+      "urka" -> "ucumber",
+      "saknas" -> "missing",
+      "HITTAT!" -> "FOUND!",
+      "fel fel fel" -> "error error error"),
     // The w11 demos are throwaway example data and the file's transcripts are clamped, so `hej` is safe
     // HERE and nowhere else. The unquoted REPL echoes in this same file (`= Pair(hej,42)`) are covered by
     // the `"hej" -> "hi"` entry in perFileId above, which renames identifier tokens in code regions.
