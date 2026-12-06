@@ -1804,4 +1804,14 @@ Digging tunnels and catching block worms give points.""",
       -> "functions as first-class values",
     "Kunna använda funktioner som äkta värden."
       -> "Be able to use functions as first-class values.",
+    // ── Match.scala / Switch.java must print the same thing ───────────────────────────────────
+    // The Java appendix sets these two side by side, a Scala `match` against a Java `switch`, as a
+    // direct comparison. Their default branches hold the same Swedish, `är mindre gott...`, and the
+    // cache translated it twice, differently:
+    //   translate-code-cache.tsv:7     $favorite är mindre gott...  -> "$favorite is not so great..."
+    //   translate-code-cache.tsv:1362  är mindre gott...            -> "is not as good..."
+    // So the comparison showed two programs printing different text for identical code. Unified on
+    // the Switch.java wording, which also matches the three positive branches already rendering
+    // "is good!" -- changing those instead would have meant rewriting correct English in four rows.
+    """$favorite är mindre gott...""" -> """$favorite is not as good...""",
   )
