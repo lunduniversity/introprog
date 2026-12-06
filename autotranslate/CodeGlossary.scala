@@ -592,6 +592,17 @@ object CodeGlossary:
       "Summan" -> "The sum", "av" -> "of", "de" -> "the", "första" -> "first",
       "talen" -> "numbers", "är" -> "is",
       "hej" -> "hi", "alla" -> "all", "barn" -> "children"),
+    // the call-by-value / call-by-name pair, and the other half of the `hej` cache row above.
+    // Both transcripts print ` hej` once or 22 times beside the 42s, and the literal producing
+    // them is a Code-env string the cache answers -- so renaming the row alone would have left
+    // `print(" hi")` above output still reading ` hej 42 42 ...`. Exactly 2 code-region lines in
+    // this file carry a bare `hej`, and they are those two outputs: the `print("hej")` on the
+    // `twice` slide is a LITERAL, which ids never enter, and `hejsan` is a different token.
+    // NB one spot in this file is deliberately NOT addressed here: `twice { print("hej");
+    // print("san ") }` prints `hisan` under a transcript reading `hejsan hejsan`, because the
+    // demo splits one word across two calls. It needs a split that works in both languages
+    // (`"hel"` + `"lo "`), which is a wording call rather than a glossary entry.
+    "lect-w03-functions" -> Map("hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
