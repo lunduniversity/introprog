@@ -65,9 +65,7 @@ val cellRe = """\\\\(?:code|verb)\|(.*)\|""".r
 /** `"\\code|1.0 + 18 |"` as it appears in the Scala SOURCE -> `1.0 + 18`. The source text carries
   * Scala escaping (`\\code`, `\"`), so unescape before stripping the LaTeX wrapper. */
 def cell(raw: String): Option[String] =
-  val unescaped = raw.replace("\\\\", "\\").replace("\\\"", "\"")
   cellRe.findFirstMatchIn(raw).map(_.group(1).replace("\\\"", "\"").trim)
-    .orElse(if unescaped.contains("|") then None else None)
 
 def parseQuizzes(src: String): Vector[Quiz] =
   val out = Vector.newBuilder[Quiz]
@@ -129,7 +127,7 @@ def program(q: Quiz, shape: Shape, pre: String, rows: Vector[Row]): String =
       s"""  try { val __v = ${r.expr}; emit($i, $render) }
          |  catch { case __e: Throwable => emit($i, __e.getClass.getName) }""".stripMargin
   .mkString("\n")
-  s"""//> using scala 3.9.0
+  s"""//> using scala 3.8.4
      |import scala.reflect.ClassTag
      |def typeName[A](a: A)(using c: ClassTag[A]): String = c.toString
      |// REPL rendering, which is what the quiz cells show: a String keeps its quotes and a Char its
@@ -203,5 +201,6 @@ def arg(name: String, dflt: String, args: Array[String]): String =
         println(s"=== ${q.id}  NOT ATTEMPTED (${q.rows.size} rows): $why")
 
   if keep then println(s"\ngenerated programs kept in $tmp")
+  else Files.walk(tmp).sorted(java.util.Comparator.reverseOrder()).forEach(p => Files.delete(p))
   println(s"\nsummary: $checked row(s) agreed, $mismatches mismatch(es), $skipped not attempted")
   if mismatches > 0 then sys.exit(1)
