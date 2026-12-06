@@ -1211,6 +1211,16 @@ Compile and run the program repeatedly with different input until all branches i
     //
     // `Namn:` had an IDENTITY row, sv == en (translate-cache.tsv:8248): a cache HIT that renders
     // Swedish deterministically and shows up as neither a fallback nor an orphan -- the #983 class.
+    // w12-assignment-music: a sentence and the footnote hanging off it, on one give-up row, so the
+    // paragraph switches to Swedish mid-way while the text around it is English.
+    // The key ends MID-CONSTRUCT: it carries the opening `\footnote{` with no closing brace,
+    // because the \href inside the footnote is masked and the splitter cuts there. The value
+    // carries it verbatim or the footnote loses its brace. Same shape as the `Namn: \textbf{<name>`
+    // keys, and as the hash-code footnote in w06-patterns-exercise.
+    """Metoden \code{playBlocking} har följande parametrar, default-argument och returtyp:
+\footnote{Om du är nyfiken kan du studera implementationen av \code{Synth}-modulen här:""" ->
+      """The method \code{playBlocking} has the following parameters, default arguments and return type:
+\footnote{If you are curious, you can study the implementation of the \code{Synth} module here:""",
     "Grund" -> "Basic",
     "Namn:" -> "Name:",
     // The bank-statement forms in w12-assignment-bank carry the same label, but NOT the same unit:
