@@ -2,8 +2,8 @@
 //> using jvm 21
 //> using file ../Latex.scala
 
-// TEST for the unbalanced-clamp gate: Latex.ifswedishRanges must RECORD (not merely print) a clamp
-// range that ran to end of file over code environments, so Main can fail the run on it.
+// TEST for the unbalanced-clamp gate: Latex.unbalancedCodeClamps must FLAG a clamp range that ran to
+// end of file over code environments (Translate records it per file, Main fails the run on it).
 //
 // Validated by INJECTION, per the discipline in scratch/invariants.scala: a detector that has only
 // ever reported zero is untested. Case 1 replays the real 2026-11-29 defect -- a comment that merely
@@ -44,10 +44,7 @@ val cases = Seq(
 @main def clampGateTest(): Unit =
   var fails = 0
   for c <- cases do
-    Latex.unbalancedClampsWithCode.clear()
-    Latex.scanLabel = "test.tex"
-    Latex.ifswedishRanges(c.text)
-    val recorded = Latex.unbalancedClampsWithCode.nonEmpty
+    val recorded = Latex.unbalancedCodeClamps(c.text).nonEmpty
     if recorded == c.expectRecorded then println(s"  ok   ${c.name}")
     else
       fails += 1

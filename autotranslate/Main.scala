@@ -386,15 +386,15 @@ object Main:
       // since the scan is a plain indexOf that does not skip LaTeX comments). This already printed a
       // warning; on 2026-11-29 that warning sat in a run log twice while a module's last 760 lines
       // went untranslated, so printing is demonstrably not enough.
-      if Latex.unbalancedClampsWithCode.nonEmpty then
+      if Translate.unbalancedClamps.nonEmpty then
         println()
-        println(s"[clamps] FAIL: ${Latex.unbalancedClampsWithCode.size} \\ifswedish range(s) run to end of " +
+        println(s"[clamps] FAIL: ${Translate.unbalancedClamps.size} \\ifswedish range(s) run to end of " +
                 "file and swallow code environment(s) -- those envs are skipped, untranslated and ungated:")
-        for c <- Latex.unbalancedClampsWithCode.distinct do println(s"    $c")
+        for c <- Translate.unbalancedClamps do println(s"    $c")
         println("  -> usually an unmatched \\fi, or a COMMENT naming \\ifswedish: the scan is a plain")
         println("     indexOf and does not skip LaTeX comments, so a mention opens a bogus range and")
         println("     matchFi then reads the next real clamp as a nested open.")
-        sys.error(s"[clamps] FAIL: ${Latex.unbalancedClampsWithCode.size} unbalanced \\ifswedish range(s) " +
+        sys.error(s"[clamps] FAIL: ${Translate.unbalancedClamps.size} unbalanced \\ifswedish range(s) " +
                   "swallowing code environments")
       if cacheOnly || defaultCache then // cache completeness is the CI invariant: every unit must resolve without a model
         enforceBaseline("cache-only", Translate.fallbacks, root / "autotranslate" / "cache-only-baseline.txt",

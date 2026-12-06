@@ -265,6 +265,11 @@ object Translate:
     * orphan set, and on a FULL run it is a defect: see Main.enforceNoOrphanOverrides. */
   val usedOverrideKeys = scala.collection.mutable.Set.empty[String]
 
+  /** `<relPath> offset <k>` for every clamp that ran to end of file over code envs
+    * (`Latex.isUnbalancedWithCode`). Recorded once per file, at the code-env pass; Main fails a full
+    * run on any. A Set, so a file translated twice in one run is still counted once. */
+  val unbalancedClamps = scala.collection.mutable.LinkedHashSet.empty[String]
+
   /** Look an override up AND record the key as used, so a hit is observable. Every override lookup
     * must go through here, or an orphan will be reported for a key that in fact matched.
     *
@@ -712,8 +717,10 @@ object Translate:
     // would mutate the Swedish branch into a mixed listing (e.g. `def makeNoise` next to `print(läte*2)` in the
     // hand-clamped Fyle example). Ranges computed on the ORIGINAL text; matches keep their original offsets
     // because replaceAllIn scans left-to-right and we test m.start against the pre-substitution positions.
-    Latex.scanLabel = relPath // so an unbalanced clamp recorded below can name its file
     val protectedRanges = Latex.ifswedishRanges(tex)
+    // Recorded here only, not at the inline pass below, which rescans the same clamps.
+    for r <- protectedRanges if Latex.isUnbalancedWithCode(tex, r.start, r.end) do
+      unbalancedClamps += s"$relPath offset ${r.start}"
     def clamped(pos: Int): Boolean = protectedRanges.exists(r => pos >= r.start && pos < r.end)
     val envAlt = codeEnvs.toSeq.map(java.util.regex.Pattern.quote).mkString("|")
     val re = ("(?s)(\\\\begin\\{(" + envAlt + ")\\})(.*?)(\\\\end\\{\\2\\})").r
@@ -751,7 +758,7 @@ object Translate:
   /** Load cache and make sure the model is ready (called before mirror translation).
     * Overrides need no loading — they are compiled in (Overrides.overridingTranslations). */
   def init(root: os.Path, withModel: Boolean = true): Unit =
-    modelCalls = 0; fallbacks = 0; overrideHits = 0; sinceSave = 0; usedOverrideKeys.clear()
+    modelCalls = 0; fallbacks = 0; overrideHits = 0; sinceSave = 0; usedOverrideKeys.clear(); unbalancedClamps.clear()
     saveRoot = Some(root) // enable incremental cache flushing
     try os.write.over(root / "autotranslate" / "scratch" / "model-calls.txt", "") catch case _: Throwable => ()
     loadCache(root)
