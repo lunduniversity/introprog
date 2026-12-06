@@ -584,6 +584,45 @@ object CodeGlossary:
     "stormvind!" -> "lovestorm!",
     "Fångad av en " -> "Captured by a ",
     "akta dig!!!" -> "watch out!!!",
+    // ── the Sten-Sax-Påse game and its solutions (w02-programs-exercise, echoed in w04, w07) ──
+    // The English build renders this cluster HALF translated and one word wrong. `Påse` and `Ingen`
+    // have åäö or are stopwords, so Code.swedishish offered them and the cache answered; `Sten`,
+    // `Sax`, `Datorn` and `Du` have neither, were never offered, and stayed Swedish. The result is
+    // `choices(user) == "Sten" && choices(computer) == "Baggage"`.
+    //
+    // `Påse` is the paper of rock-paper-scissors, not luggage: the cache row `Påse -> Baggage`
+    // (translate-code-cache.tsv:587) translated the everyday word out of context. That row is deleted
+    // in this change, because with a codeStr entry the literal is rewritten before Code.translate ever
+    // sees it, so the row is unreachable -- and a wrong row left lying about is a landmine.
+    //
+    // The English is NOT invented here. BR's own doc comment two lines above the function already
+    // renders `/** Should return "You", "Computer", or "None" */`, so the code is simply made to agree
+    // with the comment that documents it. Choosing "The computer" would have desynced them again.
+    //
+    // codeStr matches a WHOLE literal, so these reach the game's strings and nothing else: every
+    // whole-literal `Datorn`, `Du` and `Ingen` in the corpus is in this one file, and all nine
+    // `Sten`/`Påse`/`Sax` are this same game in w02, w04, w07 and old-objects. NB `Ingen` also exists
+    // in the `id` map as the MAYBE cluster's case name (-> `Empty`); different map, different thing,
+    // and they cannot collide because `id` never enters a string literal.
+    "Sten" -> "Rock", "Påse" -> "Paper", "Sax" -> "Scissors",
+    "Datorn" -> "Computer", "Du" -> "You", "Ingen" -> "None",
+    // The hangman examples' score line (compendium/examples/scalajava/). `Felgissningar` has no åäö
+    // and is not a stopword, so Code.swedishish never offered it and no cache row exists; these are
+    // string literals, which is codeStr's case. THREE entries for one phrase because codeStr matches a
+    // whole literal and the three programs write it three ways -- Hangman.java with a leading \n,
+    // hangman1.scala without, hangman2.scala as an interpolated string carrying $bad and \t. The
+    // interpolated value must respell its own `$bad`, since a codeStr hit skips renameInterp.
+    "\\nFelgissningar: " -> "\\nIncorrect guesses: ",
+    "Felgissningar: " -> "Incorrect guesses: ",
+    "\\nFelgissningar: $bad\\t" -> "\\nIncorrect guesses: $bad\\t",
+    // w04-objects-exercise's lazy-val demo prints this, and the REPL comments beside it ALREADY say
+    // "now!" (lines 313 and 324: `// first when we use zzz "now!" is written`) because a comment is
+    // swedishish-gated text the cache could reach, while the literal is not. So the page documents
+    // output the code does not produce. One entry fixes both the four `println("nu!")` sites and the
+    // three prose references `\code{"nu!"}`, since renderCodeIds treats inline \code as a code region
+    // and codeStr matches the whole literal inside it. Only occurrences are this demo, in
+    // w04-objects-exercise and its old- twin.
+    "nu!" -> "now!",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
     // above. Both spellings are needed because codeStr matches a WHOLE literal exactly -- the dice loop
@@ -810,6 +849,38 @@ object CodeGlossary:
                                  "hej" -> "hi"),
     "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
+    // `uttryck` as a PLACEHOLDER meaning "some expression" -- `var name = uttryck`,
+    // `lazy val a = uttryck` -- reads Swedish inside otherwise English code. Scoped to three files,
+    // and the scoping is the whole point of this entry.
+    //
+    // A global entry would be a PARTIAL fix in two ways the id map cannot help, because it matches
+    // whole tokens:
+    //   - `uttryck1`, `uttryck2`, `uttryckN` (lect-w02-codestruct:802, lect-w07-seq:362) would keep
+    //     their Swedish beside a renamed bare `uttryck`.
+    //   - the prose leaks ("Scalas match-uttryck är extra kraftfulla", "O-notationen uttrycker ...")
+    //     are prose, which the id map never enters; they need their own overrides.
+    // Worse, `lect-w03-functions` contains BOTH `f(uttryck)` in a code region AND the syntax template
+    // `\code{def} funktionsnamn(parameterdeklarationer): returtyp = uttryck`, which is PROSE (only
+    // `def` is marked up) and so is out of this map's reach. Renaming one and not the other would
+    // introduce a disagreement inside a single deck. That whole template family -- funktionsnamn,
+    // parameterdeklarationer, returtyp, uttryck, uttryck1..N -- is the open question on #1017 and
+    // should be settled in one go, so the two slide decks are deliberately NOT listed here.
+    // Census behind this: 386 occurrences of uttryck/uttrycket/uttrycken/uttrycks across 57 files,
+    // of which 17 are in code regions, measured by applying renderCodeIds with a marker value.
+    // `nu` joins the same scope as `uttryck` because the `"nu!" -> "now!"` codeStr entry fixes only
+    // half of that demo: the three REPL ECHO lines are bare `nu!` on a line of their own, printed
+    // output rather than a literal, so codeStr cannot see them and only the id map can. Verified in the
+    // built pdf, where the literals read "now!" and the echoes underneath still read "nu!".
+    // SCOPED, and the census says why: a global `nu` would rewrite eight code-region lines, and two of
+    // them are Swedish PROSE that happens to sit in a code env --
+    //   old-lthopoly:        Grattis, Valthor är nu den stolta ägaren av V-Huset
+    //   lect-w08-dod-latex:  Från text kan vi nu referera till figur~\ref{fig:exempelbild}
+    // which would become "är now den stolta" and "kan vi now referera", i.e. worse than leaving them.
+    // In this file the only code-region occurrences are the three echoes.
+    // (`uttryck` and `nu` for this file are MERGED into the existing "w04-objects-exercise" entry
+    // further down -- a second entry for the same key would be silently discarded by the Map literal.)
+    "old-objects-exercise-with-cslib" -> Map("uttryck" -> "expression"),
+    "w01-intro-exercise" -> Map("uttryck" -> "expression"),
     // w04's colour demo: `val grön = JColor(0, 255, 0)` with its REPL echo. Scoped rather than global
     // (#993 proposed it global) because `grön` is also a KOJO argument: kojo-commands.tex has a live
     // `\code|bakgrund2(grön,gul)|` beside its English twin `\code|setBackgroundV(green, yellow)|`, and a
@@ -927,7 +998,12 @@ object CodeGlossary:
     // grep that matched a prefix.
     // `ord` (97 corpus-wide) and `meningar` (13) are ordinary words; here they are the counters in
     // `println(s"# ord : ${count.words(s)}")`. Merged into the existing entry for the same reason.
-    "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences", "funkar" -> "works"),
+    // `uttryck` and `nu` likewise: ONE entry per file, because a Map literal keeps the LAST duplicate
+    // key and silently drops the rest. `uttryck` is the "some expression" placeholder in
+    // `lazy val a = uttryck`; `nu` completes the `"nu!" -> "now!"` codeStr entry, whose three REPL
+    // echoes are bare output that only the id map reaches.
+    "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences",
+                                  "funkar" -> "works", "uttryck" -> "expression", "nu" -> "now"),
     "lect-w07-seq" -> Map("fyll" -> "fill"),
     // `slut` joins this entry rather than opening a second "lect-wjava-body" one: a Map literal keeps
     // the LAST duplicate, so a second entry would have silently thrown `fyll` away. Its own defect is
