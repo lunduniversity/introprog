@@ -1811,7 +1811,7 @@ Digging tunnels and catching block worms give points.""",
     //   translate-code-cache.tsv:7     $favorite är mindre gott...  -> "$favorite is not so great..."
     //   translate-code-cache.tsv:1362  är mindre gott...            -> "is not as good..."
     // So the comparison showed two programs printing different text for identical code. Unified on
-    // the Switch.java wording, which also matches the three positive branches already rendering
-    // "is good!" -- changing those instead would have meant rewriting correct English in four rows.
-    """$favorite är mindre gott...""" -> """$favorite is not as good...""",
+    // TASTY (BR on #993: `gott` is food), with the matching Switch.java cache rows (`är gott!`,
+    // `är mindre gott...`, `mycket gott!`) moved from good to tasty in translate-code-cache.tsv.
+    """$favorite är mindre gott...""" -> """$favorite is less tasty...""",
   )
