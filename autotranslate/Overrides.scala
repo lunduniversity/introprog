@@ -1840,4 +1840,100 @@ Digging tunnels and catching block worms give points.""",
     // TASTY (BR on #993: `gott` is food), with the matching Switch.java cache rows (`är gott!`,
     // `är mindre gott...`, `mycket gott!`) moved from good to tasty in translate-code-cache.tsv.
     """$favorite är mindre gott...""" -> """$favorite is less tasty...""",
+    // ── chapter 5 (w05 classes), read off the 2026-11-27 pdf ─────────────────────────────────────
+    // 5.1.23. "With \Emph{Default argument} we can offer ..." — the emphasised term was translated as
+    // an isolated fragment and came back capitalised like a heading, mid-sentence. Also pluralised:
+    // the Swedish compound `default-argument` is generic, and English needs the plural to read.
+    "Med \\Emph{default-argument} kan vi erbjuda \\Emph{alternativa} sätt att direktinstansiera."
+      -> "With \\Emph{default arguments} we can offer \\Emph{alternative} ways to instantiate directly.",
+
+    // 5.1.29 + 5.1.30 are ONE unit: `oföränderliga attribut` was capitalised mid-sentence (same
+    // isolated-fragment effect as above, "Immutable attributes"), and the footnote lost BOTH
+    // separators around \Alert{inte} — the reader met "so\Alert{not}instance-private" as one word.
+    // The footnote is part of the unit (it is masked whole only when it has no prose of its own).
+    "Klassparametrar blir automatiskt publika\\footnote{alltså \\Alert{inte} instansprivata som i vanliga klasser.} oföränderliga attribut och du slipper alltså skriva \\code{val}."
+      -> "Class parameters automatically become public\\footnote{so \\Alert{not} instance-private as in ordinary classes.} immutable attributes, so you do not have to write \\code{val}.",
+
+    // 5.1.34, two bullets on the same slide. `ett \Alert{undantag}` got the wrong article because the
+    // article sits outside the emphasis span and the noun inside it ("a \Alert{exception}"), and
+    // `\Alert{buggar}` lost its plural the same way ("a common cause of \Alert{bug}"). Both are the
+    // exposed-emphasis tier translating the span's inner text without the surrounding grammar.
+    "Om du försöker referera till instansmedlemmar med punktnotation genom en referens som är \\code{null} kastas ett \\Alert{undantag} \\code{NullPointerException}."
+      -> "If you try to refer to instance members with dot notation through a reference that is \\code{null}, an \\Alert{exception} \\code{NullPointerException} is thrown.",
+    "Oförsiktig användning av \\code{null} är en vanlig källa till \\Alert{buggar}, som kan vara svåra att hitta och fixa."
+      -> "Careless use of \\code{null} is a common source of \\Alert{bugs}, which can be hard to find and fix.",
+
+    // 5.1.44, the JPerson slide heading. Rendered fully Swedish: its cache row is an IDENTITY row
+    // (sv == en), so it is a cache HIT and neither ratchet sees it — the #983 hole. The key is
+    // brace-unbalanced BY DESIGN: the unit STARTS inside \Emph{...}, so the opening \Emph{ is peeled
+    // into the lead and the key carries the closing brace, which the value must supply too. Taken
+    // verbatim from the `clean:` line of scratch/unit-probe.scala, not from the .tex.
+    """Indirekt} access av \Alert{privata} attribut:"""
+      -> """Indirect} access to \Alert{private} attributes:""",
+
+    // 5.2.2 Task 8. Whole unit Swedish. The key spans a REAL NEWLINE (between `polära koordinater`
+    // and its \footnote), which is why it is triple-quoted here — unit-probe prints that newline as ⏎.
+    // The two \url targets are left pointing at sv.wikipedia: swapping them for the English articles
+    // is a content decision for BR, not a translation, and is raised separately.
+    """Du ska skapa en oföränderlig case-klass \code{Point} som kan representera en koordinat både med ''vanliga'' kartesiska koordinater\footnote{\url{https://sv.wikipedia.org/wiki/Kartesiskt_koordinatsystem}} och med polära koordinater
+\footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. Sedan ska du använda denna klass för att skapa regelbundna polygoner med en oföränderlig case-klass \code{Polygon}."""
+      -> """You will create an immutable case class \code{Point} that can represent a coordinate both with ''standard'' Cartesian coordinates\footnote{\url{https://sv.wikipedia.org/wiki/Kartesiskt_koordinatsystem}} and with polar coordinates
+\footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. You will then use this class to create regular polygons with an immutable case class \code{Polygon}.""",
+
+    // ── 5.2.3 Task 12: one person, four names ────────────────────────────────────────────────────
+    // ANGLICISED to `Kim Codesavvy` (BR on #993: invented surnames are anglicised and gender
+    // neutral). This SUPERSEDES the earlier reasoning here, which argued the surname should stay
+    // Swedish from the `Finkodare` precedent I set on #1032 -- `Finkodare` itself is now `Finecoder`.
+    // The defect being fixed is unchanged, and it is the reason a single ratified spelling matters:
+    // the model translated the surname afresh in each of the four units, giving the reader four
+    // different people: Kim Codecraft, Kim Kodkunnigs, Kim Code, Kim Coding. The third is worse than
+    // inconsistent — `använder Kim Kodkunnig` came back as
+    // "does Kim Codeuse a companion object", i.e. the VERB was absorbed into the surname and the
+    // sentence lost its predicate. Per-unit drift of a coined name is the #1038 pattern.
+    // All four keys hit compendium/modules/{w05,old}-classes-exercise.tex, which carry the same prose.
+    "Kim Kodkunnig skapade för länge sedan denna klass som används på många ställen i befintlig kod:"
+      -> "Kim Codesavvy created this class long ago, and it is used in many places in existing code:",
+    "Vad händer om du försöker instansiera Kim Kodkunnigs klass direkt med nyckelordet \\code{new}?"
+      -> "What happens if you try to instantiate Kim Codesavvy's class directly with the keyword \\code{new}?",
+    "Varför använder Kim Kodkunnig ett kompanjonsobjekt med en fabriksmetod? Vilka accessregler gäller mellan ett kompanjonsobjekt och klassen med samma namn?"
+      -> "Why does Kim Codesavvy use a companion object with a factory method? What access rules apply between a companion object and the class with the same name?",
+    // TWO keys, not one: the splitter breaks this \Subtask at the sentence boundary (the
+    // placeholder-dense sentence split), so an override fusing both sentences matches nothing. Caught
+    // as a +1 orphan; the lesson is the one already written at the top of this file -- copy the key
+    // from unit-probe's `clean:` line and do not extend it from the .tex.
+    "Hjälp Kim Kodkunnig att ändra attributrepresentationen så att det oföränderliga tillståndet utgörs av en 2-tupel \\code{val p: (Int, Int)} i stället."
+      -> "Help Kim Codesavvy change the attribute representation so that the immutable state consists of a 2-tuple \\code{val p: (Int, Int)} instead.",
+    // The second sentence also DROPPED the quotes around ''utsidan'' ("from the outside just as
+    // before"), which are BR's own scare quotes on an informal term.
+    "Befintlig kod ska inte behöva ändras och klassen \\code{Point} ska bete sig från ''utsidan'' precis som innan."
+      -> "Existing code must not need to change, and the class \\code{Point} must behave from the ''outside'' exactly as before.",
+
+    // 5.2.3 Task 11. `Sedan` is the car BODY STYLE (`Bil("Sedan")`), spelled the same as the Swedish
+    // adverb `sedan` ("then", or "since" in a time phrase). Translated out of context it was cached as
+    // `Sedan -> Since` (translate-code-cache.tsv:602) and the English reads `Car("Since")`. Which
+    // adverb the cache picked is beside the point: this occurrence is not an adverb at all, and the
+    // English of the datum IS the Swedish. So the override is deliberately an IDENTITY one — it pins
+    // the literal against that cache row, which Overrides outrank. The `mask` -> "mask" false-friend
+    // class. Only occurrence of the literal in the corpus (w05-classes-exercise.tex, four REPL lines).
+    "Sedan" -> "Sedan",
+
+    // 5.1.44, the comment in compendium/examples/JPerson.java. No åäö and no Swedish stopword, so
+    // Code.swedishish never offered it and NO cache row can exist for it — it is reachable only
+    // through `alsoTranslate = Translate.overrides.contains`, which Main.scala already passes for
+    // mirrored .scala/.java. That gate is why this is an Overrides entry and not a cache fix.
+    "namnkrock fixas med this" -> "name clash is fixed with this",
+
+    // 5.2.2 Task 3. `Punkt` is a CLASS NAME, and the model translated it in prose: "The class Point
+    // from the previous task". No `Point` exists at that point in the chapter -- the previous task
+    // declares `class Punkt`, and `case class Point` only arrives five tasks later -- so the cross
+    // reference dangles. Same defect as Kim Kodkunnig above: a proper noun translated in prose while
+    // the code keeps the Swedish spelling.
+    // The entry still exists because the model translating a class name in prose is a defect whichever
+    // spelling is right -- an untracked rendering drifts again the next time the cache is refreshed.
+    // Its VALUE is now `Point`, matching the `Punkt` -> `Point` glossary entry that this pr adds now
+    // that #1024 has landed and the pipe-delimited quiz rows (`\code|Punkt.x|`) are reachable. The two
+    // MUST move together: a renamed class under prose still saying `Punkt`, or the reverse, is the same
+    // dangling cross-reference pointing the other way.
+    "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
+      -> "The class Point in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
   )

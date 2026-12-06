@@ -32,6 +32,25 @@ object CodeGlossary:
     // `Finecoder` has 9 letters like `Finkodare`, so "9 bokstäver" and the 12 of "Kim Finecoder"
     // both still hold -- the count sentences need no change, which is why BR picked it.
     "Finkodare" -> "Finecoder",
+    // w05-classes-exercise task 2's class/instance quiz. These were HELD until #1024 widened
+    // inlineCodeRe to the pipe form, because the quiz rows are `\code|Punkt.x|`: renaming the
+    // \begin{Code} block alone would have left the quiz asking about `Punkt.x` against a block
+    // declaring `Point`, and a student pasting the block as instructed would get "Not found" where
+    // the quiz gives "value is not a member of object". #1024 has landed, so both halves move together.
+    // Length-preserving on purpose -- Punkt/Point are both 5 chars and Singelpunkt/SinglePoint both
+    // 11 -- so the quiz table's hand-aligned column padding (`\code|Punkt.x    |`) still lines up.
+    // Census with renderCodeIds and a marker value: 31 code-region lines for `Punkt`, 8 for
+    // `Singelpunkt`. Every one outside w05-classes-exercise, its old- twin and the two generated quiz
+    // files is a `%`-commented REPL transcript in w09-setmap-exercise -- 0 live lines there.
+    // Only `Punkt` is added: `Singelpunkt -> SinglePoint` was already ratified further down, and it
+    // simply had nothing to act on until #1024 made the pipe-delimited quiz rows reachable.
+    "Punkt" -> "Point",
+    "vikt" -> "weight", "ärRutten" -> "isRotten", "rutten" -> "rotten",
+    // The REPL ECHO of the require above, `requirement failed: negativ vikt: -42`, is plain text in the
+    // code env -- neither comment nor literal -- so `vikt` -> `weight` already renames half of it and the
+    // English reads "requirement failed: negativ weight: -42". This completes the phrase. Scope-checked:
+    // every other `negativ` in the corpus is prose or sits inside a comment, neither of which `id` reaches.
+    "negativ" -> "negative",
     "slumpvikt" -> "randomWeight", "slumprutten" -> "randomRotten",
     "slumpgurka" -> "randomCucumber", "slumptomat" -> "randomTomato", "slumpgrönsak" -> "randomVegetable",
     "slumpbroccoli" -> "randomBroccoli", // exercise variant (w06): Broccoli stays (English), slump-prefix -> random
@@ -623,6 +642,12 @@ object CodeGlossary:
     // and codeStr matches the whole literal inside it. Only occurrences are this demo, in
     // w04-objects-exercise and its old- twin.
     "nu!" -> "now!",
+    // w05-classes-exercise Tasks 13-14, `require(vikt >= 0, "negativ vikt: " + vikt)`. Here and not in
+    // Overrides because the literal is NOT reachable from there: it has no åäö and no Swedish stopword,
+    // so Code.swedishish never offers it (no cache row exists for it either), and inline .tex code envs
+    // do not pass `alsoTranslate`. codeStr has no swedishish gate, which is exactly what this needs.
+    // NOTE the TRAILING SPACE, which is part of the literal and therefore part of the exact-match key.
+    "negativ vikt: " -> "negative weight: ",
     // w01's dice and highscore demos, plus the same GRATTIS in lect-w02-codestruct and lect-wjava-body.
     // Global rather than scoped: the word spans three files and means one thing, like the animal sounds
     // above. Both spellings are needed because codeStr matches a WHOLE literal exactly -- the dice loop

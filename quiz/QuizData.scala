@@ -238,8 +238,16 @@ object QuizData {  // to generate tables for a concept connection quizes in late
       "\\code|Singelpunkt.x               |" -> "\\code|1|",
       "\\code|Punkt.x                     |" -> "\\code|value is not a member of object|",
       "\\code|val p  = new Singelpunkt    |" -> "\\verb|Not found: type|",
-      "\\code|val p1 = new Punkt          |" -> "\\verb|p1: Punkt = Punkt@27a1a53c|",
-      "\\code|val p2 = Punkt()            |" -> "\\verb|p2: Punkt = Punkt@51ab04bd|",
+      // \code rather than \verb for these two ANSWER cells, so the class name follows the expression
+      // cell beside it. The id map reaches \code (both delimiter forms since #1024) but deliberately
+      // not \verb -- "verbatim is meant to be literal". With `Punkt` ratified to `Point`, leaving
+      // these as \verb gave the English quiz `val p1 = new Point` answered by
+      // `p1: Punkt = Punkt@27a1a53c`, which is unanswerable in a matching exercise.
+      // Nothing here needs verbatim: no character in these two strings is special to \code, and the
+      // neighbouring answer cells (`value is not a member of object`, `java.lang.Null...`) already
+      // use \code. The Swedish output is unchanged either way.
+      "\\code|val p1 = new Punkt          |" -> "\\code|p1: Punkt = Punkt@27a1a53c|",
+      "\\code|val p2 = Punkt()            |" -> "\\code|p2: Punkt = Punkt@51ab04bd|",
       "\\code|{ p1.x = 1; p2.x }          |" -> "\\code|3|",
       "\\code|(new Punkt).y               |" -> "\\code|2|",
       "\\code|{ val p: Punkt = null; p.x }|" -> "\\code|java.lang.NullPointerException|",
