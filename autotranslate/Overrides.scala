@@ -64,6 +64,32 @@ object Overrides:
     "Skalas med skalare."          -> "Peeled with a peeler.", // skalare = peeler, NOT scaler
     "Antal skördade grönsaker:"    -> "Number of harvested vegetables:",
     "Antal ätvärda grönsaker:"     -> "Number of vegetables worth eating:",
+    // the Scala comment heading Task 10's main program, w01-intro-lab.tex:449. This is exactly the
+    // case `alsoTranslate` exists for: `Code.piece` gates a comment on `swedishish`, and
+    // `HUVUDPROGRAM:` has no åäö and is not a stopword, so the heuristic never offers it and no
+    // cache row for it could fire. Being an Override key opens that second gate (Translate.scala
+    // passes `alsoTranslate = overrides.contains` to the code-env path), and then this entry
+    // resolves it. Its sibling fifty lines down, `// HUVUDPROGRAM, mätningar:`, has always
+    // translated through the ordinary cache purely because `mätningar` carries an ä.
+    "HUVUDPROGRAM:"                -> "MAIN PROGRAM:",
+    // w01-intro-exercise Task 6's "look it up in the Scaladoc" paragraph, which reached the reader
+    // ENTIRELY in Swedish. It was not a cache miss: the cache holds TWO rows for it (and for an
+    // older shape of it), and both store the Swedish as its own English -- give-up rows, which
+    // every gate reads as a successful translation. Markup density is the likely cause: masking
+    // turns `\textbf{\texttt{\small scala.math}}` into four adjacent placeholders and the unit
+    // carries eleven in all, so a model answer that reorders or merges any of them is rejected and
+    // the pipeline keeps the Swedish.
+    // The key is the unit-probe `clean:` line, NOT retyped from the .tex: the splitter cuts here at
+    // a paragraph boundary, and the two interior line breaks each carry a trailing space that is
+    // part of the key. Written with explicit \n so those spaces stay visible and survive editing.
+    // English is Hans's own wording from his reading notes, with his quotation marks mapped back to
+    // the markup they stand for.
+    "Om du surfar till \\url{http://www.scala-lang.org/api/current/} och skriver \\code{math} i sökrutan och sedan, efter att du klickat på \n" +
+    "\\textbf{\\texttt{\\small scala.math}}, skriver \\textbf{\\texttt{\\small pow}} i rutan längre ner, så filtreras sidan och du hittar dokumentationen \n" +
+    "av \\code{ def pow } som du kan klicka på och läsa mer om." ->
+      ("If you browse to \\url{http://www.scala-lang.org/api/current/} and type \\code{math} in the search box, and then, " +
+       "after you click on \\textbf{\\texttt{\\small scala.math}}, type \\textbf{\\texttt{\\small pow}} in the box further down; " +
+       "this will filter the page, and you'll find the documentation for \\code{ def pow }, which you can click on to read more about."),
     "alternativ"          -> "selection",
     "repetition"          -> "repetition",
     "identifierare"       -> "identifier",
