@@ -58,6 +58,9 @@
   *   reports I8 global SOFT keyword -- compiles; wrong colour. The remedy (another word, or de-style
   *                                     it in the .cls) is BR's call, so this must not block a PR
   *   reports I10, I11               -- both are standing debt measured in the dozens
+  *   FAILS   I12 over its baseline  -- a RATCHET against autotranslate/partial-rename-baseline.txt,
+  *                                     so the existing backlog does not redden the build but a new
+  *                                     partial rename does. Skipped when no mirror is on disk.
   *
   * This is deliberately NOT a ratchet with a committed baseline number. A stranded key is a REGRESSION
   * -- it means correct English stopped being applied -- so the right threshold is zero, not "no worse
@@ -381,6 +384,32 @@ object Inv:
   val root = Path.of(opt("root", ".")).toAbsolutePath.normalize
   val cachePath = root.resolve("autotranslate/translate-code-cache.tsv")
   val verbose = args.contains("--list")
+  /** How many findings each check prints before eliding the rest. Was a bare `12` repeated in every
+    * check; named here because the number has a COST and the cost is not obvious. A ratchet reports
+    * a total and then shows the first N, so a finding at position N+1 is invisible twice over -- it
+    * is under the baseline AND under the fold. That is exactly how the rock-paper-scissors desync of
+    * 2026-12-02 was missed: I12 had found it and printed `... 133 more`, with those rows at 71-76.
+    * Raise it, or pass `--list`, when triaging rather than gating. */
+  val previewLimit = 12
+  /** Width a finding is truncated to, so one finding stays one terminal line. */
+  val excerptWidth = 58
+  /** A glossary key shorter than this is not safe to match as a bare token: two-letter Swedish words
+    * (`av`, `en`, `om`, `är`) collide with English ones and with parts of identifiers. */
+  val minKeyLen = 3
+
+  // ---- I14 discriminator thresholds ------------------------------------------------------------
+  // These three encode a JUDGEMENT about when a word is Swedish left-overs rather than English, so
+  // they are named rather than written as a bare 3 three times in one boolean. Calibrated on the
+  // 2026-12-02 tree, where they split 118 byte-identical comments into 43 Swedish and 75 English
+  // with no wrong call in either direction on inspection.
+  /** Shorter tokens are ambiguous across the two languages (`i`, `en`, `av`, `is`). */
+  val minRemnantLen = 3
+  /** Below this the token is a one-off or a typo, and the frequency ratio means nothing. */
+  val minSourceHits = 3
+  /** How many times rarer the token must be in the English mirror than in the Swedish source. */
+  val svOverEnRatio = 3
+  /** How many derived spellings I13 names before "..." -- the rest are the same defect. */
+  val derivedShown = 4
 
   println(s"invariants over $root")
 
@@ -426,10 +455,10 @@ object Inv:
   println(s"    ${stranded.size} STRANDED BY RENAME -- active regressions: correct English under a key")
   println(s"      that ratification killed, while the live key usually holds a give-up row")
   println(s"    ${obsolete} merely OBSOLETE -- source content gone upstream; clutter, not a defect")
-  for (r, live) <- (if verbose then stranded else stranded.take(12)) do
-    println(f"      line ${r.line}%5d  ${r.sv.take(58)}")
-    println(f"            now keyed:  ${live.take(58)}")
-  if !verbose && stranded.size > 12 then println(s"      ... ${stranded.size - 12} more (--list for all)")
+  for (r, live) <- (if verbose then stranded else stranded.take(previewLimit)) do
+    println(f"      line ${r.line}%5d  ${r.sv.take(excerptWidth)}")
+    println(f"            now keyed:  ${live.take(excerptWidth)}")
+  if !verbose && stranded.size > previewLimit then println(s"      ... ${stranded.size - previewLimit} more (--list for all)")
 
   // ---- I6: typed failure ---------------------------------------------------------------------
   val identical = rows.filter(r => r.sv == r.en)
@@ -439,9 +468,9 @@ object Inv:
   println(s"    ${disguised.size} of them are DISGUISED FAILURES -- the pipeline's own Code.swedishish")
   println(s"    says the source is Swedish, so an identical 'translation' means the model gave up.")
   println(s"    ${identical.size - disguised.size} are plausibly identical in both languages (println(\"hi\")).")
-  for r <- (if verbose then disguised else disguised.take(12)) do
+  for r <- (if verbose then disguised else disguised.take(previewLimit)) do
     println(f"      line ${r.line}%5d  ${r.sv.take(62)}")
-  if !verbose && disguised.size > 12 then println(s"      ... ${disguised.size - 12} more (--list for all)")
+  if !verbose && disguised.size > previewLimit then println(s"      ... ${disguised.size - previewLimit} more (--list for all)")
 
   // ---- I8: keyword collision -------------------------------------------------------------------
   // An identifier rename whose VALUE is a Scala reserved word emits code that does not compile, and it
@@ -500,9 +529,221 @@ object Inv:
   println(s"=== I10 whitespace-variant literal: ${variants.size} literal(s) miss a codeStr key by whitespace ===")
   println("    codeStr matches a whole literal exactly, so these stay Swedish while their")
   println("    identically-worded neighbours are translated")
-  for (f, p) <- (if verbose then variants else variants.take(12)) do
+  for (f, p) <- (if verbose then variants else variants.take(previewLimit)) do
     println(f"      $f%-52s [${p.replace("\n", "\\n")}]")
-  if !verbose && variants.size > 12 then println(s"      ... ${variants.size - 12} more (--list for all)")
+  if !verbose && variants.size > previewLimit then println(s"      ... ${variants.size - previewLimit} more (--list for all)")
+
+  // ---- I12: partial rename inside one code environment -------------------------------------------
+  // THE TRANSCRIPT DESYNC, as a gate. A ratified name must be renamed EVERYWHERE inside a code
+  // environment or NOWHERE. Renamed in some places and not others means the page shows one thing
+  // under two names -- a REPL whose input and its own echo disagree, which is fully English, fully
+  // fluent, and factually false. Every existing gate is blind to it: the key set does not change, so
+  // the orphan count cannot move; the unit resolves, so the fallback count cannot move; and the
+  // surviving Swedish is usually a word with no åäö, so the Swedish percentage cannot move either.
+  //
+  // This is the family that kept recurring through 2026-11: #990/#1023, the `goddag` echo, `//
+  // defined class Gurka`, `nu!`, `Punkt` in the quiz answer cells, and the Scanner demo where
+  // `slut -> end` renamed the echo while the input literal kept `slut`. In every case the cause is
+  // the same: different mechanisms reach different positions. `id` reaches a bare token but never a
+  // literal; `codeStr` reaches a whole literal but not a bare token; neither reaches a comment in a
+  // .tex code env, and until recently neither reached inside apostrophes.
+  //
+  // Counting rather than guessing: for each entry (sv -> en) applicable to a file, count whole-token
+  // occurrences of `sv` in each SOURCE env and in the matching MIRROR env. Equal counts mean nothing
+  // was renamed there (a different problem -- unreachable, not desynced). Zero in the mirror means
+  // all of it was. Anything strictly between is a partial rename, and that is what this reports.
+  //
+  // Clamped envs are skipped: inside `\ifswedish` both branches are hand-final, so the Swedish branch
+  // keeping Swedish is correct and would otherwise look like a partial rename in every clamped file.
+  // Needs the mirror, like I9, and says so rather than silently passing when it is absent.
+  val pairsForDesync = Inv.texFiles(root).flatMap(f => Inv.mirrorOf(root, f).map(f -> _))
+
+  // ---- shared by I12, I13 and I14 ---------------------------------------------------------------
+  // One definition each, rather than a copy per check: the three differ in what they CONCLUDE from a
+  // mirrored pair, not in how they read one. Each file is read once here instead of once per check.
+  /** A `.tex` source paired with its generated mirror, read once. `old-*` modules are excluded: they
+    * are kept in the tree but `\input` by nothing, so nothing in them reaches a reader. */
+  case class Mirrored(rel: String, svText: String, enText: String)
+  val mirrored: Vector[Mirrored] =
+    pairsForDesync.filterNot((src, _) => src.getFileName.toString.startsWith("old-"))
+      .map((src, mir) =>
+        Mirrored(root.relativize(src).toString, Files.readString(src), Files.readString(mir)))
+  val codeEnvRe =
+    val alt = Inv.codeEnvs.toSeq.map(java.util.regex.Pattern.quote).mkString("|")
+    ("(?s)(\\\\begin\\{(" + alt + ")\\})(.*?)(\\\\end\\{\\2\\})").r
+  val wordRe = raw"[\p{L}\p{N}_]+".r
+  /** Drop %-commented lines, exactly as `Code.translate` does with `skipTexComments`. They are
+    * disabled code: never rendered, never translated, and a Swedish name left on one is not a
+    * desync. Without this, lect-w05-classes reported `Björn` partial twice purely because three
+    * `% scala> println(s"Björn ...")` lines sit in otherwise-renamed envs. */
+  def liveLines(env: String): String =
+    env.linesIterator.filterNot(_.trim.startsWith("%")).mkString("\n")
+  def tokenCount(hay: String, tok: String): Int =
+    java.util.regex.Pattern.compile(raw"(?<![\p{L}\p{N}_])" + java.util.regex.Pattern.quote(tok) +
+      raw"(?![\p{L}\p{N}_])").matcher(liveLines(hay)).results().count().toInt
+  /** Code-env bodies of the Swedish side. Envs inside `\ifswedish` are dropped: there both branches
+    * are hand-final, so the Swedish branch keeping Swedish is correct and would otherwise look like
+    * a partial rename in every clamped file. */
+  def svEnvsOf(m: Mirrored): Vector[String] =
+    val clamps = Latex.ifswedishRanges(m.svText)
+    codeEnvRe.findAllMatchIn(m.svText)
+      .filterNot(mt => clamps.exists(r => mt.start >= r.start && mt.start < r.end))
+      .map(_.group(3)).toVector
+  def enEnvsOf(m: Mirrored): Vector[String] =
+    codeEnvRe.findAllMatchIn(m.enText).map(_.group(3)).toVector
+  /** The glossary entries that can apply to one file: global plus its own scoped ones, from both
+    * the identifier map and the whole-literal map. */
+  def entriesFor(rel: String): Vector[(String, String)] =
+    (CodeGlossary.id ++ CodeGlossary.overridesFor(rel)).toVector ++
+    (CodeGlossary.codeStr ++ CodeGlossary.codeStrFor(rel)).toVector
+  /** A key that can be looked for as a bare identifier token. Multi-word and punctuated keys are
+    * whole-literal keys; counting those as tokens would be meaningless. */
+  def isBareName(key: String): Boolean =
+    key.length >= minKeyLen && key.forall(c => c.isLetterOrDigit || c == '_')
+
+  case class Partial(file: String, env: Int, sv: String, en: String, srcN: Int, mirN: Int)
+  val partials = scala.collection.mutable.ArrayBuffer.empty[Partial]
+  if pairsForDesync.isEmpty then
+    println()
+    println("=== I12 partial rename: SKIPPED, no mirror on disk (run autotranslate first) ===")
+  else
+    for m <- mirrored do
+      val rel = m.rel
+      val svEnvs = svEnvsOf(m)
+      val enEnvs = enEnvsOf(m)
+      // envs are emitted 1:1 by the mirror; if the counts differ the pairing is unsafe, so skip the
+      // file rather than report against the wrong env.
+      if svEnvs.size == enEnvs.size then
+        for (i, (svEnv, enEnv)) <- svEnvs.zip(enEnvs).zipWithIndex.map(_.swap) do
+          for (sv, en) <- entriesFor(rel) if isBareName(sv) do
+            val srcN = tokenCount(svEnv, sv)
+            if srcN > 0 then
+              val mirN = tokenCount(enEnv, sv)
+              if mirN > 0 && mirN < srcN then partials += Partial(rel, i, sv, en, srcN, mirN)
+    println()
+    println(s"=== I12 partial rename: ${partials.size} name(s) renamed in SOME places in one code env ===")
+    println("    a transcript whose input and its own echo disagree is fluent English and false")
+    for p <- (if verbose then partials.toVector else partials.toVector.take(previewLimit)) do
+      println(f"      ${p.file}%-46s env ${p.env}%3d  ${p.sv} -> ${p.en}: ${p.srcN} in source, ${p.mirN} left")
+    if !verbose && partials.size > previewLimit then println(s"      ... ${partials.size - previewLimit} more (--list for all)")
+
+  // ---- I13: a DERIVED SPELLING the rename could not reach ---------------------------------------
+  // I12 tests whole-token EQUALITY, so it can only fire while some occurrences of the Swedish name
+  // are still present as that exact token. Once every bare `hej` has been renamed, I12 is satisfied
+  // -- and the page can still say `hejsan`, because that is a different token and nothing touched it.
+  //
+  // That is not hypothetical. w01-intro-exercise Task 11 asks the reader to reorder
+  // `print("san"); print("!"); println("hej")` until it prints the word shown beneath it, and the
+  // word shown was still `hejsan!`. No ordering of hi/san/! produces it, and the printed solution
+  // did not either, so the exercise could not be solved in the English edition. The same file's
+  // `"hej" * 3` task answered itself with `value: "hejhejhej"`. I12 saw neither as the defect.
+  // Same shape as `Underjorden3D` vs `Underjorden` and `_saldo` vs `saldo` (#1024).
+  //
+  // FILE-scoped, not env-scoped, and that is the point: the renamed literal and the stale output
+  // usually sit in DIFFERENT environments -- in Task 11 the `def` is one REPL block and the expected
+  // output is another, several lines down.
+  //
+  // Reported only when (a) something WAS renamed in this file, so the English half exists, and
+  // (b) a token survives in the mirror that CONTAINS the Swedish name and is not it. Requiring the
+  // token to appear in the SOURCE too is what keeps the English value itself out: `typeName`
+  // contains `typ`, but it occurs only in the mirror, so it is not a leftover.
+  // Pairs I12 already reports for the same file are dropped, to report each defect once.
+  case class Derived(file: String, sv: String, en: String, toks: Vector[String])
+  val derivedFindings = scala.collection.mutable.ArrayBuffer.empty[Derived]
+  if pairsForDesync.nonEmpty then
+    val seenByI12 = partials.map(p => (p.file, p.sv)).toSet
+    for m <- mirrored do
+      val rel = m.rel
+      val svAll = svEnvsOf(m).map(liveLines).mkString("\n")
+      val enAll = enEnvsOf(m).map(liveLines).mkString("\n")
+      if svAll.nonEmpty && enAll.nonEmpty then
+        val svToks = wordRe.findAllIn(svAll).toSet
+        val enToks = wordRe.findAllIn(enAll).toSet
+        val leftovers = svToks & enToks   // tokens the mirror kept verbatim from the source
+        for (sv, en) <- entriesFor(rel) if isBareName(sv) && !seenByI12((rel, sv)) do
+          val srcN = tokenCount(svAll, sv)
+          if srcN > 0 && tokenCount(enAll, sv) < srcN then      // the rename happened here
+            // Case-INSENSITIVE containment. The Swedish definite form capitalises at the start of a
+            // sentence, so the leftover is `Summan` where the ratified key is `summa`: the word that
+            // escaped the rename differs from it in case as well as in suffix. Found by Hans in
+            // w02-programs-exercise 2.3 Task 3, where `val summa` and its literal both became `sum`
+            // and the two transcripts around them still read `Summan av de 1000 första talen är:`.
+            val toks = leftovers
+              .filter(t => !t.equalsIgnoreCase(sv) && t.toLowerCase.contains(sv.toLowerCase))
+              .toVector.sorted
+            if toks.nonEmpty then derivedFindings += Derived(rel, sv, en, toks)
+  println()
+  if pairsForDesync.isEmpty then
+    println("=== I13 derived spelling: SKIPPED, no mirror on disk (run autotranslate first) ===")
+  else
+    println(s"=== I13 derived spelling: ${derivedFindings.size} name(s) renamed while a LONGER token kept the Swedish ===")
+    println("    I12 cannot see these: the bare token is fully renamed, the Swedish hides inside a compound")
+    for d <- (if verbose then derivedFindings.toVector else derivedFindings.toVector.take(previewLimit)) do
+      println(f"      ${d.file}%-46s ${d.sv} -> ${d.en}: still ${d.toks.take(derivedShown).mkString(", ")}")
+    if !verbose && derivedFindings.size > previewLimit then
+      println(s"      ... ${derivedFindings.size - previewLimit} more (--list for all)")
+
+  // ---- I14: a comment NO mechanism can reach ----------------------------------------------------
+  // `Code.piece` gates the text of a comment on `swedishish(s) || alsoTranslate(s.trim)`, and
+  // `alsoTranslate` is `overrides.contains`. So a Swedish comment with no åäö and no stopword is
+  // offered to NOTHING: ids never enter a comment, codeStr matches whole literals only, and no cache
+  // row for it can ever be produced. It stays Swedish for ever and no gate says a word.
+  //
+  // Found this way: `// HUVUDPROGRAM:` in w01-intro-lab stayed Swedish while `// HUVUDPROGRAM,
+  // mätningar:` fifty lines down translated -- the same comment, reachable or not purely on whether
+  // a diacritic happens to be present. Each finding is fixed by ONE Overrides entry, which both
+  // opens the gate and supplies the text.
+  //
+  // The hard part is telling a Swedish comment from an English one once `swedishish` has said no,
+  // since a legitimately English comment is also byte-identical in the mirror. Discriminator: a token
+  // that occurs at least 3x as often in the Swedish sources as in the English mirror is a leftover,
+  // not an English word. Measured on the 2026-12-02 tree that splits 118 identical comments into 43
+  // Swedish and 75 English with no wrong calls in either direction on inspection.
+  val unreachable = scala.collection.mutable.ArrayBuffer.empty[(String, String)]
+  if pairsForDesync.nonEmpty then
+    val svFreq = scala.collection.mutable.Map.empty[String, Int].withDefaultValue(0)
+    val enFreq = scala.collection.mutable.Map.empty[String, Int].withDefaultValue(0)
+    for m <- mirrored do
+      for t <- wordRe.findAllIn(m.svText) do svFreq(t.toLowerCase) += 1
+      for t <- wordRe.findAllIn(m.enText) do enFreq(t.toLowerCase) += 1
+    def remnant(tok: String): Boolean =
+      val t = tok.toLowerCase
+      t.length >= minRemnantLen && svFreq(t) >= minSourceHits && svFreq(t) >= svOverEnRatio * enFreq(t)
+    // the `//` that OPENS a comment: not `://` (a url), not `//>` (a scala-cli directive), and not
+    // inside a string literal on that line.
+    def commentAt(line: String): Int =
+      var i = 0
+      var inStr = false
+      var at = -1
+      while i < line.length - 1 && at < 0 do
+        if line(i) == '"' then inStr = !inStr
+        else if !inStr && line(i) == '/' && line(i + 1) == '/' then
+          val isUrl       = i > 0 && line(i - 1) == ':'     // https://…
+          val isDirective = line.lift(i + 2).contains('>')  // //> using …
+          if isUrl || isDirective then i += 1                // step past it and keep looking
+          else at = i
+        i += 1
+      at
+    for m <- mirrored; env <- svEnvsOf(m); line <- liveLines(env).linesIterator do
+      val at = commentAt(line)
+      if at >= 0 then
+        val comment = line.substring(at + 2)
+        val untranslated = m.enText.contains(comment)
+        val reachable = Code.swedishish(comment) ||
+                        Overrides.overridingTranslations.contains(comment.trim)
+        if comment.exists(_.isLetter) && untranslated && !reachable
+           && wordRe.findAllIn(comment).exists(remnant)
+        then unreachable += ((m.rel, comment.trim))
+  println()
+  if pairsForDesync.isEmpty then
+    println("=== I14 unreachable comment: SKIPPED, no mirror on disk (run autotranslate first) ===")
+  else
+    val uniq = unreachable.toVector.distinct
+    println(s"=== I14 unreachable comment: ${uniq.size} Swedish comment(s) no mechanism can translate ===")
+    println("    swedishish rejects them, so they are offered to nothing; one Overrides key fixes each")
+    for (f, c) <- (if verbose then uniq else uniq.take(previewLimit)) do
+      println(f"      $f%-46s //${c.take(excerptWidth)}")
+    if !verbose && uniq.size > previewLimit then println(s"      ... ${uniq.size - previewLimit} more (--list for all)")
 
   // ---- I11: override key boundary ---------------------------------------------------------------
   // The build's orphan ratchet counts override keys that matched nothing, but it needs a full run and
@@ -532,7 +773,7 @@ object Inv:
   println(s"    ${boundary.size} BOUNDARY -- the text is in the sources but the splitter cuts elsewhere;")
   println("      re-take the key from scratch/unit-probe.scala rather than from the .tex")
   println(s"    ${absent.size} TEXT ABSENT -- the Swedish is gone from the corpus; the key is stale")
-  for k <- (if verbose then boundary else boundary.take(12)) do
+  for k <- (if verbose then boundary else boundary.take(previewLimit)) do
     println(f"      BOUNDARY  ${flatten(k).take(92)}")
   for k <- (if verbose then absent else absent.take(8)) do
     println(f"      absent    ${flatten(k).take(92)}")
@@ -614,10 +855,10 @@ object Inv:
   println(s"    ${terms.size} CodeGlossary entries name a thing and so constrain the prose around it")
   println(s"    content-aligned ${mirrorFiles.size} file(s) against the mirror -- anchored on lines")
   println("    identical in both, so a file whose mirror differs in length is checked, not skipped")
-  for d <- (if verbose then drift.toVector else drift.toVector.take(12)) do
+  for d <- (if verbose then drift.toVector else drift.toVector.take(previewLimit)) do
     println(f"      ${d.file}:${d.line}  ${d.stem} -> ${d.root}")
     println(f"            en: ${d.en.take(96)}")
-  if !verbose && drift.size > 12 then println(s"      ... ${drift.size - 12} more (--list for all)")
+  if !verbose && drift.size > previewLimit then println(s"      ... ${drift.size - previewLimit} more (--list for all)")
 
   // `--todo <file>` APPENDS findings in the shape compendium-todo already uses, so the reading log and
   // the automated checks share one queue. Any future check can emit the same block.
@@ -746,6 +987,29 @@ object Inv:
   // rename does compile and only renders in the wrong colour -- a real defect, but a typographic one
   // whose remedy (pick another word, or de-style it in the .cls) is BR's call, so it reports.
   val globalReserved = globalHits.filter((_, en) => reserved(en))
+  // I12 is a RATCHET, not a hard zero: there is a real backlog of partial renames, several of them
+  // blocked on a vocabulary decision rather than on mechanism. Failing the run on day one would just
+  // teach everyone to skim past the failure line -- which is exactly what the orphan gate's standing
+  // red did here in November, and how a `[Latex.ifswedishRanges] WARNING` sat unread in a run log
+  // twice while a module went untranslated. Skipped entirely when no mirror is on disk.
+  val partialBaseline =
+    val f = root.resolve("autotranslate").resolve("partial-rename-baseline.txt")
+    if !Files.isRegularFile(f) then Int.MaxValue
+    else Files.readAllLines(f).asScala.map(_.trim).filter(l => l.nonEmpty && !l.startsWith("#"))
+      .lastOption.flatMap(_.toIntOption).getOrElse(Int.MaxValue)
+  val partialOverBaseline = pairsForDesync.nonEmpty && partials.size > partialBaseline
+  if pairsForDesync.nonEmpty && partialBaseline != Int.MaxValue then
+    if partialOverBaseline then
+      println(s"  [I12] FAIL: measured ${partials.size} exceeds committed baseline $partialBaseline")
+      println( "    a name renamed in some places and not others inside one code environment. Find")
+      println( "    the half the chosen mechanism cannot reach -- a bare token needs `id`, a whole")
+      println( "    literal needs `codeStr` -- and add the matching entry so both move together.")
+    else if partials.size < partialBaseline then
+      println(s"  [I12] OK: measured ${partials.size} within baseline $partialBaseline " +
+              s"— ratchet can tighten: commit ${partials.size}")
+    else println(s"  [I12] OK: measured ${partials.size} within baseline $partialBaseline")
+
   println(s"summary: ${stranded.size} stranded by rename, ${disguised.size} disguised failures, " +
-          s"${boundary.size} boundary keys, ${variants.size} whitespace-variant literals")
-  if stranded.nonEmpty || globalReserved.nonEmpty then System.exit(1)
+          s"${boundary.size} boundary keys, ${variants.size} whitespace-variant literals, " +
+          s"${partials.size} partial renames")
+  if stranded.nonEmpty || globalReserved.nonEmpty || partialOverBaseline then System.exit(1)
