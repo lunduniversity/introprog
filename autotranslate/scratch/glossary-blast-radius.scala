@@ -30,7 +30,7 @@
   val mode = argsIn.lift(1).getOrElse("ids")
   val root = os.Path(rootStr, os.pwd)
   val apply: String => String = mode match
-    case "ids"  => CodeGlossary.renderCodeIds
+    case "ids"  => s => CodeGlossary.renderCodeIds(s)  // global maps only, no perFileId/perFileCodeStr
     case "full" => CodeGlossary.render
     case other  => println(s"unknown mode '$other' (use ids | full)"); sys.exit(2)
   val mirrors = Seq("compendium", "slides")
