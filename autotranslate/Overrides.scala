@@ -704,7 +704,10 @@ object Overrides:
     """Predikatet  \code{ärRaktUnderUppgången} ska vara sant om $x$- och $y$-koordinaterna sammanfaller med den hemliga uppgången till överjorden.""" ->
       """The predicate \code{ärRaktUnderUppgången} should be true if the $x$ and $y$ coordinates coincide with the secret entrance to the overworld.""",
     """Undersök i REPL vad uttrycket \code{"päronisglass".split('i')} har för värde.""" ->
-      """Investigate in the REPL what value the expression \code{"päronisglass".split('i')} has.""",
+      // `banana split` rather than the Swedish literal: the English edition translates the dessert,
+      // spelled as in the same task's `s2` string, and the solution's REPL block (a source clamp in
+      // w04-objects-exercise) splits the same string.
+      """Investigate in the REPL what value the expression \code{"banana split".split('i')} has.""",
     """I många språk finns en konstruktion med följande syntax: \code{do <satser> while <villkor>} där \code{<satser>} görs minst en gång innan sanningsvärdet för <villkor> testas.""" ->
       """In many languages there is a construct with the following syntax: \code{do <satser> while <villkor>} where \code{<satser>} are executed at least once before the truth value of <villkor> is tested.""",
     """Vad händer om du trycker \Button{Ok} efter att du valt en grön färg?""" ->
