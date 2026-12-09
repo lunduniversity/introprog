@@ -397,6 +397,54 @@ object Overrides:
       """The input is a sequence of boolean values where heads is coded as \code{true} and tails as \code{false}. For the registration, use a local \code{Array[Int]}. In the result, the count of \code{krona} outcomes should be in the first position of the 2-tuple and the count of \code{klave} outcomes in the second.""",
     """Antalet krona och klave blir ungefär lika (cirka 500 vardera); det exakta utfallet varierar mellan körningar eftersom \code{flips} singlar slumpmässigt.""" ->
       """The number of heads and tails becomes roughly equal (about 500 each); the exact outcome varies between runs because \code{flips} flips randomly.""",
+    // code comments with no å/ä/ö: swedishish never offers them to the model, so only an Overrides
+    // key reaches them (via alsoTranslate). The key is the TRIMMED comment text.
+    "fylld med null-referenser" -> "filled with null references",
+    "Array med 6 nollor" -> "Array with 6 zeros",
+    "kopierar referenserna till ny Array" -> "copies the references into a new Array",
+    "djupkopierar till ny Vector" -> "deep-copies into a new Vector",
+
+    // ── w07-sequences-exercise-goals: two half-translated goals ──
+    """Kunna sortera sekvenssamlingar innehållande objekt av grundtyper med hjälp av inbyggda och egendefinierade sorteringsordningar med metoderna \code{sorted}, \code{sortBy} och \code{sortWith}.""" ->
+      """Be able to sort sequence collections containing objects of basic types using built-in and user-defined orderings with the methods \code{sorted}, \code{sortBy} and \code{sortWith}.""",
+    """Kunna beskriva egenskaperna hos sekvenssamlingarna \code{Vector}, \code{List}, \code{Array}, \code{ArrayBuffer} och \code{ListBuffer}.""" ->
+      """Be able to describe the properties of the sequence collections \code{Vector}, \code{List}, \code{Array}, \code{ArrayBuffer} and \code{ListBuffer}.""",
+
+    // ── lect-w07-seq: "Properties of some sequence collections", "Immutable or mutable?", sequence algorithms ──
+    // Keys may start with a closing brace: the opening \Emph{/\Alert{ is outside the unit.
+    """Snabbt jobba \Emph{i början}, men \Alert{långsamt} jobba i \Alert{slutet} av listan.""" ->
+      """Fast to work \Emph{at the beginning}, but \Alert{slow} to work at \Alert{the end} of the list.""",
+    """Smidig \& snabb vid \Emph{rekursiva} algoritmer.""" ->
+      """Convenient \& fast for \Emph{recursive} algorithms.""",
+    """Föränderlig}: \Emph{snabb indexering \& uppdatering}.""" ->
+      """Mutable}: \Emph{fast indexing \& updating}.""",
+    """Kan \Emph{ändra storlek} efter allokering.""" ->
+      """Can \Emph{change size} after allocation.""",
+    """Kan \Alert{ej ändra storlek}; storlek ges vid allokering.""" ->
+      """\Alert{Cannot change size}; the size is set at allocation.""",
+    """Oföränderlig}:  Kan ej ändra elementreferenserna, men effektiv på att skapa kopia som är (delvis) förändrad \Emph{Vector} eller \Emph{List""" ->
+      """Immutable}: cannot change the element references, but efficient at creating a (partially) changed copy: \Emph{Vector} or \Emph{List""",
+    """Kan \Alert{ej ändra storlek} efter allokering:""" ->
+      """\Alert{Cannot change size} after allocation:""",
+    """Array} eller \Emph{ArraySeq}: indexera och uppdatera varsomhelst""" ->
+      """Array} or \Emph{ArraySeq}: index and update anywhere""",
+    """Ofta funkar oföränderlig sekvenssamling utmärkt}, men om man \Alert{efter prestandamätning} upptäcker en flaskhals kan man ändra från \Emph{Vector} till t.ex. \Emph{ArrayBuffer}.""" ->
+      """Immutable sequence collections often work well}, but if you discover a bottleneck \Alert{after measuring performance}, you can change from \Emph{Vector} to e.g. \Emph{ArrayBuffer}.""",
+    """ArrayBuffer} eller \Alert{ListBuffer""" ->
+      """ArrayBuffer} or \Alert{ListBuffer""",
+    """Kopiering} av alla element i en sekvens till en \Alert{ny} sekvens""" ->
+      """Copying} all elements of a sequence into a \Alert{new} sequence""",
+    "mer om sortering sen" -> "more on sorting later",
+    "mer om registrering snart" -> "more on counting soon",
+    "mer om Ordering sen" -> "more on Ordering later",
+
+    // ── lect-w07-varargs: "Sequence collection as argument to repeated parameters" ──
+    "Om du \\emph{redan har} en sekvenssamling så kan du applicera den på en funktion\n" +
+    "som har repeterade parametrar med hjälp av en asterisk" ->
+      ("If you \\emph{already have} a sequence collection, you can pass it to a function\n" +
+       "that has repeated parameters by using an asterisk"),
+    """Den ska skrivas direkt \Alert{efter} den sekvenssamling, som du vill att kompilatorn ska tolka som en sekvens av argument, så här:""" ->
+      """It is written directly \Alert{after} the sequence collection that you want the compiler to treat as a sequence of arguments, like this:""",
 
     // ── w10-inheritance-exercise: clean prose around Swedish domain-term \code{} (Grönsak/Gurka kept) ──
     """Om en samling innehåller objekt av flera olika typer försöker kompilatorn härleda den mest specifika typen som objekten har gemensamt. Vad blir det för typ på värdet \code{grönsaker} ovan?""" ->
