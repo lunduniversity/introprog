@@ -743,6 +743,11 @@ object Overrides:
       """With a \Alert{mutable} set you can extend incrementally in place.""",
     """En \Emph{nyckel-värde-tabell}  är en slags generaliserad vektor där man kan ''indexera'' med godtycklig typ.""" ->
       """A \Emph{key-value table} is a kind of generalised vector where you can ''index'' with an arbitrary type.""",
+    // Slide title at lect-w09-collections.tex:748, rendered "methods zipWithIndex, groupBy" (lowercase).
+    """Metoderna zipWithIndex, groupBy""" -> """The methods zipWithIndex and groupBy""",
+    // lect-w09-serialize.tex:10. The \Alert argument is translated as a unit of its own, so the model
+    // capitalized it mid-sentence: "…from a file, and Recreate objects in memory".
+    """återskapa objekt""" -> """recreate objects""",
 
     // ── w02-programs-exercise: clean prose ──
     """Hämta given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/}{kursen github-plats}.""" ->
