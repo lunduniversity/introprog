@@ -743,6 +743,21 @@ object Overrides:
       """With a \Alert{mutable} set you can extend incrementally in place.""",
     """En \Emph{nyckel-värde-tabell}  är en slags generaliserad vektor där man kan ''indexera'' med godtycklig typ.""" ->
       """A \Emph{key-value table} is a kind of generalised vector where you can ''index'' with an arbitrary type.""",
+    // Slide "Några användbara metoder på samlingar" (lect-w09-collections.tex:170-196, study guide
+    // 9.1.5). Four units were IDENTITY rows in the cache -- the model gave up and the Swedish was
+    // stored as the English -- so the English slide kept them in Swedish.
+    """ny samling med de första n elementet""" -> """new collection with the first n elements""",
+    """ny samling utan de första n elementet""" -> """new collection without the first n elements""",
+    // The Swedish says zipWithIndex "gives a Map"; it gives a collection of pairs (`.toMap` makes the
+    // Map, as slide 9.1.29 does). The English states what it does, worded like the zip row above it.
+    """ger en \code|Map| med par (x, index för x)""" -> """new collection with pairs (x, index of x)""",
+    """Prova fler samlingsmetoder ur snabbreferensen.""" -> """Try more collection methods from the quick reference.""",
+    // :195. ⚠ brace-unbalanced BY DESIGN: the unit opens inside \Emph{...} and ends inside \Alert{...}.
+    // "Memory rule" -> "Mnemonic", as the other Minnesregel rows in the cache already render it.
+    """Minnesregel} för \code{+:} och \code{:+  } \Alert{Colon on the collection side""" ->
+      """Mnemonic} for \code{+:} and \code{:+  } \Alert{Colon on the collection side""",
+    // `Digga` is slang for "enjoy/dig"; it was rendered "Dive into this:".
+    """Digga denna:""" -> """Check this out:""",
 
     // ── w02-programs-exercise: clean prose ──
     """Hämta given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/}{kursen github-plats}.""" ->
