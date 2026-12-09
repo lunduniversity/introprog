@@ -795,6 +795,33 @@ object Overrides:
       """There, the symbol \texttt{\^{}} (the small \enquote{hat} next to \commandchar{Enter}) is used to mean the Ctrl button.""",
 
     // ── w10-inheritance-lab: snake-game group lab ──
+    // :31-33, the game's introduction. The Swedish calls the snake `mask` (worm) here, but `orm`
+    // (snake) everywhere else in the lab, and the class is `Snake`; the English had rendered `mask`
+    // as "robot", "mask" and "masked pit", and garbled the one-player sentence into "the player's head
+    // apple approaches the machine's main apple". English uses "snake" throughout (pending BR, #993).
+    // The footnote keeps the Swedish nickname, which is its point, and the model's stray ". " is gone.
+    """Spelet \emph{Snake}\footnote{Även kallat ''masken''. \url{https://sv.wikipedia.org/wiki/Snake}} blev mäkta populärt i Sverige redan på 1980-talet, ofta spelat på den legendariska datorn ABC80. Spelet finns i flera varianter, både för en spelare och som duell mellan två spelare.""" ->
+      """The game \emph{Snake}\footnote{In Swedish also called ''masken'' (the worm). \url{https://sv.wikipedia.org/wiki/Snake}} became hugely popular in Sweden as early as the 1980s, often played on the legendary ABC80 computer. The game exists in several variants, both for one player and as a duel between two players.""",
+    """Varje spelare styr en mask med huvud och svans som hela tiden rör sig framåt.""" ->
+      """Each player controls a snake with a head and a tail that keeps moving forward.""",
+    """Det gäller att undvika att köra in i en masksvans och att samla poäng t.ex. genom att äta äpple.""" ->
+      """You have to avoid running into a snake's tail and collect points, for example by eating apples.""",
+    """I varianten för en spelare närmar sig maskens huvud äpplet och lyckas kanske äta det om spelaren styr rätt.""" ->
+      """In the one-player variant, the snake's head approaches the apple and may manage to eat it if the player steers correctly.""",
+    """I varianten för två spelare vinner grön mask eftersom den blåa masken råkade köra in i den gröna maskens svans.""" ->
+      """In the two-player variant, the green snake wins because the blue snake happened to run into the green snake's tail.""",
+    // :61 "In the player variant" dropped the "one" that names the variant.
+    """I varianten med en spelare finns en orm och minst ett äpple (och ev. även bananer och monster). Varje gång användarens orm lyckas äta en frukt får användaren poäng.""" ->
+      """In the one-player variant there is one snake and at least one apple (and possibly also bananas and monsters). Each time the user's snake manages to eat a fruit, the user scores points.""",
+    // :63 "play two and two". The unit starts after the \textbf{} requirement name, so key and value
+    // both carry its leading ". ".
+    """. Det ska gå att spela två och två.""" ->
+      """. It should be possible for two players to play against each other.""",
+    // :285 SelfTailCrash. The Swedish emphasizes `får` (= MAY): an unimplemented requirement means
+    // driving through your own tail is allowed. The English emphasized "one" instead, and dropped the
+    // ". " after the requirement name.
+    """. Om en spelare kör in i sin egen orms svans så är spelet förlorat. (Om detta krav ej implementeras så \emph{får} man köra igenom sin egen svans utan att något händer.)""" ->
+      """. If a player runs into their own snake's tail, the game is lost. (If this requirement is not implemented, you \emph{may} drive through your own tail without anything happening.)""",
     """Gör övning {\tt \ExeWeekNINE} i kapitel \ref{exe:W10}, speciellt uppgift \ref{exe:inheritance:labprep-pair}.""" ->
       """Do exercise {\tt \ExeWeekNINE} in chapter \ref{exe:W10}, especially task \ref{exe:inheritance:labprep-pair}.""",
     """Ett monster består av fem rosa block i kryssform.""" ->
