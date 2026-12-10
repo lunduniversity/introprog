@@ -1114,11 +1114,9 @@ Compile and run the program repeatedly with different input until all branches i
     """Linjärsökning med find.} Teknologen Oddput Clementina vill gå första bästa datavetenskapskurs som är på G2-nivå.""" ->
       """Linear search with find.} The technologist Oddput Clementina wants to take the first available computer science course at G2-level.""",
     "Fördjupning: Använda Java-samlingar i Scala med" -> "Deep dive: Using Java Collections in Scala with",
-    "Fördjupning: Användning av hjälpkonstruktor" -> "Deep dive: Usage of Helper Constructor",
     "Fördjupning: Detaljerade regler för override" -> "Deep dive: Detailed Rules for Override",
     "Fördjupning: En översikt av samlingarna i Scalas standardbibliotek:"
       -> "Deep dive: An Overview of Collections in Scala's Standard Library:",
-    "Fördjupning: Hjälpkonstruktorer i Scala (ovanliga)" -> "Deep dive: Helper Constructors in Scala (unusual)",
     "Fördjupning: Implementera"               -> "Deep dive: Implement",
     "Fördjupning: Kontrollerade undantag"     -> "Deep dive: Checked Exceptions",
     "Fördjupning: Recept i 8 steg för arvssäker" -> "Deep dive: 8-Step Recipe for Inheritance Safety",
@@ -1130,7 +1128,6 @@ Compile and run the program repeatedly with different input until all branches i
     "Fördjupning: Säkrare likhetstest i Scala 3" -> "Deep dive: Safer Equality Tests in Scala 3",
     "Fördjupning: metoden"                    -> "Deep dive: the method",
     "Fördjupning: groupMap, groupMapReduce"   -> "Deep dive: groupMap, groupMapReduce",
-    "Fördjupning: Äkta funktionsobjekt är av funktionstyp" -> "Deep dive: Pure functions are of functional type",
     // A heading whose code span sits mid-phrase is ONE unit carrying __Cn__ placeholders, which no
     // plain-Swedish key can address, so the split-unit keys above cannot reach it. This one CAN be
     // keyed because its span is leading; four siblings cannot and still read "Deep Dive":
@@ -1384,10 +1381,8 @@ Compile and run the program repeatedly with different input until all branches i
     // \Eng{structural equality}, so the English term is already settled in the source.
     """Innehållslikhet}, ä.k. strukturlikhet : två referenser anses lika om de refererar till objekt med \Emph{samma innehåll}."""
       -> """Content equality}, also known as structural equality: two references are considered equal if they refer to objects with the \Emph{same content}.""",
-    // `förena` became "mergea" -- a word that does not exist, from a model that fused the verb with
-    // the article that followed it.
-    """Scala visar hur man kan \Alert{förena"""
-      -> """Scala shows how to \Alert{merge""",
+    // (The `förena` -> "merge" entry that stood here is gone: lect-w04-objects:723 is now clamped,
+    // because the unit split at \Eng{unify} \\ and broke the sentence across two lines.)
 
     // ── Appendix J: comments in the mirrored .java examples ───────────────────────────────────
     // These four already HAVE correct code-cache rows -- and the rows are dead. `Code.piece` only
@@ -1666,8 +1661,6 @@ The same applies between all primitive types and their wrapper classes:""",
     // the model translated around \Emph{} and left `smidigt` inside it in Swedish
     """En \code{copy}-metod med alla attribut som parametrar och instansens attributvärden som default-argument: det blir då \Emph{smidigt att skapa} \Alert{delvis förändrade kopior} där några attribut ändrats med namngivna argument och andra förblir som innan."""
       -> """A \code{copy} method with all attributes as parameters and the instance's attribute values as default arguments: it then becomes \Emph{convenient to create} \Alert{partially changed copies} where some attributes are changed with named arguments and the others stay as before.""",
-    // code comment: "syns inte utåt" came out as "does not syn outside", a Swedish verb stem left bare
-    """privat medlem syns inte utåt""" -> """private member is not visible from outside""",
 
     // w04-objects-lab 4.3.2: the SWEDISH source was missing a space -- `\texttt{.class}i underkataloger`
     // -- so BOTH editions printed ".classi". Fixed at the source, which changes the unit's text and
@@ -2050,4 +2043,342 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+    // ── chapters 4-5: lect-w04-objects, w04-objects-exercise/lab, lect-w05-*, w05-classes-exercise ──
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // Units that embed a Code/REPL block are written out whole, in English, because an Override
+    // value is used verbatim. Inline \code{} in a value still passes through the file's
+    // CodeGlossary.perFileId entry, which is why some values keep the Swedish name inside \code{}.
+    // lect-w04-objects:50, printed "as do something or gives a hoste"; brace-unbalanced like the key
+    """kan erbjuda \Emph{operationer} som \emph{gör} något eller ger ett \emph{värde"""
+      -> ("""can offer \Emph{operations} that \emph{do} something or give a \emph{value"""),
+    // lect-w04-objects:72, printed "the object's presenced" (tillstånd = state); brace-unbalanced like the key
+    """alla variablers \Emph{värden} utgör tillsammans objektets \Alert{tillstånd"""
+      -> ("""the \Emph{values} of all variables together make up the object's \Alert{state"""),
+    // lect-w04-objects:74, was Swedish; brace-unbalanced like the key
+    """objektets \Emph{delar} (attribut, metoder, etc.) kallas \Alert{medlemmar"""
+      -> ("""the object's \Emph{parts} (attributes, methods, etc.) are called \Alert{members"""),
+    // lect-w04-objects:102, printed "Using a finished function" and "is called factory method ."; the unit embeds the Code block
+    """Använda en \Emph{färdig funktion} som skapar ett objekt åt oss, t.ex. \code{apply}:""" + "\n" + """\begin{Code}""" + "\n" + """Vector(1,2,3)  // skapa Vector-objekt med apply-metod""" + "\n" + """Vector.apply(1,2,3)  // explicit apply""" + "\n" + """\end{Code}""" + "\n" + """{\SlideFontTiny En funktion som skapar objekt kallas \Alert{fabriksmetod} ."""
+      -> ("""Use a \Emph{ready-made function} that creates an object for us, e.g. \code{apply}:""" + "\n" + """\begin{Code}""" + "\n" + """Vector(1,2,3)  // create a Vector object with the apply method""" + "\n" + """Vector.apply(1,2,3)  // explicit apply""" + "\n" + """\end{Code}""" + "\n" + """{\SlideFontTiny A function that creates objects is called a \Alert{factory method}."""),
+    // lect-w04-objects:109, printed "Make new on a class" and "many editions of the same type of objekt"; the unit embeds the Code block
+    """Göra \code{new} på en klass (mer om klasser senare):""" + "\n" + """\begin{Code}""" + "\n" + """new introprog.PixelWindow() // skapa ett fönsterobjekt""" + "\n" + """\end{Code}""" + "\n" + """{""" + "\n" + """\SlideFontSmall Med \code{new} kan man skapa \Alert{många upplagor} av samma typ av objekt."""
+      -> ("""Use \code{new} on a class (more about classes later):""" + "\n" + """\begin{Code}""" + "\n" + """new introprog.PixelWindow() // create a window object""" + "\n" + """\end{Code}""" + "\n" + """{""" + "\n" + """\SlideFontSmall With \code{new} you can create \Alert{many copies} of the same type of object."""),
+    // lect-w04-objects:121, printed "Allocates automatic for the first time"
+    """Allokeras \Alert{automatiskt} första gången man refererar objektet;"""
+      -> ("""Allocated \Alert{automatically} the first time the object is referenced;"""),
+    // lect-w04-objects:122, printed "man does not need to"
+    """man behöver inte, och kan inte, skriva \code{new}."""
+      -> ("""you do not need to, and cannot, write \code{new}."""),
+    // lect-w04-objects:146, printed "Parentheses are optional"
+    """Krullparenteser är valfria i Scala 3:"""
+      -> ("""Curly braces are optional in Scala 3:"""),
+    // lect-w04-objects:218, printed "infix Operator notation"
+    """kan även skrivas med infix \Emph{operatornotation}:"""
+      -> ("""can also be written with infix \Emph{operator notation}:"""),
+    // lect-w04-objects:227, printed "Methods whose names begins with letters issues a warning"
+    """Metoder vars namn \Emph{börjar med bokstäver} \Alert{ger varning} vid anrop med operatornotation om ej deklarerad med \code{infix} före \code{def}, detta för att uppmuntra konsekvent användning av punktnotation."""
+      -> ("""Methods whose names \Emph{begin with letters} \Alert{give a warning} when called with operator notation unless declared with \code{infix} before \code{def}; this is to encourage consistent use of dot notation."""),
+    // lect-w04-objects:234, the footnote linked sv.wikipedia Namnrymd
+    """En \Emph{namnrymd}\footnote{\url{https://sv.wikipedia.org/wiki/Namnrymd}}   är en omgivning (kontext) i vilken alla namn är unika."""
+      -> ("""A \Emph{namespace}\footnote{\url{https://en.wikipedia.org/wiki/Namespace}} is an environment (context) in which all names are unique."""),
+    // lect-w04-objects:234, printed "avoid conflicts with collides between"
+    """Genom att skapa flera olika namnrymder""" + "\n" + """  kan man undvika ''\Alert{krockar}'' mellan lika namn med olika betydelser (homonymer)."""
+      -> ("""By creating several different namespaces""" + "\n" + """  you can avoid ''\Alert{clashes}'' between equal names with different meanings (homonyms)."""),
+    // lect-w04-objects:239, printed "it can occur shadowing"
+    """Dock kan det förekomma \Alert{skuggning} :"""
+      -> ("""However, \Alert{shadowing} can occur:"""),
+    // lect-w04-objects:437, printed "This code lies in the file" while f2 says "is in file"
+    """Denna kod ligger i filen \texttt{f1.scala}:"""
+      -> ("""This code is in the file \texttt{f1.scala}:"""),
+    // lect-w04-objects:445, printed "The singelobjects" and "hejsan"; the unit embeds the Code block
+    """Denna kod ligger i filen \texttt{f2.scala}:""" + "\n" + """\begin{Code}""" + "\n" + """package mittpaket""" + "\n" + """""" + "\n" + """object B:""" + "\n" + """  def hälsning: String = "hejsan"""" + "\n" + """\end{Code}""" + "\n" + """Singelobjekten \code{A} och \code{B} finns båda i namnrymden \code{mittpaket}."""
+      -> ("""This code is in the file \texttt{f2.scala}:""" + "\n" + """\begin{Code}""" + "\n" + """package mypackage""" + "\n" + """""" + "\n" + """object B:""" + "\n" + """  def greeting: String = "hi there"""" + "\n" + """\end{Code}""" + "\n" + """The singleton objects \code{A} and \code{B} both reside in the namespace \code{mypackage}."""),
+    // lect-w04-objects:456, the REPL comment was Swedish and the ls output said mittpaket under ls .../mypackage; the unit embeds the REPL
+    """Paketdeklarationer medför att kompilatorn placerar bytekodfiler i en katalog med samma namn som paketet:""" + "\n" + """\begin{REPL}""" + "\n" + """> scala compile . // samkompilering av filer i aktuell katalog""" + "\n" + """> ls .scala-build/*/classes/main/""" + "\n" + """mittpaket""" + "\n" + """> ls .scala-build/*/classes/main/mittpaket""" + "\n" + """'A$.class'   A.class   A.tasty  'B$.class'   B.class   B.tasty """ + "\n" + """\end{REPL}""" + "\n" + """\pause""" + "\n" + """Idiom, syntax och semantik:"""
+      -> ("""Package declarations make the compiler place bytecode files in a directory with the same name as the package:""" + "\n" + """\begin{REPL}""" + "\n" + """> scala compile . // compile all files in the current directory together""" + "\n" + """> ls .scala-build/*/classes/main/""" + "\n" + """mypackage""" + "\n" + """> ls .scala-build/*/classes/main/mypackage""" + "\n" + """'A$.class'   A.class   A.tasty  'B$.class'   B.class   B.tasty """ + "\n" + """\end{REPL}""" + "\n" + """\pause""" + "\n" + """Idiom, syntax and semantics:"""),
+    // lect-w04-objects:682, printed "Evaluation is an important principle" (Lat = lazy was dropped)
+    """Lat evaluering är en viktig princip inom funktionsprogrammering som möjliggör effektiva, oföränderliga datastrukturer där element allokeras först när de behövs."""
+      -> ("""Lazy evaluation is an important principle in functional programming that enables efficient, immutable data structures where elements are allocated only when they are needed."""),
+    // lect-w04-objects:733, printed "has a apply-method"
+    """En funktion är ett objekt som har en \code{apply}-metod."""
+      -> ("""A function is an object that has an \code{apply} method."""),
+    // lect-w04-objects:749, slide title, printed "Pure functions are of functional type"
+    """Fördjupning: Äkta funktionsobjekt är av funktionstyp"""
+      -> ("""Deep dive: Genuine function objects have a function type"""),
+    // lect-w04-objects:751, printed "has a apply-method"; the unit embeds the REPL, written out in English
+    """En funktion är ett objekt \Alert{av funktionstyp} som har en \code{apply}-metod.}""" + "\n" + """\pause""" + "\n" + """\begin{REPLnonum}""" + "\n" + """scala> object öka extends (Int => Int):""" + "\n" + """         def apply(x: Int) = x + 1""" + "\n" + """ """ + "\n" + """scala> öka(1)""" + "\n" + """res2: Int = 2""" + "\n" + """""" + "\n" + """scala> Vector(1,2,3).map(öka)""" + "\n" + """res3: scala.collection.immutable.Vector[Int] = Vector(2, 3, 4)""" + "\n" + """""" + "\n" + """scala> öka.   // tryck TAB""" + "\n" + """... andThen   apply   compose ... toString ...""" + "\n" + """\end{REPLnonum}""" + "\n" + """Mer om \code{extends} senare i kursen..."""
+      -> ("""A function is an object \Alert{of function type} that has an \code{apply} method.}""" + "\n" + """\pause""" + "\n" + """\begin{REPLnonum}""" + "\n" + """scala> object increase extends (Int => Int):""" + "\n" + """         def apply(x: Int) = x + 1""" + "\n" + """ """ + "\n" + """scala> increase(1)""" + "\n" + """res2: Int = 2""" + "\n" + """""" + "\n" + """scala> Vector(1,2,3).map(increase)""" + "\n" + """res3: scala.collection.immutable.Vector[Int] = Vector(2, 3, 4)""" + "\n" + """""" + "\n" + """scala> increase.   // press TAB""" + "\n" + """... andThen   apply   compose ... toString ...""" + "\n" + """\end{REPLnonum}""" + "\n" + """More about \code{extends} later in the course..."""),
+    // lect-w04-objects:887, printed "We can slip importing each individual name"
+    """Slipper skriva import på varje enskilt namn."""
+      -> ("""No need to write an import for each individual name."""),
+    // lect-w04-objects:900, slide title, printed "Name change during import"
+    """Namnbyte vid import"""
+      -> ("""Renaming on import"""),
+    // lect-w04-objects:902, printed "avoid naming conflicts with name clashes during import"
+    """Man kan undvika namnkrockar med \Emph{namnbyte vid import}."""
+      -> ("""You can avoid name clashes by \Emph{renaming on import}."""),
+    // lect-w04-objects:948, printed "make opposite an import"
+    """Med \code{export} kan du göra \emph{motsatsen} till import:"""
+      -> ("""With \code{export} you can do the \emph{opposite} of import:"""),
+    // lect-w04-objects:1056, printed "a classpathlist of file paths called classpath"
+    """Kompilatorerna \code{scalac} och \code{javac} och programmen \code{scala} och \code{java} som kör igång JVM använder \Alert{en lista med filsökvägar} kallad \Emph{classpath} när de söker efter kompilerad kod."""
+      -> ("""The compilers \code{scalac} and \code{javac}, and the programs \code{scala} and \code{java} that start the JVM, use \Alert{a list of file paths} called \Emph{classpath} when they search for compiled code."""),
+    // lect-w04-objects:591 REPL comment `// typalias`; no åäö, so no cache row was ever made
+    """typalias"""
+      -> ("""type alias"""),
+    // lect-w04-objects:784 REPL comment; no åäö, so no cache row was ever made
+    """instansiera en klass"""
+      -> ("""instantiate a class"""),
+    // w04-objects-exercise:404, Task 7, was Swedish (compendium-todo)
+    """Ladda ner senaste utgåvan av jar-filen med \code{introprog}-paketet här:"""
+      -> ("""Download the latest release of the jar file with the \code{introprog} package here:"""),
+    // w04-objects-exercise:405, Task 7, was Swedish (compendium-todo)
+    """Spara filen som heter \LibJar~(eller senare version) på lämplig plats."""
+      -> ("""Save the file called \LibJar~(or a later version) in a suitable place."""),
+    // w04-objects-exercise:583, Task 8, printed "using name mangling for imports"
+    """Skriv om koden ovan med hjälp av namnbyte vid import så att färgerna kan skapas med \code{new JColor(...)}. Gör importen lokalt i singelobjektet \code{Color}."""
+      -> ("""Rewrite the code above using renaming on import, so that the colors can be created with \code{new JColor(...)}. Do the import locally in the singleton object \code{Color}."""),
+    // w04-objects-exercise:588, Task 8, printed "tre overlapping" (compendium-todo)
+    """Inspireras av REPL-experimenten nedan och ändra ditt program i \code{hello-window.scala} så att \emph{tre} överlappande färgfyllda kvadrater ritas enligt den övre bilden till höger."""
+      -> ("""Take inspiration from the REPL experiments below and change your program in \code{hello-window.scala} so that \emph{three} overlapping color-filled squares are drawn as in the upper picture on the right."""),
+    // w04-objects-exercise:694, Task 9, printed "in the main program of main-method"
+    """Vilken rad i huvudprogrammet i \code{main}-metoden tar hand om fallet att en knappnedtryckningshändelse har inträffat?"""
+      -> ("""Which line in the main program, in the \code{main} method, handles the case where a key-press event has occurred?"""),
+    // w04-objects-exercise:702, Task 9, printed "each muscle button press"
+    """Med inspiration från implementationen av \code{TestPixelWindow}, skriv ett program som ritar gröna linjer mellan positionerna för varje musknapp-nedtryck och musknapp-uppsläpp som användaren gör."""
+      -> ("""Inspired by the implementation of \code{TestPixelWindow}, write a program that draws green lines between the positions of each mouse-button press and mouse-button release that the user makes."""),
+    // w04-objects-exercise:750, Task 10 title, printed "a apply-method"
+    """Funktioner är objekt med en \code{apply}-metod."""
+      -> ("""Functions are objects with an \code{apply} method."""),
+    // w04-objects-exercise:755, Task 10, printed "is specific"
+    """Metoden \code{apply} är speciell."""
+      -> ("""The method \code{apply} is special."""),
+    // w04-objects-exercise:781, Task 10, printed "a apply-method"
+    """Vad skrivs ut om du med \code{Test()} anropar \code{apply}-metoden nedan?"""
+      -> ("""What is printed if you call the \code{apply} method below with \code{Test()}?"""),
+    // w04-objects-exercise:812, Task 11, printed "has permissions" (tillstånd = state)
+    """Vilket av objekten i modulen \code{stringUtils} har tillstånd? Är det förändringsbart?"""
+      -> ("""Which of the objects in the module \code{stringUtils} has state? Is it mutable?"""),
+    // w04-objects-exercise:941, Task 14, printed "in the current library" (bibliotek = directory here); paket.scala -> packages.scala via perFileId
+    """Koden nedan ligger i filen \code{paket.scala}. Rita en bild av katalogstrukturen som skapas i aktuellt bibliotek i underkatalogen \code{main} i \code{.scala-build} när nedan kod kompileras med:"""
+      -> ("""The code below is in the file \code{paket.scala}. Draw a picture of the directory structure that is created in the current directory, in the subdirectory \code{main} of \code{.scala-build}, when the code below is compiled with:"""),
+    // w04-objects-exercise:1050, Task 15, the bare <villkor> stayed Swedish (compendium-todo); the \code spans follow perFileId
+    """I många språk finns en konstruktion med följande syntax: \code{do <satser> while <villkor>} där \code{<satser>} görs minst en gång innan sanningsvärdet för <villkor> testas."""
+      -> ("""Many languages have a construct with the following syntax: \code{do <satser> while <villkor>}, where \code{<satser>} are executed at least once before the truth value of <condition> is tested."""),
+    // w04-objects-exercise:1052, Task 15 (compendium-todo); the \code spans follow perFileId
+    """Denna konstruktion finns i Scala 2 men inte i Scala 3 eftersom nyckelordet \code{do} i Scala 3 används vid valfria klammerparenteser och indenteringssyntax i ''vanliga while''. Ett skäl att det kan anses ok att ta bort \code{do <satser> while <villkor>} är att en ''bakvänd while'' ändå i Scala 3 går att skriva om till en ''vanlig while'' genom att inkludera satserna som ska göras minst en gång i ett block på villkorets plats och låta satserna i loopen vara tomma värdet, alltså:"""
+      -> ("""This construct exists in Scala 2 but not in Scala 3, because in Scala 3 the keyword \code{do} is used with optional braces and indentation syntax in ''ordinary while''. One reason why it can be considered OK to remove \code{do <satser> while <villkor>} is that in Scala 3 a ''backward while'' can still be rewritten as an ''ordinary while'' by putting the statements that must run at least once in a block in the place of the condition, and letting the loop body be the empty value, that is:"""),
+    // w04-objects-exercise:1272, Task 19, paketnamn.objektnamn.metodnamn was Swedish (compendium-todo)
+    """Anropa din \code{main}-funktion i REPL genom att ange sökvägen \textit{\texttt{paketnamn.objektnamn.metodnamn}} med en tom array som argument."""
+      -> ("""Call your \code{main} function in the REPL by giving the path \textit{\texttt{packagename.objectname.methodname}} with an empty array as argument."""),
+    // w04-objects-exercise:168, Task 3 solution, printed "Equivalence:"
+    """Likhet: Både \code{import} och \code{export} styr synlighet."""
+      -> ("""Similarity: Both \code{import} and \code{export} control visibility."""),
+    // w04-objects-exercise:170, Task 3 solution, printed "One can attach export"
+    """Man kan med \code{export} på ett smidigt sätt plocka ihop medlemmar från andra objekt och göra dem synliga från mitt eget objekt."""
+      -> ("""With \code{export} you can conveniently gather members from other objects and make them visible from your own object."""),
+    // w04-objects-exercise:490, Task 7 solution: the Swedish says bakgrundsfärg for foreground too (w04-objects-exercise:490)
+    """anger bakgrundsfärg, defaultargument \code{java.awt.Color.green}""" + "\n" + """\end{itemize}""" + "\n" + """Man kan skapa nya fönsterinstanser till exempel så här:"""
+      -> ("""sets the foreground color, default argument \code{java.awt.Color.green}""" + "\n" + """\end{itemize}""" + "\n" + """For example, you can create new window instances like this:"""),
+    // w04-objects-exercise:318 REPL comment (typo unviker in the Swedish); no åäö, so no cache row was ever made
+    """med lazy val unviker vi problemet"""
+      -> ("""with lazy val we avoid the problem"""),
+    // w04-objects-lab:132, Task 4, printed "since it only allows the object PixelWindow to access this"
+    """Importera \code{introprog.PixelWindow} lokalt i \code{BlockWindow}. (En lokal import-deklaration är bra här eftersom det bara är detta objekt som behöver tillgång till \code{PixelWindow}.)"""
+      -> ("""Import \code{introprog.PixelWindow} locally in \code{BlockWindow}. (A local import declaration is good here, since this is the only object that needs access to \code{PixelWindow}.)"""),
+    // w04-objects-lab:139, Task 4, printed "add a simple print statement" and ran into the margin; the unit embeds the Code block
+    """För att testa fönstret, lägg till en enkel testritning genom att i proceduren \code{drawWorld} använda \code{BlockWindow.window}, till exempel:""" + "\n" + """\begin{Code}""" + "\n" + """  def drawWorld(): Unit = """ + "\n" + """    BlockWindow.window.line(100, 10, 200, 20)""" + "\n" + """\end{Code}""" + "\n" + """Kompilera och kör och säkerställ att allt fungerar som förväntat."""
+      -> ("""To test the window, add a simple test drawing in the procedure \code{drawWorld} using \code{BlockWindow.window}, for example:""" + "\n" + """\begin{Code}""" + "\n" + """  def drawWorld(): Unit = """ + "\n" + """    BlockWindow.window.line(100, 10, 200, 20)""" + "\n" + """\end{Code}""" + "\n" + """Compile and run, and make sure that everything works as expected."""),
+    // w04-objects-lab:161, Task 5, printed "square, sized pixels"
+    """Koordinatsystem i \code{BlockWindow} ska ha kvadratiska, \emph{stora} bildpunkter som består av många fönsterpixlar."""
+      -> ("""The coordinate system in \code{BlockWindow} should have square, \emph{large} pixels that consist of many window pixels."""),
+    // w04-objects-lab:167, Task 5, printed "coordinate (x, y) in block BlockWindow"
+    """Om blockstorleken är $b$, så ligger koordinaten $(x, y)$ i \code{BlockWindow} på koordinaten $(bx, by)$ i \code{PixelWindow}."""
+      -> ("""If the block size is $b$, then the coordinate $(x, y)$ in \code{BlockWindow} lies at the coordinate $(bx, by)$ in \code{PixelWindow}."""),
+    // w04-objects-lab:171, Task 5; the Swedish says windows.fill, but the object's field is window (w04-objects-lab, BlockWindow skeleton)
+    """Typ-alias-deklarationen av \code{Pos} ger ett beskrivande typnamn för en 2-tupel av heltal, som vi kan använda i parameterlistor för att betecknande positioner i ett \code{BlockWindow}. Se dokumentationen av \code{fill}-metoden i \code{PixelWindow}. Observera att du behöver räkna om block-koordinaterna i \code{pos} till fönsterkoordinater i \code{windows.fill}. Fyll i det som saknas nedan."""
+      -> ("""The type alias declaration of \code{Pos} gives a descriptive type name for a 2-tuple of integers, which we can use in parameter lists to denote positions in a \code{BlockWindow}. See the documentation of the \code{fill} method in \code{PixelWindow}. Note that you need to convert the block coordinates in \code{pos} to window coordinates in \code{window.fill}. Fill in what is missing below."""),
+    // w04-objects-lab:230, Task 7, printed "an PixelWindow"; the unit embeds the Code block
+    """Lägg till denna funktion i \code{BlockWindow}:""" + "\n" + """\begin{Code}""" + "\n" + """  val maxWaitMillis = 10""" + "\n" + """""" + "\n" + """  def waitForKey(): String = """ + "\n" + """    window.awaitEvent(maxWaitMillis)""" + "\n" + """    while window.lastEventType != PixelWindow.Event.KeyPressed do""" + "\n" + """      window.awaitEvent(maxWaitMillis) // skip other events""" + "\n" + """    println(s"KeyPressed: ${window.lastKey}")""" + "\n" + """    window.lastKey""" + "\n" + """\end{Code}""" + "\n" + """\noindent Det finns olika sorters händelser som ett \code{PixelWindow} kan reagera på, till exempel tangenttryckningar och musklick."""
+      -> ("""Add this function to \code{BlockWindow}:""" + "\n" + """\begin{Code}""" + "\n" + """  val maxWaitMillis = 10""" + "\n" + """""" + "\n" + """  def waitForKey(): String = """ + "\n" + """    window.awaitEvent(maxWaitMillis)""" + "\n" + """    while window.lastEventType != PixelWindow.Event.KeyPressed do""" + "\n" + """      window.awaitEvent(maxWaitMillis) // skip other events""" + "\n" + """    println(s"KeyPressed: ${window.lastKey}")""" + "\n" + """    window.lastKey""" + "\n" + """\end{Code}""" + "\n" + """\noindent There are different kinds of events that a \code{PixelWindow} can react to, for example key presses and mouse clicks."""),
+    // w04-objects-lab:280, oral-check question, printed "so-called moduler" (the Swedish \code{moduler} is not code)
+    """Vi använde flera singelobjekt som olika s.k. \code{moduler} i denna laboration. Vad är fördelen med att att dela upp koden i moduler?"""
+      -> ("""We used several singleton objects as so-called \code{modules} in this lab. What is the advantage of dividing the code into modules?"""),
+    // w04-objects-lab:413, Task 13, printed "the window's upper 7 block"
+    """Koden i \code{Worm} förutsätter att himmel finns i fönstrets översta $7$ block."""
+      -> ("""The code in \code{Worm} assumes that the sky is in the window's top $7$ blocks."""),
+    // w04-objects-lab:413, Task 13, printed "How many blocks in the sky can actually be a constant"
+    """Hur många block som är himmel kan egentligen med fördel vara en konstant med ett bra namn på en bra plats."""
+      -> ("""The number of sky blocks should really be a constant with a good name in a good place."""),
+    // w04-objects-lab-goals:9, printed "name mangling during import"
+    """Kunna ge exempel på en situation där man har nytta av namnbyte vid import."""
+      -> ("""Be able to give an example of a situation where renaming on import is useful."""),
+    // lect-w05-classes:35, printed "a in-stance"
+    """Då skapas \Alert{avbildningar} av stämpeln -- motsvarar \Emph{allokering av ett objekt} som är en \Emph{instans} av klassen."""
+      -> ("""Then \Alert{imprints} of the stamp are created -- corresponding to \Emph{allocation of an object} that is an \Emph{instance} of the class."""),
+    // lect-w05-classes:287, printed "become attribute initialized"; brace-unbalanced like the key
+    """Klass-parametrar} blir \Alert{attribut} som initialiseras med de argument som ges vid \code{new}."""
+      -> ("""Class parameters} become \Alert{attributes} that are initialized with the arguments given at \code{new}."""),
+    // lect-w05-classes:616, printed "do indirectly instantiation"
+    """Instansiera \Alert{inte direkt}, utan \Emph{indirekt} genom användning av \Emph{fabriksmetoder}:"""
+      -> ("""Do \Alert{not} instantiate \Alert{directly}, but \Emph{indirectly}, using \Emph{factory methods}:"""),
+    // lect-w05-classes:651, printed "and can new."
+    """Medlemmar i ett kompanjonsobjekt \Alert{får accessa privata} medlemmar i kompanjonsklassen (och vice versa) och kompanjonsobjektet får därför accessa privat konstruktor och kan göra \code{new}."""
+      -> ("""Members of a companion object \Alert{may access private} members of the companion class (and vice versa), so the companion object can access the private constructor and use \code{new}."""),
+    // lect-w05-classes:800, printed "refer to an same"; fem1/fem2 -> five1/five2 via perFileId
+    """Deklarera två \code{val}-variabler som kallas \code{fem1} och \code{fem2} och som båda refererar till \Alert{samma} \code{Mutant}-instans."""
+      -> ("""Declare two \code{val} variables called \code{fem1} and \code{fem2} that both refer to the \Alert{same} \code{Mutant} instance."""),
+    // lect-w05-classes:880, slide title, printed "Helper Constructors" while the text says auxiliary constructor
+    """Fördjupning: Hjälpkonstruktorer i Scala (ovanliga)"""
+      -> ("""Deep dive: Auxiliary constructors in Scala (uncommon)"""),
+    // lect-w05-classes:900, slide title, printed "Usage of Helper Constructor"
+    """Fördjupning: Användning av hjälpkonstruktor"""
+      -> ("""Deep dive: Using auxiliary constructors"""),
+    // lect-w05-classes:891 code comment, printed "call helper constructor"
+    """anropa hjälpkonstruktor"""
+      -> ("""call auxiliary constructor"""),
+    // lect-w05-classes:919, printed "or overridden" (överlagrade = overloaded)
+    """fabriksmetoder i kompanjonsobjekt, antingen med default-argument eller överlagrade."""
+      -> ("""factory methods in the companion object, either with default arguments or overloaded."""),
+    // lect-w05-classes:947, printed "an value is missing"
+    """I Java och många andra språk använder man ofta nyckelordet \code{null} för att representera att ett \Alert{värde saknas}."""
+      -> ("""In Java and many other languages, the keyword \code{null} is often used to represent that a \Alert{value is missing}."""),
+    // lect-w05-classes:1062, the comment // glöm ej kolla null printed "don't forget to check f" (cut off at the margin); the unit embeds the Code block, so a comment-only key never matched
+    """Använd denna kompilatoroption för att få hjälp med varningar vid risk för initialiseringsproblem: \code{-Wsafe-init}""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """Om du \Alert{verkligen} behöver ha ett oinitialiserat värde:""" + "\n" + """\begin{Code}""" + "\n" + """class Box:""" + "\n" + """  private var x: String = scala.compiletime.uninitialized // tydliggör null-risk""" + "\n" + """  def get: String = if x != null then x else ""           // glöm ej kolla null""" + "\n" + """  def getOrElse(alt: String): String = if x != null then x else alt  """ + "\n" + """  def set(value: String): Unit = x = value""" + "\n" + """\end{Code}""" + "\n" + """Försök att \Alert{undvika} \code{null} om det går eftersom det ger stor risk för buggar!"""
+      -> ("""Use this compiler option to get help with warnings about initialization risks: \code{-Wsafe-init}""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """If you \Alert{really} need an uninitialized value:""" + "\n" + """\begin{Code}""" + "\n" + """class Box:""" + "\n" + """  private var x: String = scala.compiletime.uninitialized // explicit null risk""" + "\n" + """  def get: String = if x != null then x else ""           // check for null""" + "\n" + """  def getOrElse(alt: String): String = if x != null then x else alt  """ + "\n" + """  def set(value: String): Unit = x = value""" + "\n" + """\end{Code}""" + "\n" + """Try to \Alert{avoid} \code{null} if you can, since it carries a high risk of bugs!"""),
+    // lect-w05-classes:282 code comment, printed "is not visible from out" (cut off at the margin)
+    """privat medlem syns inte utåt"""
+      -> ("""private: not visible outside"""),
+    // lect-w05-classes:283 code comment, printed "is called a me" (cut off at the margin)
+    """funktion i objekt kallas metod"""
+      -> ("""function in object = method"""),
+    // lect-w05-classes:1106, table cell, printed "Multiple warnings for several cases of uncertain code"
+    """Extra varningar vid flera fall av osäker kod."""
+      -> ("""Extra warnings for several cases of unsafe code."""),
+    // lect-w05-classes:1107, table cell, printed "Explanation of using external functions"
+    """Förklaring vid användning av utgående funktioner."""
+      -> ("""Explanation when deprecated features are used."""),
+    // lect-w05-classes:1110, table cell, printed "Beware of using"
+    """Varna vid användning av ännu ej initialiserade attribut."""
+      -> ("""Warn when attributes are used before they have been initialized."""),
+    // lect-w05-classes:1162, printed "almost all attributes private are made private"
+    """Därför gör man i dessa språk nästan alltid alla attribut \Alert{privata} för att förhindra att de ändras på ett okontrollerat sätt."""
+      -> ("""Therefore, in these languages, attributes are almost always made \Alert{private}, to prevent them from being changed in an uncontrolled way."""),
+    // lect-w05-classes:1168, printed "(But no common in Scala.)"
+    """Dessa metoder känns i många språk igen genom konventionen att de heter något som börjar med \Emph{get} respektive \Emph{set}. (Men \Alert{ej} vanligt i Scala.)"""
+      -> ("""In many languages, these methods are recognized by the convention that their names start with \Emph{get} and \Emph{set}, respectively. (But this is \Alert{not} common in Scala.)"""),
+    // lect-w05-classes:1235, printed "but regret us"; the unit embeds the Code block
+    """Antag att vi började med nedan variant, men \Alert{ångrar} oss och sedan vill införa funktionalitet som förhindrat negativ ålder \Emph{utan att ändra i klientkod}:""" + "\n" + """\begin{Code}""" + "\n" + """class Person(val name: String):""" + "\n" + """  var age = 0""" + "\n" + """\end{Code}""" + "\n" + """Om vi inför en ny metod \code{setAge} och gör attributet \code{age} privat så funkar det \Alert{inte} längre att skriva  \code{ p.age = 42 } och vi ''kvaddar'' klientkoden!"""
+      -> ("""Suppose we started with the variant below, but \Alert{change our minds} and now want to add functionality that prevents a negative age \Emph{without changing client code}:""" + "\n" + """\begin{Code}""" + "\n" + """class Person(val name: String):""" + "\n" + """  var age = 0""" + "\n" + """\end{Code}""" + "\n" + """If we add a new method \code{setAge} and make the attribute \code{age} private, it \Alert{no} longer works to write \code{ p.age = 42 }, and we ''wreck'' the client code!"""),
+    // lect-w05-classes:1251, printed "ends with med _="; brace-unbalanced like the key
+    """En \Emph{setter} kan i Scala skapas med en procedur vars \Alert{namn slutar med"""
+      -> ("""In Scala, a \Emph{setter} can be created with a procedure whose \Alert{name ends with"""),
+    // lect-w05-equality:35, printed stray backticks: ‘equals‘ ‘==‘ ‘structural equality‘
+    """I Scalas standardbibliotek har man överskuggat \code{equals} så att metoden \code{==} ger test av \Emph{innehållslikhet} mellan instanser:"""
+      -> ("""In Scala's standard library, \code{equals} has been overridden so that the method \code{==} tests \Emph{structural equality} between instances:"""),
+    // lect-w05-case-classes:36, slide title, printed "Summary case-class-candy"
+    """Sammanfattning case-klass-godis"""
+      -> ("""Summary of case-class candy"""),
+    // lect-w05-case-classes:37, printed "Remember-to-list"
+    """Kom-ihåg-lista med ''godis'' i \code{case}-klasser så här långt:"""
+      -> ("""A checklist of the ''candy'' in \code{case} classes so far:"""),
+    // w05-classes-exercise:57, Task 2, printed "have permissions (attributes)" (tillstånd = state)
+    """Du har i övning \texttt{\ExeWeekFOUR}~sett hur singelobjekt i en egen namnrymd  kan samla funktioner (metoder) och ha tillstånd (attribut). Men singelobjekt finns bara i en upplaga."""
+      -> ("""In exercise \texttt{\ExeWeekFOUR}~you saw how singleton objects in a namespace of their own can collect functions (methods) and have state (attributes). But a singleton object exists in only one copy."""),
+    // w05-classes-exercise:162, Task 4, the footnote printed "it is instead val inherent visibility"
+    """Om inget anges framför en klassparameter är det den allra mest restriktiva synligheten \code{private[this] val} som gäller, vilket innebär att namnet bara syns i den aktuella instansen\footnote{För case-klasser, som vi ska se snart, är det i stället \code{val} medförande synlighet och oföränderlighet som gäller (alltså inte \code{private[this] val}).}."""
+      -> ("""If nothing is given in front of a class parameter, the most restrictive visibility \code{private[this] val} applies, which means that the name is visible only in the current instance\footnote{For case classes, as we will soon see, it is instead \code{val}, with its visibility and immutability, that applies (that is, not \code{private[this] val}).}."""),
+    // w05-classes-exercise:220, Task 5, printed "generic apply methods"; Scala 3 calls them universal apply methods, as the solution says
+    """Vad är skillnaden mellan instansiering med universella apply-metoder och instansiering med \code|new|?"""
+      -> ("""What is the difference between instantiating with universal apply methods and instantiating with \code|new|?"""),
+    // w05-classes-exercise:269, Task 6, printed "their own own instance"
+    """I nästa laboration ska du bygga vidare på \code{blockmole}-labben och göra ett spel för två spelare där varje spelare styr sin \emph{egen} instans av en \code{blockmole}. Vi måste då göra om \code{Mole} så att den blir en klass i stället för ett singelobjekt."""
+      -> ("""In the next lab, you will build on the \code{blockmole} lab and make a game for two players, where each player controls their \emph{own} instance of a \code{blockmole}. We must then turn \code{Mole} into a class instead of a singleton object."""),
+    // w05-classes-exercise:300, Task 6, tangent = key
+    """Metoden \code{direction} ska ge ett delta-steg i rätt \code{(x, y)}-riktning för ett givet tangentnamn."""
+      -> ("""The method \code{direction} should give a delta step in the right \code{(x, y)} direction for a given key name."""),
+    // w05-classes-exercise:300, Task 6, printed "if the tangent name exists in any of the four direction tangents"
+    """Metoden \code{has} ska ge \code{true} om tangentnamnet finns i någon av de fyra riktningstangenterna i denna denna \code{KeyControl}-instans, annars \code{false}."""
+      -> ("""The method \code{has} should return \code{true} if the key name is one of the four direction keys in this \code{KeyControl} instance, otherwise \code{false}."""),
+    // w05-classes-exercise:344, Task 6, printed "control the fan"
+    """Varje instans har även oföränderliga attribut som håller reda på dess namn, dess färg och vilka tangenter som kan användas för att styra mullvaden."""
+      -> ("""Each instance also has immutable attributes that keep track of its name, its color, and which keys can be used to control the mole."""),
+    // w05-classes-exercise:464, Task 7, printed "Man creates instances"
+    """Man skapar instanser av klasser med \code{new}. Då anropas konstruktorn och plats reserveras i datorns minne för objektet."""
+      -> ("""Instances of classes are created with \code{new}. The constructor is then called, and space is reserved in the computer's memory for the object."""),
+    // w05-classes-exercise:500, Task 8, the footnotes linked sv.wikipedia (compendium-todo)
+    """Du ska skapa en oföränderlig case-klass \code{Point} som kan representera en koordinat både med ''vanliga'' kartesiska koordinater\footnote{\url{https://sv.wikipedia.org/wiki/Kartesiskt_koordinatsystem}} och med polära koordinater""" + "\n" + """\footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. Sedan ska du använda denna klass för att skapa regelbundna polygoner med en oföränderlig case-klass \code{Polygon}."""
+      -> ("""You will create an immutable case class \code{Point} that can represent a coordinate using both ''ordinary'' Cartesian coordinates\footnote{\url{https://en.wikipedia.org/wiki/Cartesian_coordinate_system}} and polar coordinates""" + "\n" + """\footnote{\url{https://en.wikipedia.org/wiki/Polar_coordinate_system}}. You will then use this class to create regular polygons with an immutable case class \code{Polygon}."""),
+    // w05-classes-exercise:1126, Task 15, printed "a bouncing ball"
+    """Du ska implementera en modell av en hoppande groda som uppfyller följande krav:"""
+      -> ("""You will implement a model of a jumping frog that meets the following requirements:"""),
+    // w05-classes-exercise:1128, Task 15, printed "Each object"
+    """Varje grodobjekt ska hålla reda på var den är."""
+      -> ("""Each frog object should keep track of where it is."""),
+    // w05-classes-exercise:1129, Task 15, printed "Each jump object ... how far the jump has jumped"
+    """Varje grodobjekt ska hålla reda på hur långt grodan hoppat totalt."""
+      -> ("""Each frog object should keep track of how far the frog has jumped in total."""),
+    // w05-classes-exercise:1130, Task 15, printed "Each particle object"
+    """Varje grodobjekt ska kunna beräkna hur långt det är mellan grodans nuvarande position och utgångsläget."""
+      -> ("""Each frog object should be able to calculate the distance between the frog's current position and its starting position."""),
+    // w05-classes-exercise:1131, Task 15, printed "All nodes"
+    """Alla grodor börjar sitt hoppande i origo."""
+      -> ("""All frogs start their jumping at the origin."""),
+    // w05-classes-exercise:1132, Task 15, printed "A particle can jump"
+    """En groda kan hoppa enligt två metoder:"""
+      -> ("""A frog can jump according to two methods:"""),
+    // w05-classes-exercise:1159, Task 15 tips, printed "paste the new code snippet"
+    """Inför en metod i taget och klistra in den nya grodan i REPL efter varje utvidgning och testa."""
+      -> ("""Introduce one method at a time, and paste the new frog into the REPL after each extension and test it."""),
+    // w05-classes-exercise:1164, Task 15, printed "If no control fails"
+    """Om ingen kontroll går fel ska \code{"Test Ok!"} skrivas ut, annars ska exekveringen avbrytas."""
+      -> ("""If no check fails, \code{"Test Ok!"} should be printed; otherwise the execution should be aborted."""),
+    // w05-classes-exercise:1168, Task 15, printed "Before setting the attributes"
+    """Inför setters för attributen som håller reda på x- och y-postitionen. Förändringar av positionen i x- eller y-led ska räknas som ett hopp och alltså registreras i det attribut som håller reda på det ackumulerade hoppavståndet."""
+      -> ("""Introduce setters for the attributes that keep track of the x and y positions. Changes of the position in the x or y direction should count as a jump and thus be registered in the attribute that keeps track of the accumulated jump distance."""),
+    // w05-classes-exercise:1170, Task 15, printed "a massive crop collision ... 100 crops"
+    """Simulera ett massivt grodhoppande med krockdetektering genom att skapa 100 grodor som till att börja med är placerade på x-axeln med avståndet $8$ längdenheter mellan sig."""
+      -> ("""Simulate massive frog jumping with collision detection by creating 100 frogs that are initially placed on the x-axis with a distance of $8$ length units between them."""),
+    // w05-classes-exercise:1170, Task 15, printed "a randomly selected grain"
+    """För varje runda i en \code{while}-sats, låt en slumpässigt vald groda göra ett \code{randomJump} tills någon groda befinner sig närmare än $0.5$ längdenheter, vilket är definitionen på att de har krockat."""
+      -> ("""For each round of a \code{while} loop, let a randomly chosen frog make a \code{randomJump} until some frog is closer than $0.5$ length units to another, which is the definition of a collision."""),
+    // w05-classes-exercise:1170, Task 15, printed "before anything collides"
+    """Räkna hur många looprundor som behövs innan något grodpar krockar och skriv ut antalet."""
+      -> ("""Count how many loop rounds are needed before some pair of frogs collides, and print that number."""),
+    // w05-classes-exercise:1170, Task 15; the Swedish sentence stops at "det totala antalet" (w05-classes-exercise:1170), completed from the solution's second println
+    """Skriv även ut det totala antalet"""
+      -> ("""Also print the total distance jumped by all frogs."""),
+    // w05-classes-exercise:1170, Task 15 tip, printed "Use a dense vector"
+    """Använd en grodvektor."""
+      -> ("""Use a vector of frogs."""),
+    // w05-classes-exercise:1305, Task 16, printed "charging per migration"
+    """I affärsmodellen ingår att ta betalt per förflyttning."""
+      -> ("""The business model includes charging per move."""),
+    // w05-classes-exercise:1316, Task 16, printed "the current size of the square at the time of its construction"
+    """UberSquare är oroliga för att kvadraterna flyttas för långt bort och bestämmer därför att för varje förflyttning ska den ackumulerade kvadratkostnaden ökas med den nya positionens avstånd till ursprungsläget vid kvadratens konstruktion multiplicerat med aktuell storlek på kvadraten."""
+      -> ("""UberSquare is worried that the squares are moved too far away, and therefore decides that for each move, the accumulated square cost is increased by the distance from the new position to the square's original position at construction, multiplied by the current size of the square."""),
+    // w05-classes-exercise:1448, Task 17 title, printed "Help constructor"
+    """Hjälpkonstruktor."""
+      -> ("""Auxiliary constructor."""),
+    // w05-classes-exercise:1454, Task 17, printed "helper constructor" (lect-w05-classes and the slides say auxiliary)
+    """I Scala kallas en sådan extra konstruktor för \textbf{hjälpkonstruktor} ."""
+      -> ("""In Scala, such an extra constructor is called an \textbf{auxiliary constructor}."""),
+    // w05-classes-exercise:1456, Task 17, printed "helper constructor"
+    """En hjälpkonstruktor skapar man i Scala genom att definiera en metod som har det speciella namnet \code{this}, alltså en deklaration \code{def this(...) = ...} Hjälpkonstruktorer måste börja med att anropa en annan konstruktor, antingen den primära konstruktorn (d.v.s. den som klasshuvudet definierar) eller en tidigare definierad  hjälpkonstruktor."""
+      -> ("""An auxiliary constructor is created in Scala by defining a method with the special name \code{this}, that is, a declaration \code{def this(...) = ...} Auxiliary constructors must begin by calling another constructor, either the primary constructor (that is, the one the class header defines) or a previously defined auxiliary constructor."""),
+    // w05-classes-exercise:1458, Task 17
+    """Läs mer om hjälpkonstruktorer här:"""
+      -> ("""Read more about auxiliary constructors here:"""),
+    // w05-classes-exercise:1460, Task 17
+    """Hitta på en egen uppgift med hjälpkonstruktorer, baserat på någon av klasserna i tidigare övningar."""
+      -> ("""Come up with your own task using auxiliary constructors, based on one of the classes in the earlier exercises."""),
+    // w05-classes-exercise:700, Task 9 solution, printed "snakelike" (skallig = bald)
+    """Vi skapar två rymdvarelser, \code{alien} och \code{predator}, med vardera två ben och två armar, samt vardera två huvuden (där det ena är skalligt och det andra har hår). Efter det är varken \code{alien} eller \code{predator} skallig eftersom båda har ett huvud med hår."""
+      -> ("""We create two space creatures, \code{alien} and \code{predator}, each with two legs and two arms, and two heads each (one bald and the other with hair). After that, neither \code{alien} nor \code{predator} is bald, since both have a head with hair."""),
+    // w05-classes-exercise:700, Task 9 solution
+    """Sen låter man referensen till \code{predator}s huvud med hår referera till aliens huvud utan hår."""
+      -> ("""Then the reference to \code{predator}'s head with hair is made to refer to the alien's head without hair."""),
+    // w05-classes-exercise:700, Task 9 solution, printed "fully classed"
+    """Nu är predator helt skallig och delar huvud med alien."""
+      -> ("""Now predator is completely bald and shares a head with alien."""),
   )
