@@ -792,7 +792,17 @@ object CodeGlossary:
     // because `najs` also appears in lect-w07-enums at `val res0: String = najs` -- and that line is a
     // bug in the SWEDISH source, which feeds `Veg.Tomato("nice")` and then echoes `najs`. Renaming it
     // here would quietly paper over a source defect that should be fixed on the Swedish side.
-    "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi"),
+    // The chapter 5 class template and its demos, MERGED into this one entry (a second
+    // "lect-w05-classes" key would be silently discarded). Approved by Hans 2026-12-10:
+    // `class Klassnamn(parametrar){ medlemmar }` and the 5.1.7 example with attribut1..4, metod
+    // and instansReferens; `fem1`/`fem2` in the Mutant exercise; and the InitBug demos, where
+    // `val HEJ = hej.toUpperCase` printed `val HEJ = hi.toUpperCase` beside `hej1`/`hej2`.
+    // Every one of these is scoped: `metod`, `parametrar` and `medlemmar` are ordinary words.
+    "lect-w05-classes" -> Map("najs" -> "nice", "hej" -> "hi",
+      "Klassnamn" -> "ClassName", "parametrar" -> "parameters", "medlemmar" -> "members",
+      "attribut1" -> "attribute1", "attribut2" -> "attribute2", "attribut3" -> "attribute3",
+      "attribut4" -> "attribute4", "metod" -> "method", "instansReferens" -> "instanceReference",
+      "fem1" -> "five1", "fem2" -> "five2", "HEJ" -> "HI", "hej1" -> "hi1", "hej2" -> "hi2"),
     // "fem gurkor är fler än fyra tomater" -- the sliding-window demo's sample sentence, and the
     // ECHO half of the literal entry in perFileCodeStr below. The English build read it as
     // nonsense: the literal said `Vector("fem", "gurkor", "is", "fler", "than", "fyra",
@@ -916,7 +926,18 @@ object CodeGlossary:
     // is the ordinary Swedish word and occurs 220 times corpus-wide, `funkar` 47. Here they are
     // `object exempel:` and `val funkar = Y.a`. Merged rather than added as a second
     // "lect-w04-objects" key, which a Map literal would silently discard.
-    "lect-w04-objects" -> Map("grön" -> "green", "exempel" -> "example", "funkar" -> "works"),
+    // Chapter 4 additions, merged here (approved by Hans 2026-12-10): `strikt`/`lat` are the two
+    // vals of the lazy-evaluation demo (`strictVec`/`lazyVec`, since `lazy` is a keyword);
+    // `ref.medlem` and `objekt.metod(argument)` are inline syntax templates; `företag1`/`företag2`
+    // are the email domains of the namespace example. `hej` is the tuple demo's echo
+    // `(hej,42,...)` under a literal the cache already renders "hi". NASJEH and GADDOG are the
+    // shoutBackwards echoes, paired with the `hejsan` entry in perFileCodeStr and the global
+    // `goddag` one: the literal and its reversed output must agree. Scoped: every key is either an
+    // ordinary Swedish word or only means this here.
+    "lect-w04-objects" -> Map("grön" -> "green", "exempel" -> "example", "funkar" -> "works",
+      "strikt" -> "strictVec", "lat" -> "lazyVec", "medlem" -> "member", "objekt" -> "object",
+      "metod" -> "method", "företag1" -> "company1", "företag2" -> "company2", "hej" -> "hi",
+      "NASJEH" -> "EREHT IH", "GADDOG" -> "YAD DOOG"),
     // w04-objects-lab:202 documents the rectangle api: "`size` anger \code{(bredd, höjd)} uttryckt i
     // antal block". The surrounding prose translates, but the inline \code span is a CODE region, so
     // only the id map reaches it and the English read "size specifies (bredd, höjd) expressed in
@@ -1029,7 +1050,15 @@ object CodeGlossary:
     // `lazy val a = uttryck`; `nu` completes the `"nu!" -> "now!"` codeStr entry, whose three REPL
     // echoes are bare output that only the id map reaches.
     "w04-objects-exercise" -> Map("fyll" -> "fill", "ord" -> "words", "meningar" -> "sentences",
-                                  "funkar" -> "works", "uttryck" -> "expression", "nu" -> "now"),
+                                  "funkar" -> "works", "uttryck" -> "expression", "nu" -> "now",
+      // Chapter 4 batch (approved by Hans 2026-12-10): `object buggig`, `object MittObjekt` (whose
+      // comments already said MyObject), the import alias `p21 as apelsin`, the file `paket.scala`,
+      // the `do <satser> while <villkor>` template, and two bare REPL echoes whose literals the cache
+      // already renders in English: `Oddput Superkodare` and `res4: String = Påse` under
+      // Vector("Rock","Scissors","Paper"). The Task 14 REPLs that echo `Hej paket` are clamped.
+      "buggig" -> "buggy", "MittObjekt" -> "MyObject", "apelsin" -> "orange", "paket" -> "packages",
+      "satser" -> "statements", "villkor" -> "condition", "Superkodare" -> "Supercoder",
+      "Påse" -> "Paper"),
     // `slut` joins this entry rather than opening a second "lect-wjava-body" one: a Map literal keeps
     // the LAST duplicate, so a second entry would have silently thrown `fyll` away. Its own defect is
     // the mirror image of w02's -- the Scanner literal already renders "hello 42 42.0   42 end" while
@@ -1150,7 +1179,18 @@ object CodeGlossary:
     // Gurka4.vikt for a crash in Cucumber4.buddyWeight. A whole-literal key is the only thing
     // that reaches it; the $ sequences survive because a codeStr hit skips renameInterp.
     "w05-classes-exercise" -> Map(
-      "rs$line$1$Gurka4.vikt()" -> "rs$line$1$Cucumber4.weight()"),
+      "rs$line$1$Gurka4.vikt()" -> "rs$line$1$Cucumber4.weight()",
+      // the frog simulation's first println (w05-classes-exercise:1294); the second one is cached
+      "\\nAntalet looprundor innan grodkrock: $n" -> "\\nNumber of loop rounds before a frog collision: $n"),
+    // Chapter 4 (Hans 2026-12-10). `hejsan` is the f2.scala greeting, the PixelWindow title and the
+    // shoutBackwards input whose echo NASJEH is renamed in perFileId above.
+    "lect-w04-objects" -> Map("hejsan" -> "hi there"),
+    // The window title of Task 8 and the dialog question of Task 18, quoted in prose by an inline
+    // \code (compendium-todo). `\$w.lastKey` is a bug in the Swedish source (w04-objects-exercise:
+    // 712): in a Code env the backslash is printed, and `$w.lastKey` would interpolate `w` alone.
+    "w04-objects-exercise" -> Map("Tre nyanser av brunt" -> "Three shades of brown",
+      "Vad heter du?" -> "What is your name?",
+      "lastKey == \\$w.lastKey" -> "lastKey == ${w.lastKey}"),
     // the LITERAL half of the sliding-window sentence whose echo is in perFileId above, entered
     // as a pair so the Vector being built and the Vector printed back cannot drift apart again.
     // `är` and `än` are already English here via the global cache, which is precisely what made
