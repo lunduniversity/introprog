@@ -972,6 +972,9 @@ object CodeGlossary:
       "Jättegurkan" -> "The giant cucumber", "är" -> "is", "meter" -> "meters", "lång" -> "long",
       "gott" -> "tasty", "inte" -> "not", "har" -> "has", "bokstäver" -> "letters",
       "Namnet" -> "The name",
+      // `poäng`/`klar`: task 25's Boolean-expression variables (inline \code only), named in the
+      //   prose around them; the English follows the task's own hint, points and ready.
+      "poäng" -> "points", "klar" -> "ready",
       // Two exercises in this file are BROKEN, not merely half translated, because the global
       // codeStr renames the literal `"hej"` and nothing reached the output it produces.
       //   Task 11 asks the reader to reorder `print("san"); print("!"); println("hi")` so that it
