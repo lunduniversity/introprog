@@ -225,12 +225,21 @@ def testGlobalVar(useDefault: Boolean = true) =
     println(greetMsg)
 \end{Code}
 Eftersom \code{config} här är en förändringsbar variabel, så kan en ändring på ett ställe påverka helt andra delar av programmet, vilket ibland kan vara en fördel, men ofta en nackdelen eftersom det kan vara svårt att förstå vad som händer bara genom att läsa en enskild del av programmet -- en förändring av \code{config} kan ju ske varsomhelst. Det är lätt att glömma ändra till baka till default-värdet, om det är det som förväntas.
+\ifswedish
 \begin{REPL}
 scala> testGlobalVar(); testGlobalVar(false); testGlobalVar()
 Hello World!
 Godmorgon världen!
 Godmorgon världen!
 \end{REPL}
+\else
+\begin{REPL}
+scala> testGlobalVar(); testGlobalVar(false); testGlobalVar()
+Hello World!
+Good morning world!
+Good morning world!
+\end{REPL}
+\fi
 
 \begin{Code}[numbers=left]
 def testDefaultArgs(useDefault: Boolean = true) =
@@ -250,6 +259,7 @@ Med kontextparametrar är flexibiliteten större; \code{using}-parametrar låter
 def testGivenVal(using g: GivenVal.GreetConfig) = println(g.greetMsg)
 \end{Code}
 
+\ifswedish
 \begin{REPL}
 scala> testGivenVal
 Hello World
@@ -265,6 +275,23 @@ Godmorgon världen
 scala> testGivenVal
 Hello World
 \end{REPL}
+\else
+\begin{REPL}
+scala> testGivenVal
+Hello World
+
+scala> def localContext =
+         import GivenVal.*
+         given GreetConfig = GreetConfig("Good morning","world")
+         testGivenVal
+
+scala> localContext
+Good morning world
+
+scala> testGivenVal
+Hello World
+\end{REPL}
+\fi
 
 
 \SubtaskSolved  Kompilatorn framkallar ett givet värde i den lokala kontexten:

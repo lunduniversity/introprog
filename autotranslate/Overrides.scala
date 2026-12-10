@@ -1260,16 +1260,15 @@ Compile and run the program repeatedly with different input until all branches i
 
     // ── lect-w11-context: code COMMENTS kept in step with the clamped identifiers ────────────────
     // The "lect-w11-context" perFileId cluster (CodeGlossary) renames identifiers in CODE regions only, so
-    // these two comments still named the Swedish types and described code that no longer exists in the
-    // English listing: "av typen ÄrDennaTyp" sits above `self: IsThisType =>`, and "samma Bur" above
-    // `Cage[Animal]`. Here and not in CodeGlossary.str: str is deliberately kept OUT of renderCodeIds so it
+    // this comment still named the Swedish type and described code that no longer exists in the
+    // English listing: "samma Bur" above `Cage[Animal]`. (Its sibling "av typen ÄrDennaTyp" is now
+    // carried by the whole-unit override for lect-w11-context:46-54 in the chapter 11 block at the end,
+    // since that Code block sits inside a prose unit.) Here and not in CodeGlossary.str: str is deliberately kept OUT of renderCodeIds so it
     // can never half-translate a span, and comments in inline .tex code envs resolve through the code-cache,
     // which Overrides beats. Not fixed in the cache either — the covariance comment's code-cache row is an
     // IDENTITY row (sv == en, i.e. a give-up entry the loader drops on every load), and the full-line row in
     // translate-cache.tsv rewrites the prompt `ejscala>` (which marks deliberately-BROKEN code) to `scala>`,
     // so it is guard-rejected. Proposed 2026-08-30, pending BR ratification.
-    "Kod här kan utgå från att denna instans är av typen ÄrDennaTyp"
-      -> "Code here can stem from the fact that this instance is of type IsThisType",
     "en kovariant referens till samma Bur"
       -> "a covariant reference to the same Cage",
     // Moved here from a hand-fix to the translate-code-cache.tsv cell (2026-08-30). The cached translation
@@ -1279,17 +1278,9 @@ Compile and run the program repeatedly with different input until all branches i
     // re-translate the row and could reintroduce the leak. Pending BR ratification.
     "KAOS! typosäkert hundkatt-monster :("
       -> "CHAOS! type-unsafe cat-dog monster :(",
-    // The import comment in lect-w11-context (#968). It used to name `MinKontext`, an object existing nowhere
-    // in the material, and this entry mirrored that dangling reference as MyContext so the defect stayed
-    // visible in both languages. The Swedish is fixed in this same change, so the key moves to the corrected
-    // spelling and the value now names the object that is actually imported.
-    // NOT deleted, which is what #976 said would happen once the source was fixed: the fix changes the unit's
-    // Swedish, so its committed code-cache row (keyed on the MinKontext spelling) no longer matches, and with
-    // no model backend reachable here the unit would fall back to Swedish -- +1 fallback against a ceiling of
-    // 9, and an English comment in Swedish. Re-keying keeps it resolved model-free. Drop the entry once the
-    // new text has been through a model run and cached.
-    "importerar alla givna värden i EnAnnanNamnrymd"
-      -> "imports all given values from AnotherNamespace",
+    // (The import comment "importerar alla givna värden i EnAnnanNamnrymd" (#968) had an entry here. The
+    // summon REPL it sits in, lect-w11-context:707-717, is now clamped, because its output line
+    // `val res0: String = tagen för givet` is not a string literal and nothing else reaches it.)
     // lect-w11-context:181, the one prose item in that lecture still rendering Swedish in the compendium.
     // Its cache row (translate-cache.tsv, "Oföränderliga__C0__ samlingar är ofta kovarianta...") is an
     // IDENTITY row, sv == en, so it is a cache HIT and renders Swedish with or without a backend, and neither
@@ -2050,4 +2041,180 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+
+    // ── chapter 11 (w11), lines the Swedish gauge missed or the model garbled ──────────────────────
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script;
+    // a code comment/string key is the trimmed text that Code.translate looks up.
+    // lect-w11-context:12, printed "within parentheses"
+    """Typparametrar skrivs inom hakparenteser, exempelvis:"""
+      -> ("""Type parameters are written within square brackets, for example:"""),
+    // lect-w11-context:45, printed "Exactype"; brace-unbalanced like the key (the unit starts inside \Emph{)
+    """Egentyp}  begränsar hur du kan mixa in en trait."""
+      -> ("""Self type} limits how you can mix in a trait."""),
+    // lect-w11-context:46-54, printed "a random name ... and a method" (raket = the arrow); the unit carries the Code block
+    """Ge ett godtyckligt namn följt av en typanotering och en raket i klasskroppen:""" + "\n" + """  \begin{Code}""" + "\n" + """  trait MinTrait:""" + "\n" + """    self: ÄrDennaTyp =>""" + "\n" + """""" + "\n" + """    // Kod här kan utgå från att denna instans är av typen ÄrDennaTyp """ + "\n" + """    // namnet, här self, är valfritt, men self är vanligaste valet  """ + "\n" + """  \end{Code}""" + "\n" + """  Kompilatorn kontrollerar att inmixing sker med \code{ÄrDennaTyp}."""
+      -> ("""Give an arbitrary name followed by a type annotation and an arrow in the class body:""" + "\n" + """  \begin{Code}""" + "\n" + """  trait MyTrait:""" + "\n" + """    self: IsThisType =>""" + "\n" + """""" + "\n" + """    // Code here can assume that this instance is of type IsThisType""" + "\n" + """    // the name, here self, is optional, but self is the most common choice""" + "\n" + """  \end{Code}""" + "\n" + """  The compiler checks that the mixin happens with \code{IsThisType}."""),
+    // lect-w11-context:142-151, printed "The buffer above" (buren = the cage); the unit carries the REPL block
+    """Buren ovan är \Emph{invariant} (oflexibel i sin typparameter).""" + "\n" + """\begin{REPLsmall}[numbers=none]""" + "\n" + """-- Error:""" + "\n" + """1 |val djurbur: Bur[Djur] = Bur[Katt](Katt())""" + "\n" + """  |                   ^^^^^^^^^^^^^^^^^""" + "\n" + """  |                   Found:    Bur[Katt]""" + "\n" + """  |                   Required: Bur[Djur]""" + "\n" + """\end{REPLsmall}""" + "\n" + """\pause""" + "\n" + """Varför fungerar detta??"""
+      -> ("""The cage above is \Emph{invariant} (inflexible in its type parameter).""" + "\n" + """\begin{REPLsmall}[numbers=none]""" + "\n" + """-- Error:""" + "\n" + """1 |val animalCage: Cage[Animal] = Cage[Cat](Cat())""" + "\n" + """  |                   ^^^^^^^^^^^^^^^^^""" + "\n" + """  |                   Found:    Cage[Cat]""" + "\n" + """  |                   Required: Cage[Animal]""" + "\n" + """\end{REPLsmall}""" + "\n" + """\pause""" + "\n" + """Why does this work??"""),
+    // lect-w11-context:164, printed "on the same terms"
+    """om} \code{ T <: U } \textbf{så} \code{ F[T] <: F[U] }~(subtypsflexibel ''på samma håll'')"""
+      -> ("""if} \code{ T <: U } \textbf{then} \code{ F[T] <: F[U] }~(subtype-flexible ''in the same direction'')"""),
+    // lect-w11-context:217, printed "For a covariant type constructor"
+    """För en \Emph{kontravariant} typkonstruktor \code{F} gäller att:"""
+      -> ("""For a \Emph{contravariant} type constructor \code{F} it holds that:"""),
+    // lect-w11-context:218, printed "(subtypsflexibel 'on the wrong track')"
+    """om} \code{ T <: U } \textbf{så} \code{ F[U] <: F[T] }~(subtypsflexibel ''på fel håll'')"""
+      -> ("""if} \code{ T <: U } \textbf{then} \code{ F[U] <: F[T] }~(subtype-flexible ''in the opposite direction'')"""),
+    // lect-w11-context:266, printed "an lower bound"
+    """Här måste typen tillåtas variera ''uppåt'' med hjälp av en \Emph{undre gräns}:"""
+      -> ("""Here the type must be allowed to vary ''upwards'' with the help of a \Emph{lower bound}:"""),
+    // lect-w11-context:281, printed "can be covariant, e.g. class Vet[-T]"
+    """En typkonstruktor av \code{T}, som har metoder som är \Alert{konsumenter} av \code{T}, kan vara \Emph{kontravariant}, t.ex."""
+      -> ("""A type constructor of \code{T} that has methods that are \Alert{consumers} of \code{T} can be \Emph{contravariant}, e.g."""),
+    // lect-w11-context:282
+    """Den kan också vara \Emph{kovariant} om konsumerande metoder \Alert{vidgar} inparametertypen till \code{B} där"""
+      -> ("""It can also be \Emph{covariant} if consuming methods \Alert{widen} the input parameter type to \code{B} where"""),
+    // lect-w11-context:294, printed "Mutable can only be invariant"; brace-unbalanced like the key
+    """Förändringsbara} kan bara vara \Emph{invarianta}, annars vore det \Alert{kaos}!"""
+      -> ("""Mutable classes} can only be \Emph{invariant}, otherwise there would be \Alert{chaos}!"""),
+    // lect-w11-context:312, printed "Invariance classes"; brace-unbalanced like the key
+    """Invarianta} klasser har oflexibel typparameter, vilket begränsar användningen."""
+      -> ("""Invariant} classes have an inflexible type parameter, which limits their use."""),
+    // lect-w11-context:356, printed "Note that if even is CanBePeeled not then extends so yet"
+    """Notera att \emph{även} om \code{KanSkalas} \emph{inte} gör \code{extends} så är \emph{ändå} \code{vikt} tillgänglig i dess kropp, eftersom vi med egentypen kräver att \code{KanSkalas} är en \code{Grönsak}."""
+      -> ("""Note that \emph{even} though \code{CanBePeeled} does \emph{not} use \code{extends}, \code{weight} is \emph{still} available in its body, since the self type requires that \code{CanBePeeled} is a \code{Vegetable}."""),
+    // lect-w11-context:372
+    """Arv tillåter \Alert{inte} ömsesidiga (cykliska) beroenden..."""
+      -> ("""Inheritance does \Alert{not} allow mutual (cyclic) dependencies..."""),
+    // lect-w11-context:383, printed "while primitive types"
+    """...medan egentyper \emph{kan} vara \Emph{ömsesidigt beroende}:"""
+      -> ("""...while self types \emph{can} be \Emph{mutually dependent}:"""),
+    // lect-w11-context:491, printed What's "bra"?
+    """Vadå ''bra''?"""
+      -> ("""What does ''good'' mean?"""),
+    // lect-w11-context:544, printed "Context, therefore the context,"; brace-unbalanced like the key
+    """Kontexten}, alltså sammanhanget, styr vilka namn som syns var."""
+      -> ("""Context}, that is, the setting you are in, decides which names are visible where."""),
+    // lect-w11-context:607, printed "detach declare the function from with the given value"
+    """Kan vi ta detta ett steg till och \Alert{frikoppla} deklarationen av funktionen \Emph{från} det givna värdet, och ge detta på annan plats baserat på typen?"""
+      -> ("""Can we take this one step further and \Alert{decouple} the declaration of the function \Emph{from} the given value, and provide that value elsewhere, based on its type?"""),
+    // lect-w11-context:609, printed "the key words given respectively. using"; \code{using} follows the unit
+    """I Scala 3 görs detta med \Emph{givna} värden och \Emph{kontextparametrar}, som skapas med nyckelorden \code{given} respektive"""
+      -> ("""In Scala 3 this is done with \Emph{given} values and \Emph{context parameters}, which are created with the keywords \code{given} and"""),
+    // lect-w11-context:659, printed "not genuine"
+    """Funktionen \code{f} är ej äkta!"""
+      -> ("""The function \code{f} is not pure!"""),
+    // lect-w11-context:660; brace-unbalanced like the key
+    """Buggrisk}!"""
+      -> ("""Bug risk}!"""),
+    // lect-w11-context:752 and w11-context-exercise:304 (same key); left Swedish (compendium-todo)
+    """Explicita} argument till kontextparametrar märkta med"""
+      -> ("""Explicit} arguments to context parameters marked with"""),
+    // lect-w11-context:759, printed "Calling functions with given values"
+    """Framkallning av givna värden har flera namn på engelska:"""
+      -> ("""Summoning given values goes by several names in English:"""),
+    // lect-w11-context:840 slide title, printed "Context boundary"
+    """Kontextgräns"""
+      -> ("""Context bound"""),
+    // lect-w11-context:978, printed "Remaining moments"
+    """Återstående moment:"""
+      -> ("""What remains:"""),
+    // lect-w11-context:18, comment, printed "A and B bound then swap lacks []"
+    """A och B bundna då swap saknar []"""
+      -> ("""A and B are bound, since swap has no []"""),
+    // lect-w11-context:225, comment (no å/ä/ö; Hans's wording)
+    """kontravariant med -"""
+      -> ("""contravariant with -"""),
+    // lect-w11-context:256, comment (no å/ä/ö)
+    """fel!"""
+      -> ("""error!"""),
+    // lect-w11-context:303, comment, printed "change place"
+    """ändra på plats"""
+      -> ("""change in place"""),
+    // w11-context-exercise:35, printed "an given"
+    """Skapa även en \code{given}-deklaration som erbjuder det givna heltalsvärdet noll:"""
+      -> ("""Also create a \code{given} declaration that offers the given integer value zero:"""),
+    // w11-context-exercise:104 (solution), printed "in a own parameter list"
+    """Det givna värdet \code{0} binds till motsvarande kontextparameter, som ska vara deklarerad i en egen parameterlista som börjar med \code{using}."""
+      -> ("""The given value \code{0} is bound to the corresponding context parameter, which must be declared in its own parameter list starting with \code{using}."""),
+    // w11-context-exercise:207, printed "instantiate a given value"
+    """Vad händer om du försöker framkalla ett givet värde för en typ som inte har något sådant?"""
+      -> ("""What happens if you try to summon a given value for a type that has none?"""),
+    // w11-context-exercise:250 (solution), printed "at each an individual call"
+    """Här sker ingen tillståndsförändring och default-användning är enkel, men det går inte enkelt att göra avsteg från default som  gäller i en lokal kontext; vid \emph{varje} enskilt anrop behöver du explicit ange alla de argument som inte ska vara default, så som visas på rad 4 ovan."""
+      -> ("""Here there is no state change and default usage is simple, but it is not easy to deviate from the default within a local context; at \emph{every} single call you need to explicitly specify all the arguments that should not be default, as shown on line 4 above."""),
+    // w11-context-exercise:250-257 (solution); the unit carries the REPL block, whose output said "Godmorgon världen!"
+    """Om alla argument ska följa default, så gäller det att inte glömma anropa med tomt parentespar: \code{greetMsg()}. (Vad händer annars?)""" + "\n" + """\begin{REPL}""" + "\n" + """scala> testDefaultArgs(); testDefaultArgs(false); testDefaultArgs()""" + "\n" + """Hello World!""" + "\n" + """Godmorgon världen!""" + "\n" + """Hello World!""" + "\n" + """\end{REPL}""" + "\n" + """Med kontextparametrar är flexibiliteten större; \code{using}-parametrar låter användaren själv styra vad som gäller i olika sammanhang och själva anropet blir enkelt oavsett om det är default-värdet eller andra, i den lokala kontexten, givna värden som önskas."""
+      -> ("""If all arguments should follow the default, remember to call with an empty pair of parentheses: \code{greetMsg()}. (What happens otherwise?)""" + "\n" + """\begin{REPL}""" + "\n" + """scala> testDefaultArgs(); testDefaultArgs(false); testDefaultArgs()""" + "\n" + """Hello World!""" + "\n" + """Good morning world!""" + "\n" + """Hello World!""" + "\n" + """\end{REPL}""" + "\n" + """With context parameters, flexibility is greater; \code{using} parameters let the user control what applies in different contexts, and the call itself stays simple whether the default value or other values, given in the local context, are wanted."""),
+    // w11-context-exercise:257 (solution), left Swedish
+    """Ändring av default har bara lokal påverkan, men den har påverkan på godtyckligt många anrop i den lokala kontexten --  argument som skiljer sig kan alltså vara givna en gång utan att behöva upprepas vid varje anrop."""
+      -> ("""Changing the default only has a local effect, but it affects arbitrarily many calls in the local context -- so arguments that differ can be given once, without being repeated at every call."""),
+    // w11-context-exercise:257 (solution), printed "instantiate given values"
+    """Vid anrop där man vill låta kompilatorn framkallar givna värden för kontextparametern ska inga parenteser användas, och anropen bli därmed korta och enkla."""
+      -> ("""When calling where you want the compiler to summon given values for the context parameter, no parentheses should be used, so the calls become short and simple."""),
+    // w11-context-exercise:322-337 (solution), left Swedish; the unit carries the REPL block
+    """Det får \emph{inte} vara tvetydigt vilket givet värde som ska framkallas:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> def tvetydigt =""" + "\n" + """     |   given a: Int = 42""" + "\n" + """     |   given b: Int = 43""" + "\n" + """     |   summon[Int]""" + "\n" + """     | """ + "\n" + """-- Error: ------------------------------------------------------------------""" + "\n" + """4 |  summon[Int]""" + "\n" + """  |             ^""" + "\n" + """  |ambiguous given instances: both given instance b and given instance a """ + "\n" + """  |match type Int of parameter x of method summon in object Predef""" + "\n" + """1 error found""" + "\n" + """""" + "\n" + """\end{REPL}""" + "\n" + """Läs mer om kontexuella abstraktioner här:"""
+      -> ("""It must \emph{not} be ambiguous which given value is to be summoned:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> def ambiguous =""" + "\n" + """     |   given a: Int = 42""" + "\n" + """     |   given b: Int = 43""" + "\n" + """     |   summon[Int]""" + "\n" + """     | """ + "\n" + """-- Error: ------------------------------------------------------------------""" + "\n" + """4 |  summon[Int]""" + "\n" + """  |             ^""" + "\n" + """  |ambiguous given instances: both given instance b and given instance a """ + "\n" + """  |match type Int of parameter x of method summon in object Predef""" + "\n" + """1 error found""" + "\n" + """""" + "\n" + """\end{REPL}""" + "\n" + """Read more about contextual abstractions here:"""),
+    // w11-context-exercise:388 task title, printed "Variants and type boundaries"
+    """Varians och typgränser."""
+      -> ("""Variance and type bounds."""),
+    // w11-context-exercise:392, printed "are born in a normal birth healthy"
+    """Koden nedan är en modell av husdjur med följande innebörd: Husdjur kan vara friska eller sjuka och föds i normalfallet friska."""
+      -> ("""The code below models pets as follows: pets can be healthy or sick, and are normally born healthy."""),
+    // w11-context-exercise:401, printed "statement not causes"
+    """Förändra koden nedan så att efterföljande REPL-sats \emph{inte} ger kompileringsfel?"""
+      -> ("""Change the code below so that the subsequent REPL statement does \emph{not} give a compile error."""),
+    // w11-context-exercise:419, printed "Guideline:"; brace-unbalanced like the key
+    """Ledtråd:} I Scalas standardbibliotek så är ärver \code{Set[T]} funktionstypen \code{T => Boolean} som är deklarerad kontravariant i sin inparameter."""
+      -> ("""Hint:} In Scala's standard library, \code{Set[T]} inherits the function type \code{T => Boolean}, which is declared contravariant in its input parameter."""),
+    // w11-context-exercise:428, printed "Before a type boundary" (inför = introduce)
+    """Inför en typgräns i veterinärens typparametern som åtgärdar felet."""
+      -> ("""Introduce a type bound in the vet's type parameter that fixes the error."""),
+    // w11-context-exercise:430, printed "veterinarians" for kattveterinärer, which loses the point of the task
+    """Skriv valfri kod som visar 1) att kompilatorn tillåter kattveterinärer att behandla katter men 2) förhindrar att kattveterinärer får behandla godtyckliga husdjur och att 3) en veterinär som har komptens att behandla godtyckliga husdjur kan behandla både katter och hundar. Förklara varför kompilatorn tillåter/förhindrar detta."""
+      -> ("""Write any code that shows 1) that the compiler allows cat vets to treat cats, but 2) prevents cat vets from treating arbitrary pets, and that 3) a vet with the expertise to treat arbitrary pets can treat both cats and dogs. Explain why the compiler allows/prevents this."""),
+    // w11-context-exercise:437 (solution), printed "Make the drawer flexible"
+    """Gör lådan flexibel i sin typparameter med ett \code{+} före typparametern enligt nedan."""
+      -> ("""Make the box flexible in its type parameter with a \code{+} before the type parameter, as below."""),
+    // w11-context-exercise:603-607, printed "the specific type parameter"; the unit carries the Code block
+    """Detta kan göras med nedan funktion där den speciella typparametern \code{[T:Ordering]} betyder att \code{isSorted} är definierad för alla samlingar där typen \code{T} har en given ordning \code{Ordering[T]}. Speciellt gäller detta för alla grundtyperna \code{Int}, \code{Double}, \code{String}, etc., som alla har specifika implementationer av typklassen \code{Ordering}.""" + "\n" + """\begin{Code}""" + "\n" + """def isSorted[T:Ordering](xs: Seq[T]): Boolean = xs == xs.sorted""" + "\n" + """\end{Code}""" + "\n" + """Testa metoden ovan i REPL enligt nedan."""
+      -> ("""This can be done with the function below, where the special type parameter \code{[T:Ordering]} means that \code{isSorted} is defined for all collections where the type \code{T} has a given ordering \code{Ordering[T]}. In particular, this applies to all the basic types \code{Int}, \code{Double}, \code{String}, etc., which all have specific implementations of the type class \code{Ordering}.""" + "\n" + """\begin{Code}""" + "\n" + """def isSorted[T:Ordering](xs: Seq[T]): Boolean = xs == xs.sorted""" + "\n" + """\end{Code}""" + "\n" + """Test the method above in the REPL as below."""),
+    // w11-context-exercise:620, printed "the context limit"
+    """I stället för att använda \code{[T:Ordering]} kan vi själva lägga till en kontextparameter som motsvarar kontextgränsen."""
+      -> ("""Instead of using \code{[T:Ordering]}, we can add a context parameter ourselves that corresponds to the context bound."""),
+    // w11-context-exercise:627, printed "(for. less than or equal)"; the unit ends at the abbreviation
+    """Objekt av typen \code{Ordering} har jämförelsemetoder som t.ex. \code{lteq} (förk."""
+      -> ("""Objects of type \code{Ordering} have comparison methods such as \code{lteq} (short for"""),
+    // w11-context-exercise:627, printed "and gt (continued) greater than"; brace-unbalanced like the key
+    """less than or equal}) och \code{gt} (förk."""
+      -> ("""less than or equal}) and \code{gt} (short for"""),
+    // w11-context-exercise:627, the sentence's last unit: an IDENTITY entry on purpose. Without it the
+    // English dropped the closing parenthesis, `(short for \emph{greater than}.`
+    """greater than})."""
+      -> ("""greater than})."""),
+    // w11-context-exercise:630, printed "in exercise 8"
+    """Kontrollera även enligt nedan att det fortfarande blir problem för egendefinierade klasser, t.ex. \code{Person}  (detta ska vi råda bot på i uppgift \ref{task:custom-ordering})."""
+      -> ("""Also check, as below, that there are still problems for user-defined classes, e.g. \code{Person} (we will fix this in task \ref{task:custom-ordering})."""),
+    // w11-context-exercise:829-831 (solution), printed "See exercise 7e"
+    """Precis som kompilatorn säger är \code{<} inte en metod definierad för \code{Team}.""" + "\n" + """Däremot, efter \code{import Team.highestRankFirst.given} importeras även de implicita konverteringar som finns definierade för \code{highestRankFirst: Ordering[Team]} (eftersom det är ett objekt av typen \code{Ordering}).""" + "\n" + """Därmed fungerar \code{<}. Se uppgift 7e för mer bakgrund."""
+      -> ("""As the compiler says, \code{<} is not a method defined for \code{Team}. However, after \code{import Team.highestRankFirst.given}, the implicit conversions defined for \code{highestRankFirst: Ordering[Team]} are imported too (because it is an object of type \code{Ordering}). Therefore, \code{<} works. See task 7e for more background."""),
+    // w11-context-exercise:845, left Swedish (Hans's wording, with the source's \emph{en} kept as \emph{one})
+    """Om det finns \emph{en} väldefinierad, specifik ordning som man vill ska gälla för sina case-klass-instanser kan man göra den ordnad genom att låta case-klassen mixa in traiten \code{Ordered} och implementera den abstrakta metoden \code{compare}. (Detta illustrerar användning av subtypspolymorfism (d.v.s arv) i stället för ad hoc polymorfism med typklasser.)"""
+      -> ("""If there is \emph{one} well-defined, specific ordering that one wishes to apply to instances of a case class, one can make it ordered by having the case class mix in the \code{Ordered} trait and implement the abstract \code{compare} method. (This illustrates the use of subtype polymorphism---i.e., inheritance---rather than ad hoc polymorphism via type classes.)"""),
+    // w11-context-exercise:863, printed "well-organized"
+    """Testa att  din case-klass nu uppfyller det som krävs för att vara ordnad."""
+      -> ("""Test that your case class now meets the requirements for being ordered."""),
+    // w11-context-exercise:224, 248, string (no å/ä/ö); "världen" already renders "world" via the code cache
+    """Godmorgon"""
+      -> ("""Good morning"""),
+    // w11-context-exercise:739, comment (no å/ä/ö)
+    """explicit ordning"""
+      -> ("""explicit ordering"""),
+    // w11-context-exercise:614, string (no å/ä/ö); invented surname, the partner of Finkodare -> Finecoder (Hans's call)
+    """Fulhackare"""
+      -> ("""Fullhacker"""),
+    // w11-context-exercise:637, string (no å/ä/ö); same, Hans's call
+    """Fulhack"""
+      -> ("""Fullhack"""),
   )

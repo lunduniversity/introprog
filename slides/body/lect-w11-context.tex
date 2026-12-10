@@ -680,12 +680,21 @@ scala> EnNamnrymd.framkalla
   | import EnNamnrymd.enGivenSträng
 \end{REPLsmall}
 Du kan importera givna värden med speciell syntax där typen anges istället för namnet:
+\ifswedish
 \begin{REPLsmall}
 scala> import EnNamnrymd.given String    // speciell import-syntax baserat på typ
 
 scala> EnNamnrymd.framkalla
 val res0: String = ett givet värde i EnNamnrymd
 \end{REPLsmall}
+\else
+\begin{REPLsmall}
+scala> import ANamespace.given String    // special import syntax based on type
+
+scala> ANamespace.elicit
+val res0: String = a given value in ANamespace
+\end{REPLsmall}
+\fi
 \end{Slide}
 
 \begin{Slide}{Framkalla värde med \texttt{summon}}\SlideFontSmall
@@ -701,6 +710,7 @@ object EnAnnanNamnrymd:
 \ifkompendium\else
 \vspace{-0.8em}
 \fi
+\ifswedish
 \begin{REPLsmall}
 scala> summon[String]
 -- Error:
@@ -715,6 +725,22 @@ scala> import EnAnnanNamnrymd.given    //importerar alla givna värden i EnAnnan
 scala> summon[String]
 val res0: String = tagen för givet
 \end{REPLsmall}
+\else
+\begin{REPLsmall}
+scala> summon[String]
+-- Error:
+1 |summon[String]
+  |              ^
+  | no implicit argument of type String was found for parameter x of 
+  | method summon in object Predef. The following import might fix the problem:
+  | import AnotherNamespace.given_String
+
+scala> import AnotherNamespace.given    //imports all given values from AnotherNamespace
+
+scala> summon[String]
+val res0: String = taken for granted
+\end{REPLsmall}
+\fi
 \end{Slide}
 
 \begin{Slide}{Prioritetsordning vid framkallning av givna värden}\SlideFontSmall
