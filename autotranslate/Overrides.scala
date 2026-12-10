@@ -931,7 +931,7 @@ Compile and run the program repeatedly with different input until all branches i
     """Skapa med hjälp av en editor igen en funktion \code{def parafärg(f: Färg): Färg}, nästintill likadan som den som vi skapade i deluppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. Funktionen ska återigen utnyttja match-uttryck för att returnera paralellfärgen till argumentet som ges.""" ->
       """Using an editor again, create a function \code{def parafärg(f: Färg): Färg}, almost identical to the one we created in subtask \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. The function should again use a match expression to return the parallel suit of the given argument.""",
     """Tredje grenen matchar \code{Vector("på", "dej")} där första värdet binds inte till någon variabel eftersom understreck finns på motsvarande plats, medan andra värdet binds till \code{b}.""" ->
-      """The third branch matches \code{Vector("på", "dej")} where the first value is not bound to any variable because an underscore is in the corresponding place, while the second value is bound to \code{b}.""",
+      """The third branch matches \code{Vector("to", "you")} where the first value is not bound to any variable because an underscore is in the corresponding place, while the second value is bound to \code{b}.""",
 
     // ── w01-intro-exercise: remaining clean prose ──
     """Skriver först ut hej med det innersta anropet och sen \code{()} med det yttre anropet""" ->
