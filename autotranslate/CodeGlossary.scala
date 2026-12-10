@@ -951,7 +951,11 @@ object CodeGlossary:
     // ONLY `stormvind`. Measured with renderCodeIds and a marker value: in this file `av`, `en`
     // and `Fångad` have ZERO code-region occurrences -- the printed line is a literal that
     // codeStr handles, and this demo shows no echo -- so entries for them would match nothing.
-    "w06-patterns-exercise" -> Map("stormvind" -> "lovestorm"),
+    "w06-patterns-exercise" -> Map("stormvind" -> "lovestorm",
+      // the solution output of the Vector match task: `jeh` and `jed` are "hej" and "dej" reversed.
+      // The literals become hi/to/you (perFileCodeStr below), so the output is "ih" and "uoy".
+      // Measured with renderCodeIds and a marker: jeh/jed occur only on those two output lines.
+      "jeh" -> "ih", "jed" -> "uoy"),
     // ONE entry per file: a Map literal keeps the LAST duplicate key and silently drops the rest, so a
     // second `"w01-intro-exercise" -> Map(...)` elsewhere in this map would delete everything here.
     //
@@ -1202,6 +1206,10 @@ object CodeGlossary:
     // No echoes to pair with: these REPL blocks show input lines only, since the task asks the
     // reader to explain what each line does rather than showing its output.
     "w06-patterns-exercise" -> Map(
+      // the Vector match task: `Vector(Vector("hej"),Vector("på", "dej"),...)` rendered as
+      // `("hi"),("on", "dej")`, half English. hi/to/you as in w09-setmap-lab; the reversed
+      // outputs follow via perFileId (jeh -> ih, jed -> uoy).
+      "på" -> "to", "dej" -> "you",
       // the inline mention `\code{val x = "urka"}` in Task 6's solution, which sits OUTSIDE the
       // unit the override covers and must follow the demo's English value. The Swedish REPL block
       // keeps "urka": it is inside \ifswedish, and clamped regions are skipped entirely.
@@ -1240,6 +1248,21 @@ object CodeGlossary:
       // one has to track the source by hand until that gap is closed.
       "vattnig" -> "watery",
     ),
+    // The Oddput quiz in w09-setmap-lab: `Set("hej", "på", "dej").map(_.length).sum`. The English
+    // edition printed `Set("hi", "on", "dej")`: the global codeStr renders `hej` and a code-cache row
+    // renders `på`, but nothing reached `dej`. The quiz only works if two of the words have the same
+    // length, so that the Set collapses their lengths and the sum comes out wrong (5, not 7). hi/to/you
+    // keeps that: 2, 2, 3. Scoped to string literals only. An id entry would also rename the bare `på`
+    // in the Treasure Island frequency report of the same lab, which is data from the Swedish text.
+    // The FreqMapBuilder REPL with the same three words is clamped in the .tex instead, because its
+    // output echoes the words as bare tokens.
+    "w09-setmap-lab" -> Map("på" -> "to", "dej" -> "you"),
+    // The same half-translated `"hej" + " på " + "dej"` concatenation (rendered `"hi" + " på " + "dej"`)
+    // on two w01 slides, and the Java for-each slide's `{"hej", "på", "dej"}` (rendered
+    // `{"hi", "on", "dej"}`). No output echoes the words, so string entries suffice. Measured with
+    // renderCodeIds and a marker: these are the only code-region literals `på`/` på `/`dej` in each file.
+    "lect-w01-intro" -> Map(" på " -> " to ", "dej" -> "you"),
+    "lect-wjava-body" -> Map("på" -> "to", "dej" -> "you"),
   )
   /** Per-file whole-literal string map for a mirror-relative path (empty = just the global codeStr). */
   def codeStrFor(relPath: String): Map[String, String] =

@@ -483,6 +483,7 @@ Ett strängpredikat \code{p: String => Boolean} är en funktion som tar en strä
 När element som uppfyller predikatet saknas måste man bestämma vad som ska hända. Kravet på din implementation i detta fall ges av dokumentationskommentaren ovan.
 
 Din funktion ska fungera enligt nedan:
+\ifswedish
 \begin{REPL}
 scala> val xs = Vector("hej", "på", "dej")
 val xs: Vector[String] = Vector(hej, på, dej)
@@ -499,6 +500,24 @@ val res2: Int = -1
 scala> indexOf(Vector("q"), _.length == 1)
 val res3: Int = 0
 \end{REPL}
+\else
+\begin{REPL}
+scala> val xs = Vector("hi", "to", "you")
+val xs: Vector[String] = Vector(hi, to, you)
+
+scala> indexOf(xs, _.contains('t'))
+val res0: Int = 1
+
+scala> indexOf(xs, _.contains('q'))
+val res1: Int = -1
+
+scala> indexOf(Vector(), _.contains('q'))
+val res2: Int = -1
+
+scala> indexOf(Vector("q"), _.length == 1)
+val res3: Int = 0
+\end{REPL}
+\fi
 
 \SOLUTION
 
@@ -706,6 +725,7 @@ Prova denna syntax genom att ge en \code{xs} av typen \code{Vector[String]} som 
 
 \SubtaskSolved
 
+\ifswedish
 \begin{REPL}
 scala> def stringSizes(xs: String*): Vector[Int] = xs.map(_.size).toVector
 def stringSizes(xs: String*): Vector[Int]
@@ -719,11 +739,27 @@ val res1: Vector[Int] = Vector(3, 2, 3, 0)
 scala> stringSizes()
 val res2: Vector[Int] = Vector()
 \end{REPL}
+\else
+\begin{REPL}
+scala> def stringSizes(xs: String*): Vector[Int] = xs.map(_.size).toVector
+def stringSizes(xs: String*): Vector[Int]
+
+scala> stringSizes("hi")
+val res0: Vector[Int] = Vector(2)
+
+scala> stringSizes("hi", "to", "you", "")
+val res1: Vector[Int] = Vector(2, 2, 3, 0)
+
+scala> stringSizes()
+val res2: Vector[Int] = Vector()
+\end{REPL}
+\fi
 
 \noindent Anrop med tom argumentlista ger en tom heltalssekvens.
 
 \SubtaskSolved
 
+\ifswedish
 \begin{REPL}
 scala> val xs = Vector("hej","på","dej", "")
 val xs: Vector[String] = Vector(hej, på, dej, "")
@@ -734,6 +770,18 @@ val res0: Vector[Int] = Vector(3, 2, 3, 0)
 scala> stringSizes(Vector(): _*)
 val res1: Vector[Int] = Vector()
 \end{REPL}
+\else
+\begin{REPL}
+scala> val xs = Vector("hi","to","you", "")
+val xs: Vector[String] = Vector(hi, to, you, "")
+
+scala> stringSizes(xs: _*)
+val res0: Vector[Int] = Vector(2, 2, 3, 0)
+
+scala> stringSizes(Vector(): _*)
+val res1: Vector[Int] = Vector()
+\end{REPL}
+\fi
 Ja, det funkar fint med tom sekvens.
 
 \QUESTEND
