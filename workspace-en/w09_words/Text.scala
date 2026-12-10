@@ -1,7 +1,7 @@
 package nlp
 
 case class Text(source: String):
-  lazy val words: Vector[String] = ???  // dela upp source i ord
+  lazy val words: Vector[String] = ???  // split source into words
 
   lazy val distinct: Vector[String] = words.distinct
 

@@ -1062,6 +1062,11 @@ object CodeGlossary:
     "lect-w09-collections" -> Map("hej" -> "hi"),
     "w07-sequences-exercise" -> Map("hej" -> "hi"),
     "w09-setmap-lab" -> Map("hej" -> "hi"),
+    // The w09 concept quiz (quiz/QuizData.scala:386) answers "mappning" with `\code|nyckel -> värde|`.
+    // Scoped to its two generated files: `nyckel` and `värde` are everyday Swedish words, and `värde`
+    // is a syntax-template placeholder elsewhere. The renamer only touches code regions, so the
+    // concept names "nyckel" and "nyckel-värde-tabell" in the same table stay with the prose pipeline.
+    "quiz-w09-concepts" -> Map("nyckel" -> "key", "värde" -> "value"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
     // has unclamped case class Hund/Katt and is deliberately left uniformly Swedish).

@@ -794,6 +794,41 @@ object Overrides:
     """Där används tecknet \texttt{\^{}} (den lilla \enquote{hatten} vid sidan om \commandchar{Enter}) för att betyda Ctrl-knappen.""" ->
       """There, the symbol \texttt{\^{}} (the small \enquote{hat} next to \commandchar{Enter}) is used to mean the Ctrl button.""",
 
+    // ── lect-w09-collections: iterators, mutable collections, sets, maps ──
+    // Keys may start with a closing brace: the opening \Emph{ is outside the unit.
+    """Normalt} behöver man \Alert{inte} använda \code{iterator}: det finns oftast färdiga metoder som gör det man vill, till exempel \code{foreach}, \code{map}, \code{sum}, \code{min} etc.""" ->
+      """Normally} you do \Alert{not} need to use \code{iterator}: there are usually ready-made methods that do what you want, for example \code{foreach}, \code{map}, \code{sum}, \code{min} etc.""",
+    """filtrerar genom att ta bort i befintlig samling""" ->
+      """filters by removing elements from the existing collection""",
+    """Skapa}:""" -> """Create}:""",
+    """Läsa}: avgöra medlemskap""" -> """Read}: determine membership""",
+    """Kallas även \href{https://sv.wikipedia.org/wiki/Hashtabell}{\Emph{hashtabell}} , \Emph{lexikon}  eller \Emph{mapp}  (det blir lätt sammanblandning med metoden \code{map}).""" ->
+      """Also called \href{https://en.wikipedia.org/wiki/Hash_table}{\Emph{hash table}}, \Emph{dictionary} or \Emph{map} (easily confused with the method \code{map}).""",
+
+    // ── lect-w09-dod-git: version control with Git ──
+    // The slide's `block` titles are not units; they are clamped in the .tex instead.
+    """Ger full kontroll över historik, branchning, och sammanslagning av ändringar (\emph{merging}).""" ->
+      """Gives full control over history, branching, and \emph{merging} of changes.""",
+    // `def` is a typo for `det` in the Swedish. The unit runs into the next item's "Testa:".
+    "Klona def officiella Git repot: \\code{git clone git@github.com:git/git.git}}\n" +
+    "    \\ti{Testa:" ->
+      ("Clone the official Git repo: \\code{git clone git@github.com:git/git.git}}\n" +
+       "    \\ti{Try:"),
+    """Staging Area}: En \enquote{kopia} av workspace där du förbereder ändringar inför nästa sparning.""" ->
+      """Staging Area}: A \enquote{copy} of the workspace where you prepare changes for the next save.""",
+    """En \emph{commit} är en \enquote{ögonblicksbild} (\emph{snapshot}) av projektet vid ett specifikt tillfälle.""" ->
+      """A \emph{commit} is a \emph{snapshot} of the project at a specific point in time.""",
+
+    // ── w09-setmap-exercise and w09-setmap-lab ──
+    """I Scala heter nyckelvärdetabeller \code{Map} med stort M och är praktiska att använda i många olika sammanhang.""" ->
+      """In Scala, key-value tables are called \code{Map}, with a capital M, and they are practical to use in many different contexts.""",
+    """Det går med metoder på formen \code{toXXX} lätt att omvandla mellan en \code{Map} och en sekvens av par av typen \code{XXX[(Nyckeltyp, Värdetyp)]}.""" ->
+      """With methods of the form \code{toXXX} it is easy to convert between a \code{Map} and a sequence of pairs of type \code{XXX[(KeyType, ValueType)]}.""",
+    // no å/ä/ö, so only this key reaches the comment (w09-setmap-exercise.tex:134)
+    "operatornotation med ->" -> "operator notation with ->",
+    """Hämta och läs given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/w09_words}{kursen github-plats}.""" ->
+      """Fetch and read the given code via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/w09_words}{the course's GitHub site}.""",
+
     // ── w10-inheritance-lab: snake-game group lab ──
     """Gör övning {\tt \ExeWeekNINE} i kapitel \ref{exe:W10}, speciellt uppgift \ref{exe:inheritance:labprep-pair}.""" ->
       """Do exercise {\tt \ExeWeekNINE} in chapter \ref{exe:W10}, especially task \ref{exe:inheritance:labprep-pair}.""",
