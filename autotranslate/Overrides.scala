@@ -1114,11 +1114,9 @@ Compile and run the program repeatedly with different input until all branches i
     """Linjärsökning med find.} Teknologen Oddput Clementina vill gå första bästa datavetenskapskurs som är på G2-nivå.""" ->
       """Linear search with find.} The technologist Oddput Clementina wants to take the first available computer science course at G2-level.""",
     "Fördjupning: Använda Java-samlingar i Scala med" -> "Deep dive: Using Java Collections in Scala with",
-    "Fördjupning: Användning av hjälpkonstruktor" -> "Deep dive: Usage of Helper Constructor",
     "Fördjupning: Detaljerade regler för override" -> "Deep dive: Detailed Rules for Override",
     "Fördjupning: En översikt av samlingarna i Scalas standardbibliotek:"
       -> "Deep dive: An Overview of Collections in Scala's Standard Library:",
-    "Fördjupning: Hjälpkonstruktorer i Scala (ovanliga)" -> "Deep dive: Helper Constructors in Scala (unusual)",
     "Fördjupning: Implementera"               -> "Deep dive: Implement",
     "Fördjupning: Kontrollerade undantag"     -> "Deep dive: Checked Exceptions",
     "Fördjupning: Recept i 8 steg för arvssäker" -> "Deep dive: 8-Step Recipe for Inheritance Safety",
@@ -1130,7 +1128,6 @@ Compile and run the program repeatedly with different input until all branches i
     "Fördjupning: Säkrare likhetstest i Scala 3" -> "Deep dive: Safer Equality Tests in Scala 3",
     "Fördjupning: metoden"                    -> "Deep dive: the method",
     "Fördjupning: groupMap, groupMapReduce"   -> "Deep dive: groupMap, groupMapReduce",
-    "Fördjupning: Äkta funktionsobjekt är av funktionstyp" -> "Deep dive: Pure functions are of functional type",
     // A heading whose code span sits mid-phrase is ONE unit carrying __Cn__ placeholders, which no
     // plain-Swedish key can address, so the split-unit keys above cannot reach it. This one CAN be
     // keyed because its span is leading; four siblings cannot and still read "Deep Dive":
@@ -1664,8 +1661,6 @@ The same applies between all primitive types and their wrapper classes:""",
     // the model translated around \Emph{} and left `smidigt` inside it in Swedish
     """En \code{copy}-metod med alla attribut som parametrar och instansens attributvärden som default-argument: det blir då \Emph{smidigt att skapa} \Alert{delvis förändrade kopior} där några attribut ändrats med namngivna argument och andra förblir som innan."""
       -> """A \code{copy} method with all attributes as parameters and the instance's attribute values as default arguments: it then becomes \Emph{convenient to create} \Alert{partially changed copies} where some attributes are changed with named arguments and the others stay as before.""",
-    // code comment: "syns inte utåt" came out as "does not syn outside", a Swedish verb stem left bare
-    """privat medlem syns inte utåt""" -> """private member is not visible from outside""",
 
     // w04-objects-lab 4.3.2: the SWEDISH source was missing a space -- `\texttt{.class}i underkataloger`
     // -- so BOTH editions printed ".classi". Fixed at the source, which changes the unit's text and
