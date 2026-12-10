@@ -750,7 +750,7 @@ object Overrides:
     """Om du tar bort indenteringen på den sista raden med utskrift-satsen så tolkar kompilatorn detta som att denna ligger \emph{utanför} main-funktionen och du får ett felmeddelande eftersom det inte är tillåtet att ha ensamma satser på toppnivå. (Det går dock bra att ha ensamma satser i ett skript med \code{.sc} i slutet av namnet på kodfilen. )""" ->
       """If you remove the indentation on the last line with the print statement, the compiler interprets this as it being \emph{outside} the main function, and you get an error message because lone statements at the top level are not allowed. (It is, however, fine to have lone statements in a script with \code{.sc} at the end of the source file's name. )""",
     """Bygg vidare på koden nedan och gör ett Sten-Sax-Påse-spel\footnote{\url{https://sv.wikipedia.org/wiki/Sten,_sax,_påse}}. Koden fungerar som den ska, förutom funktionen \code{winner} som fuskar till datorns fördel.""" ->
-      """Build on the code below and make a Rock-Paper-Scissors game\footnote{\url{https://sv.wikipedia.org/wiki/Sten,_sax,_påse}}. The code works as it should, except the function \code{winner} which cheats in the computer's favour.""",
+      """Build on the code below and make a Rock-Paper-Scissors game\footnote{\url{https://en.wikipedia.org/wiki/Rock_paper_scissors}}. The code works as it should, except the function \code{winner} which cheats in the computer's favour.""",
 
     // ── w01-intro-lab: clean prose (Kojo lab abstractions kvadrat/stapel/rutnät kept as code) ──
     // The next two entries exist because the key-name sweep invalidated their cache rows and the
@@ -2050,4 +2050,91 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+
+    // ── chapter 2 (w02), lines the Swedish gauge missed or the model garbled ──────────────────────
+    // lect-w02-codestruct:100-105, the collection list. Each item is `\texttt{...}` + a unit that
+    // starts with the comma, and the model dropped the comma and the article: the page read
+    // "immutable.Vectora sequence" and "scala.Arraya mutable sequence that not can change size".
+    """, sekvens med snabb access \Alert{överallt}."""
+      -> """, a sequence with fast access \Alert{everywhere}.""",
+    """, sekvens med snabb access \Alert{i början}."""
+      -> """, a sequence with fast access \Alert{at the beginning}.""",
+    """, \texttt{scala.collection.\Alert{mutable}.\Emph{Set}}, mängd med unika element; ej i sekvens men snabb innehållstest."""
+      -> """, \texttt{scala.collection.\Alert{mutable}.\Emph{Set}}, a set of unique elements; not a sequence, but fast membership test.""",
+    """, \texttt{scala.collection.\Alert{mutable}.\Emph{Map}}, mängd med par av nyckel \& tillhörande värde, snabb access via nyckel."""
+      -> """, \texttt{scala.collection.\Alert{mutable}.\Emph{Map}}, a set of pairs of a key \& its associated value, fast access via the key.""",
+    """, förändringsbar sekvens kan ändra storlek."""
+      -> """, a mutable sequence that can change size.""",
+    """, förändringsbar sekvens som \Alert{inte} kan ändra storlek."""
+      -> """, a mutable sequence that \Alert{cannot} change size.""",
+    // lect-w02-codestruct:116 and :254, both left Swedish
+    """elementen kan vara av \Alert{olika} typ"""
+      -> """the elements can be of \Alert{different} types""",
+    """I Scala kan man definiera \Alert{egna} kontrollstrukturer."""
+      -> """In Scala you can define your \Alert{own} control structures.""",
+    // lect-w02-codestruct:165, the comment on the indexing REPL; `platsnummer` itself is the
+    // inline placeholder renamed to `index` in CodeGlossary (perFileId).
+    "platsnummer räknas från noll"
+      -> "index counts from zero",
+    // lect-w02-codestruct:976-980, the abstraction mechanisms. The link TEXTS Klasser/Metoder/Paket
+    // are href arguments, not units, so they are clamped in the .tex; these are the predicates,
+    // which read "Klasser is 'building block' ... create objekt" (singular verb, Swedish link text).
+    """är ''byggblock'' med kod som används för att skapa \href{https://sv.wikipedia.org/wiki/Objektorienterad_programmering\#Objekt}{objekt}, innehållande delar som hör ihop."""
+      -> """are ''building blocks'' of code used to create \href{https://en.wikipedia.org/wiki/Object_\%28computer_science\%29}{objects}, containing parts that belong together.""",
+    """är funktioner som finns i klasser/objekt och används för att lösa specifika uppgifter."""
+      -> """are functions that live in classes/objects and are used to solve specific tasks.""",
+    """används för att skapa namnrymder och organisera maskinkod i en hierarkisk katalogstruktur."""
+      -> """are used to create namespaces and to organise machine code in a hierarchical directory structure.""",
+    // lect-w02-codestruct:1020. The Swedish lacks a verb after "och"; the English says what it means.
+    """Paket  skapar namnrymder och i en hierarkisk struktur."""
+      -> """Packages create namespaces in a hierarchical structure.""",
+    // lect-w02-codestruct:578-586. The REPL sits INSIDE this unit, so the model saw it and left its
+    // output Swedish ("Hej Scala!") under an input it had rendered "Hello Scala!". Code identifiers
+    // stay Swedish in the value: the per-file renamer turns `hej.scala` into `hi.scala` afterwards,
+    // as it already did. Key keeps the source's trailing spaces after `hej.scala` and `Hej Scala!`.
+    """Kompilera och kör i terminalen:""" + "\n" + """\begin{REPL}""" + "\n" +
+    """> scala run hej.scala """ + "\n" + """Compiling project (Scala 3.8.3, JVM (21))""" + "\n" +
+    """Compiled project (Scala 3.8.3, JVM (21))""" + "\n" + """Hej Scala! """ + "\n" + """\end{REPL}""" + "\n" +
+    """Samkör \Alert{alla} \code{.scala}-filer i \Emph{aktuell} katalog och \Alert{alla} underkataloger:"""
+      -> ("""Compile and run in the terminal:""" + "\n" + """\begin{REPL}""" + "\n" +
+          """> scala run hej.scala""" + "\n" + """Compiling project (Scala 3.8.3, JVM (21))""" + "\n" +
+          """Compiled project (Scala 3.8.3, JVM (21))""" + "\n" + """Hello Scala!""" + "\n" + """\end{REPL}""" + "\n" +
+          """Run \Alert{all} \code{.scala} files in the \Emph{current} directory and \Alert{all} its subdirectories:"""),
+    // lect-w02-codestruct:609-613, same shape: the Code block is inside the unit and its no-åäö
+    // comment `// notera * efter String` stayed Swedish (and gained 19 spaces of padding).
+    """Skriv och spara nedan kod i filen \texttt{helloargs2.scala}""" + "\n" + """\begin{Code}""" + "\n" +
+    """@main def hej(heltal: Int, resten: String*): Unit =  // notera * efter String""" + "\n" +
+    """  for i <- 0 until heltal do println(resten(i))""" + "\n" + """\end{Code}""" + "\n" +
+    """Kompilera och kör med programargument efter"""
+      -> ("""Write and save the code below in the file \texttt{helloargs2.scala}""" + "\n" + """\begin{Code}""" + "\n" +
+          """@main def hej(heltal: Int, resten: String*): Unit =  // note the * after String""" + "\n" +
+          """  for i <- 0 until heltal do println(resten(i))""" + "\n" + """\end{Code}""" + "\n" +
+          """Compile and run with program arguments after"""),
+    // w02-programs-exercise-goals:6 and w02-programs-exercise:15 and :178, all left Swedish
+    """Kunna indexera i en indexerbar samling, t.ex. Array och Vector."""
+      -> """Be able to index into an indexable collection, e.g. Array and Vector.""",
+    """Bekanta dig med VS Code, se appendix~\ref{appendix:compile}."""
+      -> """Get familiar with VS Code, see appendix~\ref{appendix:compile}.""",
+    """Ovan kod kan skrivas:"""
+      -> """The code above can be written:""",
+    // lect-w02-codestruct:66, the link text stayed Swedish: "A datastruktur is a structure ..."
+    """En \href{https://sv.wikipedia.org/wiki/Datastruktur}{datastruktur} är en struktur för organisering av data som..."""
+      -> """A \href{https://en.wikipedia.org/wiki/Data_structure}{data structure} is a structure for organising data that...""",
+    // lect-w02-codestruct:69, half translated: "kan referred to till som en Whole, och"
+    """kan \Emph{refereras} till som en \Alert{helhet}, och"""
+      -> """can be \Emph{referred} to as a \Alert{whole}, and""",
+    // w02-programs-exercise:535, the sumn subtask, left Swedish. `\code{sumn.scala}` and `\code{sumn}`
+    // are the file and method names the reader types, so they stay as they are.
+    """Skapa med hjälp av en editor filen \code{sumn.scala}. Implementera algoritmen SUM enligt den rättade pseudokoden och placera implementationen i en \code{@main}-annoterad metod med namnet \code{sumn}. Du kan skapa indata \code{n} till algoritmen med denna deklaration i början av din metod:"""
+      -> """Using an editor, create the file \code{sumn.scala}. Implement the algorithm SUM according to the corrected pseudocode and put the implementation in a \code{@main}-annotated method named \code{sumn}. You can create the input \code{n} to the algorithm with this declaration at the beginning of your method:""",
+    // w02-programs-lab-dod:28, :55, :58, :92 -- whole sentences the model returned untranslated
+    // inside otherwise English paragraphs.
+    """Svårighetsgraden är en uppskattning av hur svår varje uppgift är, på en skala från \diffinline{1} (enkel) till \diffinline{5} (mer komplicerad). Den påverkar inte om en uppgift är obligatorisk eller inte -- det framgår alltid av uppgiftsindelningen."""
+      -> """The difficulty level is an estimate of how hard each task is, on a scale from \diffinline{1} (simple) to \diffinline{5} (more complex). It does not decide whether a task is mandatory or not -- that is always stated in the task breakdown.""",
+    """Gör också uppgifterna i avsnittet \enquote{Förberedelser} \emph{innan} laborationen."""
+      -> """Also do the tasks in the section \enquote{Preparations} \emph{before} the lab session.""",
+    """De är begränsade i antal men erbjuder extremt snabb dataåtkomst -- upp till 100 gånger snabbare än arbetsminnet."""
+      -> """They are few in number but offer extremely fast data access -- up to 100 times faster than the working memory.""",
+    """För att skilja mellan när ett värde används direkt eller som en adress för att referera till ett annat värde, använder vi en asterisk (eller \enquote{stjärna}, \texttt{*}). Denna notation är inspirerad av programspråket C, där asterisk används för att hantera pekare."""
+      -> """To distinguish between a value used directly and a value used as an address that refers to another value, we use an asterisk (or \enquote{star}, \texttt{*}). This notation is inspired by the programming language C, where the asterisk is used to handle pointers.""",
   )
