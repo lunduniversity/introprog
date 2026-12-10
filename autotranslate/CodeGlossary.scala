@@ -199,6 +199,8 @@ object CodeGlossary:
     "nöff" -> "oink",
     "valdFärg" -> "selectedColor",
     "ngtnamn" -> "someName",
+    // the camel-case spelling of the same placeholder name, `given ngtNamn = 42` (w11-context-exercise:355)
+    "ngtNamn" -> "someName",
     "bortkastad" -> "discarded",
     "bortkastad2" -> "discarded2",
     "görDettaTvåGånger" -> "doThisTwice",
