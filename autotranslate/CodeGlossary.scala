@@ -811,7 +811,25 @@ object CodeGlossary:
     // rather than opening a second entry for the same file here.
     "w09-setmap-exercise" -> Map(
       "fem" -> "five", "gurkor" -> "cucumbers", "är" -> "are", "fler" -> "more",
-      "än" -> "than", "fyra" -> "four", "tomater" -> "tomatoes"),
+      "än" -> "than", "fyra" -> "four", "tomater" -> "tomatoes",
+      // The rest of this file's demos, approved by Hans 2026-12-10 as one family; their string
+      // literals are in Overrides.scala ("w09-setmap-exercise and the place names" block).
+      // `capitals`, not the global `capital`: task 6's solution declares `def capital(key: String)
+      // = huvudstad(indexOf(key))._2`, so the global rename made the function call itself.
+      "huvudstad" -> "capitals",
+      // task 5: the bare REPL echo `(Skåne,Lund)`, whose quoted input the code cache renders "Scania"
+      "härBorJag" -> "whereILive", "Skåne" -> "Scania",
+      "telnr" -> "phoneNumbers",
+      // task 4: `val hej = "hej hej hemskt mycket hej"`; the literal is an Override (3 unique words)
+      "hej" -> "hi",
+      // task 11b's prose `Source.fromFile(filnamn, teckenkodning)`
+      "filnamn" -> "fileName", "teckenkodning" -> "encoding",
+      // task 13: `def kasta(n: Int)` rolls dice
+      "kasta" -> "roll",
+      // task 14, the shopping list (`Grönsaker` -> `Vegetables` is already global)
+      "Avdelning" -> "Department", "avdelning" -> "department", "Matvara" -> "Grocery",
+      "vara" -> "item", "inköpslista" -> "shoppingList",
+      "Frukt" -> "Fruit", "Mejeri" -> "Dairy", "Kött" -> "Meat", "Spannmål" -> "Grain"),
     // Chapter 2.3's REPL transcripts, which print their own output in Swedish under English code.
     // Three tasks, one cause: a transcript's output is BARE text, neither comment nor literal, so
     // `Code.translate` copies it verbatim and only this map can reach it, one token at a time.

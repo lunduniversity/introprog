@@ -2050,4 +2050,53 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+
+    // ── w09-setmap-exercise and the place names it shares with lect-w06-option ──────────────────
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script;
+    // a code string key is the trimmed text that Code.translate looks up. The identifier half of
+    // these renames is the w09-setmap-exercise entry in CodeGlossary.perFileId.
+    // w09-setmap-exercise:207, printed "Skåne's capital city" while the code looks up "Scania"
+    """Testa din funktion i REPL genom att slå upp index för Skånes huvudstad i sekvensen \code{huvudstad} från föregående uppgift."""
+      -> ("""Test your function in the REPL by looking up the index of Scania's capital in the sequence \code{capitals} from the previous task."""),
+    // w09-setmap-exercise:315 (solution), printed "No key-value pairs are stored in any specific order", and linked the Swedish Wikipedia
+    """Nej nyckel-värde-paren lagras i någon speciell ordning som bestäms av en intern, smart lagringsprincip enligt en s.k. hashfunktion\footnote{\url{https://sv.wikipedia.org/wiki/Hashfunktion}}, för att åstadkomma snabba uppslagningar av värden från nycklar och vilket normalt inte sammanfaller med ordningen i den sekvens som de skapades ur."""
+      -> ("""No, the key-value pairs are stored in a particular order determined by an internal, smart storage principle based on a so-called hash function\footnote{\url{https://en.wikipedia.org/wiki/Hash_function}}, to achieve fast lookups of values from keys, and that order normally does not coincide with the order of the sequence they were created from."""),
+    // w09-setmap-exercise:568 task title, printed "Registration with groupBy" (task 9's title already reads "Counting")
+    """Registrering med \code{groupBy}."""
+      -> ("""Counting with \code{groupBy}."""),
+    // w09-setmap-exercise:572, printed "a real list trick" (listigt = clever)
+    """Vi ska nu utnyttja ett riktigt listigt trick för att via en enda kodrad implementera registrering med hjälp av samlingsmetoderna \code{groupBy} och \code{map}."""
+      -> ("""We will now use a really clever trick to implement counting in a single line of code with the collection methods \code{groupBy} and \code{map}."""),
+    // w09-setmap-exercise:599 (solution), printed "Fun fact:"; brace-unbalanced like the key
+    """Listigt trick:} Om man låter funktionen \code{f} vara enhetsfunktionen som avbildar varje element på sig själv, alltså \code{x => x}, så grupperas värdena i samma sekvens om de är lika."""
+      -> ("""Clever trick:} If you let the function \code{f} be the identity function that maps each element to itself, i.e. \code{x => x}, then the values are grouped in the same sequence if they are equal."""),
+    // w09-setmap-exercise:636 task title, printed "Iterate with a sweep over groupMap och groupMapReduce"
+    """Iterera i ett svep med \code{groupMap och groupMapReduce}."""
+      -> ("""Iterate in one sweep with \code{groupMap and groupMapReduce}."""),
+    // w09-setmap-exercise:640, printed "A student at Linköping University"
+    """En LTH-student har skapat följande inköpslista:"""
+      -> ("""A student at LTH has created the following shopping list:"""),
+    // w09-setmap-exercise:178, 237 and lect-w06-option:150, 179, strings (no å/ä/ö); task 11's are clamped, its data file is Swedish
+    """Sverige"""
+      -> ("""Sweden"""),
+    // w09-setmap-exercise:179 and lect-w06-option:155, 184, strings (no å/ä/ö)
+    """Danmark"""
+      -> ("""Denmark"""),
+    // w09-setmap-exercise:104, 115, string; was "hey hey really a lot hey", 4 unique words where the solution prints 3
+    """hej hej hemskt mycket hej"""
+      -> ("""hi hi very much hi"""),
+    // w09-setmap-exercise:650, string, printed "emergency fare"
+    """nötfärs"""
+      -> ("""minced beef"""),
+    // w09-setmap-exercise:654, string (no å/ä/ö)
+    """korv"""
+      -> ("""sausage"""),
+    // w09-setmap-exercise:656, string (no å/ä/ö)
+    """apelsin"""
+      -> ("""orange"""),
+    // ── w10-inheritance-exercise, solution to task 5 (typeset in appendix L.10) ──
+    // w10-inheritance-exercise:571, printed "It works not just as well with a trait"; the error
+    // messages on the lines around it are clamped (\texttt is outside every unit)
+    """Det går \emph{inte} lika bra med en \code{trait} i det speciella fallet \code{Akademiker}, eftersom en trait inte får skicka vidare parametrar till en supertyp."""
+      -> ("""It does \emph{not} work as well with a \code{trait} in the special case of \code{Academic}, because a trait may not pass parameters on to a supertype."""),
   )
