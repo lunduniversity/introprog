@@ -793,6 +793,32 @@ object Overrides:
     // now, so nothing here forces a translation of the key name any more.
     """Där används tecknet \texttt{\^{}} (den lilla \enquote{hatten} vid sidan om \commandchar{Enter}) för att betyda Ctrl-knappen.""" ->
       """There, the symbol \texttt{\^{}} (the small \enquote{hat} next to \commandchar{Enter}) is used to mean the Ctrl button.""",
+    // ── w09-setmap-lab-dod: the rest of the Git/SSH lab (the nano entry above is in the same file) ──
+    // `Retur` is the Swedish key name; the English edition says Enter.
+    """Om du råkat öppna texteditorn \code{vim} (t.ex. genom att göra en git commit utan att ha ställt in en annan editor) kan du stänga den genom att skriva \code{:q} (kolon följt av \code{q}) och sedan trycka \code{Retur}. Om du redan provat annat kan du ha kommit in i något av Vims olika lägen.""" ->
+      """If you have accidentally opened the text editor \code{vim} (e.g. by doing a git commit without having set another editor), you can close it by typing \code{:q} (colon followed by \code{q}) and then pressing \code{Enter}. If you have already tried other things, you may have entered one of Vim's various modes.""",
+    // two trailing spaces in the key are in the source (line ends after "t.ex." and after the path)
+    "Varning}: Om du väljer att döpa filen till något annat än default-namnet, så måste du inkludera sökvägen i namnet, för att den ska hamna på rätt plats, t.ex. \n" +
+    "\\code{~/.ssh/min-nyckel}. \n" +
+    "Om du inte använder default-namnet måste du också konfigurera git att använda rätt nyckel." ->
+      ("Warning}: If you choose to name the file something other than the default name, you must include the path in the name so that it ends up in the right place, e.g. \n" +
+       "\\code{~/.ssh/my-key}. \n" +
+       "If you do not use the default name, you must also configure git to use the right key."),
+    """Följande guide beskriver de sista stegen under rubriken \enquote{Adding a new SSH key to your account}:""" ->
+      """The following guide describes the final steps under the heading \enquote{Adding a new SSH key to your account}:""",
+    """En av de stora vinsterna med att använda Git är att det underlättar mycket när flera personer arbetar tillsammans på samma projekt, eller om en och samma person vill arbeta med olika saker på projektet parallellt -- på en och samma eller flera datorer. Om man samarbetar med en annan person behöver man ge den personen rättighet att arbeta med projektet på GitHub. För att bjuda in en annan person till projektet så klicka på ''Settings'' på projektets webbsida och välj därefter ''Manage access'' i menyn till vänster. Här har du möjlighet att bjuda in en annan GitHub-användare till projektet. Klicka dig dit för att se hur sidan ser ut.""" ->
+      """One of the big advantages of using Git is that it makes things much easier when several people work together on the same project, or when one person wants to work on different parts of the project in parallel -- on one or several computers. If you collaborate with another person, you need to give that person permission to work on the project on GitHub. To invite another person to the project, click ''Settings'' on the project's web page and then choose ''Manage access'' in the menu on the left. There you can invite another GitHub user to the project. Click your way there to see what the page looks like.""",
+    """Starta editorn i terminalen genom att skriva:""" ->
+      """Start the editor in the terminal by typing:""",
+    // The splitter ends a unit at the abbreviation "eng.", so this sentence is two units with
+    // `\emph{` between them. Together they read "... downloaded and \emph{merged} with the ones we
+    // have made locally." -- the "(eng. merge)" gloss says nothing in English, so it is dropped.
+    """De senaste ändringarna från GitHub-repositoriet laddas nu ner och sammanfogas (eng.""" ->
+      """The latest changes from the GitHub repository are now downloaded and""",
+    """merge}) med de vi gjort lokalt.""" ->
+      """merged} with the ones we have made locally.""",
+    """Ta gärna hjälp av en \enquote{cheat sheet}.""" ->
+      """Feel free to use a \enquote{cheat sheet}.""",
 
     // ── w10-inheritance-lab: snake-game group lab ──
     """Gör övning {\tt \ExeWeekNINE} i kapitel \ref{exe:W10}, speciellt uppgift \ref{exe:inheritance:labprep-pair}.""" ->
