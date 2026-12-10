@@ -72,6 +72,10 @@ object CodeGlossary:
     // lect-w10-extends demo identifiers (ratified in session, pending BR confirmation): encapsulation + inheritance examples.
     // gEllerT = "Gurka eller Tomat" -> cOrT (Cucumber or Tomato); minHemlis/avslöjad = secret/reveal demo.
     "gEllerT" -> "cOrT", "minHemlis" -> "mySecret", "vårHemlis" -> "ourSecret", "avslöjad" -> "revealed",
+    // the same demo in the w10 exercise (w10-inheritance-exercise:1202-1229): `def avslöja` follows
+    // `avslöjad` -> `revealed`; `kryptisk` follows the prose's own rendering of "kryptisk(t)" as
+    // "cryptic" (lect-w01-intro:1125, w01-intro-exercise:1806). Probe: both occur only in that file.
+    "avslöja" -> "reveal", "kryptisk" -> "cryptic",
     "pris" -> "price", "alternativ" -> "alternative", "StorGurkan" -> "BigCucumber",
     // CARDS cluster (w06-patterns) — BR-RATIFIED 2026-06-30 (sameColourSuit + Färg->Suit confirmed).
     // NOTE: Färg->Suit is CARDS-CONTEXT-ONLY; a kojo/colour file needs Färg->Colour (apply per-context).
