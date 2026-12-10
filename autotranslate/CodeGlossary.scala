@@ -1060,7 +1060,10 @@ object CodeGlossary:
     // (`"hej 42"`, `"hej hej hemskt mycket hej"`, `"hej w!"`, `"hejsan"`) that a bare-token entry
     // cannot reach -- renaming the echo there would CREATE the desync instead of closing it.
     "lect-w09-collections" -> Map("hej" -> "hi"),
-    "w07-sequences-exercise" -> Map("hej" -> "hi"),
+    // `kasta` (Task 8b's dice helper, `def kasta(n: Int)`, and its two calls in the solution REPL) -> roll,
+    // approved by Hans 2026-12-10. Marker probe via renderCodeIds: in this file it touches exactly
+    // :575 (inline), :577, :597, :600.
+    "w07-sequences-exercise" -> Map("hej" -> "hi", "kasta" -> "roll"),
     "w09-setmap-lab" -> Map("hej" -> "hi"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still

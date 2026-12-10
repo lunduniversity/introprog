@@ -342,7 +342,7 @@ object Overrides:
     // ── w07-sequences-exercise: clean prose fallbacks ──
     """Fixa svensk sorteringsordning av ÄÅÖ.""" -> """Fix the Swedish sort order of Ä, Å, Ö.""",
     """En palindrom\footnote{\url{https://sv.wikipedia.org/wiki/Palindrom}} är ett ord som förblir oförändrat om man läser det baklänges.""" ->
-      """A palindrome\footnote{\url{https://sv.wikipedia.org/wiki/Palindrom}} is a word that stays unchanged when read backwards.""",
+      """A palindrome\footnote{\url{https://en.wikipedia.org/wiki/Palindrome}} is a word that stays unchanged when read backwards.""",
     """Den vanliga \code{.sorted} jämför på teckenkod och ger fel svensk ordning, medan en \code{Collator} för \code{Locale} \code{"sv"} ger rätt ordning där \code{å}, \code{ä}, \code{ö} kommer sist (efter \code{z}).""" ->
       """The usual \code{.sorted} compares by character code and gives the wrong Swedish order, whereas a \code{Collator} for \code{Locale} \code{"sv"} gives the correct order where \code{å}, \code{ä}, \code{ö} come last (after \code{z}).""",
     """Observera alltså att kopiering med \code{toArray}, \code{toVector}, \code{toBuffer}, etc. \emph{inte är djup}, d.v.s. det är bara instansreferenserna som kopieras och inte själva instanserna.""" ->
@@ -2050,4 +2050,234 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+    // ── chapter 7: lect-w07-*, w07-sequences-exercise(-goals), w07-sequences-lab ──
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // Units that embed a Code/REPL block are written out whole, in English, because an Override
+    // value is used verbatim. A value that starts with a space continues a unit that opens right
+    // after a masked \code{}: the splice is verbatim.
+    // w07 chaphead item, printed "List" (so the list read List, List); identity, Seq is the type
+    """Seq"""
+      -> ("""Seq"""),
+    // w07 chaphead item, printed "sortBy" (so the list read sortBy, sortBy); identity
+    """sortWith"""
+      -> ("""sortWith"""),
+    // w07 chaphead item, printed "indexOfFirst"; identity
+    """indexOf"""
+      -> ("""indexOf"""),
+    // w07 chaphead item, printed "indexOfFirst"; identity
+    """indexWhere"""
+      -> ("""indexWhere"""),
+    // w07 chaphead item, printed "search"; identity
+    """find"""
+      -> ("""find"""),
+    // w07 chaphead item, printed "BufferedArray"; identity
+    """ArrayBuffer"""
+      -> ("""ArrayBuffer"""),
+    // lect-w07-seq:267, printed "Counting categorize or count elements"; the last of the seven CUTFSSC problems
+    """Registrering} kategorisera eller \Alert{räkna element} med vissa egenskaper"""
+      -> ("""Counting}: categorize or \Alert{count elements} with certain properties"""),
+    // lect-w07-seq:427, printed "How implement these"
+    """Övning: Hur implementera dessa med \code{map} och \code{filter} eller andra färdiga samlingsmetoder?"""
+      -> ("""Exercise: How can these be implemented with \code{map} and \code{filter} or other ready-made collection methods?"""),
+    // lect-w07-seq:356, printed "you can have a garden" (gard = guard)
+    """I ett for-uttryck kan man ha en \Emph{gard}  i form av ett booleskt uttryck efter nyckelordet \code{if}. Då kommer uttrycket efter \code{yield} bara göras om gard-uttrycket är sant."""
+      -> ("""In a for expression you can have a \Emph{guard} in the form of a boolean expression after the keyword \code{if}. Then the expression after \code{yield} is only evaluated if the guard expression is true."""),
+    // lect-w07-seq:335, the patch slide's first bullet, printed "swap"; the \Eng gloss says replaced
+    """utbytta"""
+      -> ("""replaced"""),
+    // lect-w07-seq:557, printed "can one smoothly Interoperability with Java"
+    """får man smidig \Emph{interoperabilitet} med Java och dess standardbibliotek,"""
+      -> ("""you get smooth \Emph{interoperability} with Java and its standard library,"""),
+    // lect-w07-seq:585, printed "it unfortunately not to create"
+    """I JVM bytekod går det tyvärr \Alert{inte} att skapa en primitiv generisk array."""
+      -> ("""In JVM bytecode it is unfortunately \Alert{not} possible to create a primitive generic array."""),
+    // lect-w07-seq:587, printed "and then type test and type conversion at runtime" (no verb)
+    """Maskinkoden måste istället skapa en array av den mest generella referenstypen \code{Object} """ + "\n" + """och sedan \Alert{typtesta och typkonvertera under körtid}."""
+      -> ("""The machine code must instead create an array of the most general reference type \code{Object} """ + "\n" + """and then \Alert{type-test and type-cast at runtime}."""),
+    // lect-w07-seq:590, printed "But it goes that you can create" (det går = it is possible)
+    """Men det \Emph{\emph{går}} att skapa en generisk array i Scala (men inte i Java). Då behövs en \code{reflect.ClassTag} som möjliggör typinformation vid körtid för arrayer."""
+      -> ("""But it \Emph{\emph{is}} possible to create a generic array in Scala (but not in Java). This requires a \code{reflect.ClassTag}, which makes type information available at runtime for arrays."""),
+    // lect-w07-enums:9, printed "A list of colors in a deck of cards" (färg = suit); the unit embeds the Code block, kept as is
+    """Exempel: \fi""" + "\n" + """En uppräkning av färger i en kortlek med \code{enum}:""" + "\n" + """\begin{Code}""" + "\n" + """enum Suit:""" + "\n" + """  case Spade, Heart, Club, Diamond """ + "\n" + """\end{Code}""" + "\n" + """\Alert{Viktiga enum-metoder} för att hantera elementens \Emph{ordning}:"""
+      -> ("""Example: \fi""" + "\n" + """An enumeration of the suits in a deck of cards with \code{enum}:""" + "\n" + """\begin{Code}""" + "\n" + """enum Suit:""" + "\n" + """  case Spade, Heart, Club, Diamond """ + "\n" + """\end{Code}""" + "\n" + """\Alert{Important enum methods} for handling the elements' \Emph{order}:"""),
+    // lect-w07-enums:80, the REPL echoed `najs` for the input "nice", and `// notera typen` stayed Swedish
+    """Med parametrar på varje fall och en abstrakt medlem för varje attribut... """ + "\n" + """\begin{Code}""" + "\n" + """enum Veg:""" + "\n" + """  def taste: String""" + "\n" + """  case Tomato(taste: String)""" + "\n" + """  case Banana(taste: String)""" + "\n" + """\end{Code}""" + "\n" + """...så gör den automatiska expansionen till case-klasser att detta fungerar fint: """ + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> val v = Veg.Tomato("nice") """ + "\n" + """val v: Veg = Tomato(nice)             // notera typen : Veg""" + "\n" + """""" + "\n" + """scala> v.taste  // funkar eftersom Veg har en taste""" + "\n" + """val res0: String = najs""" + "\n" + """""" + "\n" + """scala> val dontLikeBananas = v match:""" + "\n" + """           case Veg.Tomato(t) => t """ + "\n" + """           case Veg.Banana(_) => "always bad!" """ + "\n" + """\end{REPLsmall}""" + "\n" + """Den abstrakta medlemmen \code{def taste: String} behövs för att attributet ska synas via referenser som är av den mindre specifika typen \code{Veg}."""
+      -> ("""With parameters in each case and an abstract member for every attribute... """ + "\n" + """\begin{Code}""" + "\n" + """enum Veg:""" + "\n" + """  def taste: String""" + "\n" + """  case Tomato(taste: String)""" + "\n" + """  case Banana(taste: String)""" + "\n" + """\end{Code}""" + "\n" + """...the automatic expansion to case classes makes this work nicely: """ + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> val v = Veg.Tomato("nice") """ + "\n" + """val v: Veg = Tomato(nice)             // note the type: Veg""" + "\n" + """""" + "\n" + """scala> v.taste  // works because Veg has a taste""" + "\n" + """val res0: String = nice""" + "\n" + """""" + "\n" + """scala> val dontLikeBananas = v match:""" + "\n" + """           case Veg.Tomato(t) => t """ + "\n" + """           case Veg.Banana(_) => "always bad!" """ + "\n" + """\end{REPLsmall}""" + "\n" + """The abstract member \code{def taste: String} is needed so that the attribute can be seen via references of the less specific type \code{Veg}."""),
+    // lect-w07-register:60 code comment, was Swedish (no åäö, so no cache row)
+    """eller: reg(i) += 1"""
+      -> ("""or: reg(i) += 1"""),
+    // lect-w07-seq-while:15, KUTFSSR -> CUTFSSC (Hans 2026-12-10: Copying, Updating, Transformation, Filtering, Search, Sorting, Counting)
+    """För problem av typen KUTFSSR ingår det i kursen att kunna 1) lösa dessa med färdiga samlingsmetoder, och 2) implementera egna lösningar med hjälp av sekvens, alternativ, repetition, abstraktion (\textbf{SARA})."""
+      -> ("""For problems of type CUTFSSC, the course includes being able to 1) solve them with ready-made collection methods, and 2) implement your own solutions using sequence, alternative, repetition, abstraction (\textbf{SARA})."""),
+    // lect-w07-seq-while:23, printed "Change on site in mutable sequence"
+    """Ändra \Emph{på plats}  i \Alert{förändringsbar} sekvens""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """\vspace{1em}""" + "\n" + """Välja mellan att skapa ny sekvens eller ändra på plats?"""
+      -> ("""Change \Emph{in place}  in a \Alert{mutable} sequence""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """\vspace{1em}""" + "\n" + """Should you create a new sequence or change it in place?"""),
+    // lect-w07-seq-while:30, printed "one may need to change the place for optimization in terms of time/memorize"
+    """Om man har mycket stora samlingar kan man behöva ändra på plats för att spara tid/minne."""
+      -> ("""With very large collections, you may need to change in place to save time/memory."""),
+    // lect-w07-seq-while:54, printed "xs.sameElements(ys) then == on a Array"; the unit opens after \code{xs.sameElements(ys)}
+    """behövs då \code{==} på en \code{Array} ger referenslikhet."""
+      -> (""" is needed because \code{==} on an \code{Array} gives reference equality."""),
+    // lect-w07-seq-insert-remove-copy:38, printed "implement deposit and removal"
+    """Nu ska vi ''uppfinna hjulet'' och som träning implementera \Emph{insättning} och \Emph{borttagning} till en \Alert{ny} sekvens utan användning av sekvenssamlingsmetoder (förutom \code{length} och \code{apply}):"""
+      -> ("""Now we will ''reinvent the wheel'' and, as an exercise, implement \Emph{insertion} and \Emph{removal} into a \Alert{new} sequence without using sequence collection methods (except for \code{length} and \code{apply}):"""),
+    // lect-w07-seq-insert-remove-copy:87, printed "We handle very easy to make mistakes on boundaries"
+    """Man gör \Alert{mycket lätt fel} på gränser/specialfall: +-1, to/until, tom sekvens etc."""
+      -> ("""It is \Alert{very easy to make mistakes} at boundaries/special cases: +-1, to/until, empty sequence, etc."""),
+    // lect-w07-seq-append-insert-remove:14, printed "PolygonWindow Below is a window"; the unit opens after \code{PolygonWindow}
+    """nedan är ett fönster som kan rita en polygon."""
+      -> (""" below is a window that can draw a polygon."""),
+    // lect-w07-seq-append-insert-remove:39, five bullets, printed "With dots in a" (punkter = points)
+    """Med punkterna i en"""
+      -> ("""With the points in a"""),
+    // lect-w07-seq-string-compare:9, printed the Swedish ”mindre” and linked sv.wikipedia
+    """Teckenstandard \href{https://sv.wikipedia.org/wiki/UTF-8}{UTF-8}: Alla stora bokstäver är \href{https://www.youtube.com/watch?v=MijmeoH9LT4}{''mindre''} än alla små:"""
+      -> ("""Character standard \href{https://en.wikipedia.org/wiki/UTF-8}{UTF-8}: All uppercase letters are \href{https://www.youtube.com/watch?v=MijmeoH9LT4}{''less''} than all lowercase ones:"""),
+    // lect-w07-seq-string-compare:48, printed "Solve the problem of determine"
+    """Lös problemet att \emph{avgöra om två strängar är lika}."""
+      -> ("""Solve the problem of \emph{deciding whether two strings are equal}."""),
+    // lect-w07-seq-string-compare:135, printed "Solve the problem of determine"
+    """Lös problemet att \emph{avgöra om en sträng är ''mindre'' än en annan}."""
+      -> ("""Solve the problem of \emph{deciding whether a string is ''less'' than another}."""),
+    // lect-w07-seq-string-compare:58 code comment, printed "marks in are different"
+    """tecken på plats i är olika"""
+      -> ("""characters at index i differ"""),
+    // lect-w07-seq-seek-sort:32, printed "Indata: en sekvens och ett search criteriam"
+    """Indata: en sekvens och ett \Emph{sökkriterium"""
+      -> ("""Input: a sequence and a \Emph{search criterion"""),
+    // lect-w07-seq-seek-sort:184, was Swedish
+    """En \emph{generalisering} av problement:"""
+      -> ("""A \emph{generalization} of the problem:"""),
+    // lect-w07-seq-seek-sort:230, printed "at median for n element"
+    """Antal jämförelser i medeltal vid $n$ element:"""
+      -> ("""Average number of comparisons for $n$ elements:"""),
+    // lect-w07-seq-seek-sort:244 code comment, was Swedish (no åäö, so no cache row)
+    """tom ArrayBuffer"""
+      -> ("""empty ArrayBuffer"""),
+    // lect-w07-seq-seek-sort:245 code comment, printed "all element in xs"
+    """alla element i xs"""
+      -> ("""all elements in xs"""),
+    // lect-w07-seq-seek-sort:304, :324 code comment, printed "from OTHER to last"
+    """från ANDRA till sista"""
+      -> ("""from the SECOND to the last"""),
+    // w07-sequences-exercise-goals:8, printed "linear search algorithm in, and sorting"
+    """Kunna använda inbyggda metoder för uppdatering av, linjärsökning i, och sortering av sekvenssamlingar."""
+      -> ("""Be able to use built-in methods for updating, linear searching in, and sorting sequence collections."""),
+    // w07-sequences-exercise:122, printed "overview (by Prof.) Martin Odersky" -- a stray parenthesis
+    """översikt (av Prof."""
+      -> ("""overview (by Prof."""),
+    // w07-sequences-exercise:166, Task 4 footnote, printed "had been used to create mutable instances would have resulted in"
+    """Klassen \code{Mutant} nedan kan användas för att skapa förändringsbara instanser med heltal.\footnote{Om den inbyggda grundtypen Int, i likhet med \code{Mutant}, knasigt nog  kunnat användas för att skapa förändringsbara instanser hade heltalsmatematiken i Scala omvandlats till ett skrämmande kaos."""
+      -> ("""The class \code{Mutant} below can be used to create mutable instances with integers.\footnote{If the built-in basic type Int, like \code{Mutant}, could weirdly enough be used to create mutable instances, integer arithmetic in Scala would turn into a frightening chaos."""),
+    // w07-sequences-exercise:222, Task 4, printed "Test that your function and ensure"
+    """Testa att din funktion och kolla så att inga läskiga muteringar genom delade referenser går att göra, så som med \code|xs| och \code|ys| i första deluppgiften."""
+      -> ("""Test your function and check that no scary mutations through shared references can be made, as with \code|xs| and \code|ys| in the first subtask."""),
+    // w07-sequences-exercise:471, Task 7 title, printed "Linear search algorithm according to"
+    """Linjärsökning enligt olika sökkriterier."""
+      -> ("""Linear search according to different search criteria."""),
+    // w07-sequences-exercise:475, Task 7, printed "Linear search algorithm involves searching"
+    """Linjärsökning innebär att man letar tills man hittar det man söker efter i en sekvens."""
+      -> ("""Linear search means searching through a sequence until you find what you are looking for."""),
+    // w07-sequences-exercise:487, Task 7, printed "Implement the linear search algorithm in string vector"
+    """Implementera linjärsökning i strängvektor med strängpredikat."""
+      -> ("""Implement linear search in a string vector with a string predicate."""),
+    // w07-sequences-exercise:624, Task 9, printed "a separate ordning" and "The ordination"
+    """Tips:} Stora bokstäver sorteras före små bokstäver i den inbyggda ordningen för grundtyperna \code{String} och \code{Char}. Dessutom har svenska tecken knasig ordning.\footnote{Ordningen kommer ursprungligen från föråldrade teckenkodningsstandarder:"""
+      -> ("""Tips:} Capital letters are sorted before lowercase letters in the built-in ordering for the basic types \code{String} and \code{Char}. In addition, Swedish characters have an odd ordering.\footnote{The ordering originally comes from outdated character encoding standards:"""),
+    // w07-sequences-exercise:651, Task 10, printed "an embedded method shuffle"
+    """Det finns redan en inbygg metod \code{shuffle} i singelobjektet \code{Random} i paketet \code{scala.util}."""
+      -> ("""There is already a built-in method \code{shuffle} in the singleton object \code{Random} in the package \code{scala.util}."""),
+    // w07-sequences-exercise:655, Task 10, printed "in-place mixing or mixing to a new collection"
+    """Klicka på \code{shuffle}-dokumentationen så att du ser hela texten. Vad säger dokumentationen om resultatet? Är det blandning på plats eller blandning till ny samling?"""
+      -> ("""Click on the \code{shuffle} documentation so that you see the full text. What does the documentation say about the result? Is it shuffling in place or shuffling into a new collection?"""),
+    // w07-sequences-exercise:657, Task 10, printed "repeated mixtures"
+    """Prova upprepade blandningar av olika typer av sekvenser med olika typer av element i REPL."""
+      -> ("""Try shuffling different types of sequences with different types of elements repeatedly in the REPL."""),
+    // w07-sequences-exercise:789, Task 12 title and its solution, printed "Boolean value registration. Singla slant."
+    """Registrering av booleska värden. Singla slant."""
+      -> ("""Counting boolean values. Flipping a coin."""),
+    // w07-sequences-exercise:795, Task 12, printed "registers many skittles"
+    """Implementera en funktion som registrerar många slantsinglingar enligt nedan funktionshuvud."""
+      -> ("""Implement a function that counts many coin flips according to the function header below."""),
+    // w07-sequences-exercise:1288, Task 21, footnote linked sv.wikipedia; the unit embeds the REPL block, kept as is
+    """Samlingen \code{ListBuffer} är en förändringsbar sekvens som är snabb och minnessnål vid tillägg i början . Undersök vad som händer här:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> val xs = scala.collection.mutable.ListBuffer.empty[Int]""" + "\n" + """scala> xs.prependAll(Vector(1, 1))""" + "\n" + """scala> while xs.head < 100 do {xs.prepend(xs.take(2).sum); println(xs)}""" + "\n" + """scala> xs.reverse.toList""" + "\n" + """\end{REPL}""" + "\n" + """Talen i sekvensen som produceras på rad 4 ovan kallas Fibonacci-tal  \footnote{\href{https://sv.wikipedia.org/wiki/Fibonaccital}{sv.wikipedia.org/wiki/Fibonaccital}} och blir snabbt mycket stora."""
+      -> ("""The collection \code{ListBuffer} is a mutable sequence that is fast and memory-efficient for additions at the beginning. Examine what happens here:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> val xs = scala.collection.mutable.ListBuffer.empty[Int]""" + "\n" + """scala> xs.prependAll(Vector(1, 1))""" + "\n" + """scala> while xs.head < 100 do {xs.prepend(xs.take(2).sum); println(xs)}""" + "\n" + """scala> xs.reverse.toList""" + "\n" + """\end{REPL}""" + "\n" + """The numbers in the sequence produced on line 4 above are called Fibonacci numbers\footnote{\href{https://en.wikipedia.org/wiki/Fibonacci_sequence}{en.wikipedia.org/wiki/Fibonacci\_sequence}} and quickly become very large."""),
+    // w07-sequences-exercise:1409, Task 23, Swedish palindromes (Hans 2026-12-10)
+    """Exempel på palindromer: kajak, dallassallad."""
+      -> ("""Examples of palindromes: kayak, racecar."""),
+    // w07-sequences-exercise:240, Task 4 solution, printed "x(0).int became null" (noll = zero); the Swedish names x(0) where it means xs(0)
+    """eftersom den ej djupkopierade kopian av typen \code|ArrayBuffer| refererar samma instans på första platsen som både \code|ys| och \code|xs| och \code|x(0).int| blev noll i en tilldelning på rad 5 i REPL-körningen"""
+      -> ("""since the non-deep-copied copy of type \code|ArrayBuffer| refers to the same instance at the first position as both \code|ys| and \code|xs|, and \code|xs(0).int| became 0 in an assignment on line 5 of the REPL session"""),
+    // w07-sequences-exercise:286, Task 4 solution, printed "it is commonly (often time-consuming) to make"
+    """Nej, eftersom elementen inte kan förändras kan man utan problem dela referenser mellan samlingar. Det finns inte någon möjlighet att det kan ske förändringar som påverkar flera samlingar samtidigt.""" + "\n" + """Dock gör man vanligen (ofta tidsödande) djupkopieringar av samlingar med förändringsbara element för att kunna vara säker på att den ursprungliga samlingen inte förändras."""
+      -> ("""No: since the elements cannot change, references can be shared between collections without problems. There is no way for a change to affect several collections at once.""" + "\n" + """However, deep copies of collections with mutable elements are usually made (often time-consuming) to be sure that the original collection does not change."""),
+    // w07-sequences-exercise:535, Task 7 solution, printed "it does not not meet the requirement"
+    """Eller utan \code{found}:""" + "\n" + """\begin{Code}""" + "\n" + """def indexOf(xs: Vector[String], p: String => Boolean): Int = """ + "\n" + """  var i = 0""" + "\n" + """  while i < xs.length && !p(xs(i)) do i += 1""" + "\n" + """  if i == xs.length then -1 else i""" + "\n" + """\end{Code}""" + "\n" + """Eller så kanske man vill börja bakifrån; lösningen nedan är nog enklare att fatta (?) och definitivt mer koncis, men uppfyller \emph{inte} kravet att returnera index för \emph{första} förekomsten som det står i uppgiften."""
+      -> ("""Or without \code{found}:""" + "\n" + """\begin{Code}""" + "\n" + """def indexOf(xs: Vector[String], p: String => Boolean): Int = """ + "\n" + """  var i = 0""" + "\n" + """  while i < xs.length && !p(xs(i)) do i += 1""" + "\n" + """  if i == xs.length then -1 else i""" + "\n" + """\end{Code}""" + "\n" + """Or perhaps you want to start from the back; the solution below is probably easier to understand (?) and definitely more concise, but it does \emph{not} meet the requirement of returning the index of the \emph{first} occurrence, as the task states."""),
+    // w07-sequences-exercise:542, Task 7 solution, printed "return something index"
+    """Men om sammanhanget tillåter att vi returnerar \emph{något} index för vilket predikatet gäller, eller om man faktiskt har kravet att leta bakifrån, så funkar detta:""" + "\n" + """\begin{Code}""" + "\n" + """def indexOf(xs: Vector[String], p: String => Boolean): Int = """ + "\n" + """  var i = xs.length - 1""" + "\n" + """  while i >= 0 && !p(xs(i)) do i -= 1""" + "\n" + """  i""" + "\n" + """\end{Code}""" + "\n" + """Eller så kan man göra på flera andra sätt."""
+      -> ("""But if the context allows us to return \emph{any} index for which the predicate holds, or if you actually are required to search from the back, then this works:""" + "\n" + """\begin{Code}""" + "\n" + """def indexOf(xs: Vector[String], p: String => Boolean): Int = """ + "\n" + """  var i = xs.length - 1""" + "\n" + """  while i >= 0 && !p(xs(i)) do i -= 1""" + "\n" + """  i""" + "\n" + """\end{Code}""" + "\n" + """Or you can do it in several other ways."""),
+    // w07-sequences-exercise:663, Task 10 solution, printed "a new mixed sequence collection"; the unit opens after \code{Random.shuffle}
+    """returnerar en ny blandad sekvenssamling av samma typ. Ordningen i den ursprungliga samlingen påverkas inte."""
+      -> (""" returns a new shuffled sequence collection of the same type. The order in the original collection is not affected."""),
+    // w07-sequences-exercise:665, Task 10 solution; the Swedish writes random.shuffle, the object is Random
+    """Exempel på användning av \code{random.shuffle}:"""
+      -> ("""Example of using \code{Random.shuffle}:"""),
+    // w07-sequences-exercise:1273, Task 20 solution, textfil.txt -> textfile.txt with the clamped program (Hans 2026-12-10)
+    """Programmet körs med \code{scala sorted -sv textfil.txt} och skriver ut filens rader i korrekt svensk sorteringsordning."""
+      -> ("""The program runs with \code{scala sorted -sv textfile.txt} and prints the file's lines in correct Swedish sorting order."""),
+    // w07-sequences-lab:46, printed "straight flush (straight flush), four of a kind (four of a kind), ...": the Swedish names with their English glosses
+    """De vanliga pokerhänderna är, i fallande värde, färgstege (\emph{straight flush}), fyrtal (\emph{four of a kind}), kåk (\emph{full house}), färg (\emph{flush}), stege (\emph{straight}), triss (\emph{three of a kind}), tvåpar (\emph{two pair}) och par (\emph{pair}). Dessa finns illustrerade i avsnitt \ref{shuffle:hands}.""" + "\n" + """Det finns ytterligare en hand, s.k. \emph{royal (straight) flush} som betecknar en färgstege med ess som högsta kort, men dess sannolikhet är för låg för att man vid simulering kan förväntas påträffa den inom rimlig tid."""
+      -> ("""The common poker hands, in decreasing value, are \emph{straight flush}, \emph{four of a kind}, \emph{full house}, \emph{flush}, \emph{straight}, \emph{three of a kind}, \emph{two pair} and \emph{pair}. These are illustrated in section \ref{shuffle:hands}.""" + "\n" + """There is one more hand, the so-called \emph{royal (straight) flush}, which is a straight flush with an ace as the highest card, but its probability is too low to expect to encounter it within reasonable time in a simulation."""),
+    // w07-sequences-lab:71, printed "the implemented case-klass Card" and "suit (color)"; the unit opens after \code{Card.scala}
+    """i fig. \ref{shuffle:fig-card} på sidan \pageref{shuffle:fig-card} innehåller den färdigimplementerade case-klassen \code{Card} som representerar ett kort och har en koncis \code{toString} med valör  och svit (färg) ."""
+      -> (""" in fig. \ref{shuffle:fig-card} on page \pageref{shuffle:fig-card} is the finished case class \code{Card}, which represents a card and has a concise \code{toString} with rank and suit."""),
+    // w07-sequences-lab:73, printed "the changeable class Deck"; the unit opens after \code{Deck.scala}
+    """i fig. \ref{shuffle:fig-deck} på sidan \pageref{shuffle:fig-deck} innehåller den förändringsbara klassen \code{Deck}, där du ska implementera kortblandning i metoden \code{shuffle}. Kompanjonsobjektet har metoder för att skapa kortlekar."""
+      -> (""" in fig. \ref{shuffle:fig-deck} on page \pageref{shuffle:fig-deck} is the mutable class \code{Deck}, where you will implement shuffling in the method \code{shuffle}. The companion object has methods for creating decks of cards."""),
+    // w07-sequences-lab:85, Figure 7.3 caption, printed "The unmodified class Deck"
+    """Den ofärdiga klassen \code{Deck} med förändringsbar kortlek."""
+      -> ("""The unfinished class \code{Deck} with a mutable deck of cards."""),
+    // w07-sequences-lab:93, Figure 7.4 caption, printed "The immutable, unchangeable class Hand"
+    """Den ofärdiga, oföränderliga klassen \code{Hand} som representerar en pokerhand."""
+      -> ("""The unfinished, immutable class \code{Hand}, which represents a poker hand."""),
+    // w07-sequences-lab:99, Figure 7.5 caption, printed "The imprecise singleton object"
+    """Det ofärdiga singelobjektet \code{PokerProbability} som tar reda på sannolikheter för olika pokerhänder."""
+      -> ("""The unfinished singleton object \code{PokerProbability}, which determines the probabilities of different poker hands."""),
+    // w07-sequences-lab:109, Task 1, printed "in piece 7.3.1"
+    """Skapa din egen implementation av metoden \code{shuffle} i klassen \code{Deck}. Följ den givna algoritmen i stycke \ref{knuth-shuffle} noga."""
+      -> ("""Create your own implementation of the method \code{shuffle} in the class \code{Deck}. Follow the given algorithm in section \ref{knuth-shuffle} carefully."""),
+    // w07-sequences-lab:109, Task 1, printed "the length of the short circuit" (kortleken = the deck)
+    """Du kan använda \code{cards.length} för att få fram längden på kortleken, men du kan gärna istället använda \code{cards.indices.reverse}. Implementera och använd metoden  \code{swap}."""
+      -> ("""You can use \code{cards.length} to get the length of the deck, but you are welcome to use \code{cards.indices.reverse} instead. Implement and use the method  \code{swap}."""),
+    // w07-sequences-lab:111, Task 1, printed "check if the mixing is evenly distributed by mixing"
+    """Kör \code{testShuffle} i \code{Test} som kontrollerar att blandningen är jämnt fördelad genom att blanda en kortlek med tre kort och räkna hur ofta varje möjlig permutation dyker upp."""
+      -> ("""Run \code{testShuffle} in \code{Test}, which checks that the shuffling is evenly distributed by shuffling a deck of three cards and counting how often each possible permutation appears."""),
+    // w07-sequences-lab:116, Task 2, printed "Use the Range values"; Card has the enums Rank and Suit, no Range
+    """Använd \code{Range}-värdena i kompanjonsobjektet \code{Card}."""
+      -> ("""Use the \code{values} of the enums \code{Rank} and \code{Suit} in the companion object \code{Card}."""),
+    // w07-sequences-lab:123, Task 3, printed "Ess is considered the lowest"
+    """Implementera \code{tally} som ska ge en indexerbar sekvens med 13 platser där varje index representerar antalet av respektive valör. Ess räknas som lägst."""
+      -> ("""Implement \code{tally} so that it gives an indexable sequence with 13 positions, where each index holds the count of the corresponding rank. Aces count as the lowest."""),
+    // w07-sequences-lab:131, Task 4; its key ran into the table, which is now clamped, so the old cache row no longer matches
+    """Du bör få ungefär dessa sannolikheter\footnote{\url{https://en.wikipedia.org/wiki/Poker_probability}}:"""
+      -> ("""You should get approximately these probabilities\footnote{\url{https://en.wikipedia.org/wiki/Poker_probability}}:"""),
+    // w07-sequences-lab:79, printed "Repeated mixtures are performed"
+    """Upprepade blandningar görs och förekomsten av varje möjlig permutation  registreras."""
+      -> ("""The deck is shuffled repeatedly and the occurrence of each possible permutation  is counted."""),
+    // w07-sequences-lab:159, printed "Voluntary extra assignments"
+    """Frivilliga extrauppgifter"""
+      -> ("""Optional extra tasks"""),
+    // w07-sequences-lab:206, Figure 7.9 caption, printed "Step : ... an ace (ess)"
+    """Stege : kortens valörer bildar en följd, ess kan vara antingen 1 eller 14."""
+      -> ("""Straight: the ranks of the cards form a sequence; an ace can be either 1 or 14."""),
+    // w07-sequences-lab:224, Figure 7.11 caption, printed "Kak : both triple and pair"
+    """Kåk : både triss och par."""
+      -> ("""Full house: both three of a kind and a pair."""),
+    // w07-sequences-lab:197, Figure 7.8 caption, printed without its name
+    """Triss : tre kort har samma valör."""
+      -> ("""Three of a kind: three cards have the same rank."""),
+    // w07-sequences-lab:242, Figure 7.13 caption, printed "both straight and suit"
+    """Färgstege : både stege och färg."""
+      -> ("""Straight flush: both straight and flush."""),
   )
