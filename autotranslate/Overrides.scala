@@ -398,11 +398,61 @@ object Overrides:
     """Antalet krona och klave blir ungefär lika (cirka 500 vardera); det exakta utfallet varierar mellan körningar eftersom \code{flips} singlar slumpmässigt.""" ->
       """The number of heads and tails becomes roughly equal (about 500 each); the exact outcome varies between runs because \code{flips} flips randomly.""",
 
+    // ── chapter 10 (w10), lines the Swedish gauge missed or the model garbled ─────────────────────
+    // Code comments with no å/ä/ö (or whose cache row is missing). Code.translate reaches them through
+    // `alsoTranslate`: in the slide/exercise Code envs, and in the mirrored example programs
+    // compendium/examples/workspace/w07-inherit/src/vego2.scala..vego4.scala, personExample2/3.scala.
+    "x ges en implementation" -> "x is given an implementation",                 // lect-w10-extends:653
+    "x ges en annan implementation" -> "x is given another implementation",      // lect-w10-extends:654
+    "fungerar!" -> "works!",                                                     // lect-w10-extends:1172
+    "fungerar" -> "works",                                                       // w10-inheritance-exercise:81
+    "abstrakt" -> "abstract",                                                    // vego2/vego3 member comments
+    "konkret" -> "concrete",
+    // vego3.scala:21, a commented-out line whose point is the misspelt member name (skalningmetod for
+    // skalningsmetod); the English keeps a misspelling of the renamed member `peelingMethod`, and the
+    // literal as the code above renders it ("Skållas." -> "Blanched.").
+    "override val skalningmetod = \"Skållas.\" //kompilatorn hittar stavfelet!"
+      -> "override val peelingMetod = \"Blanched.\" //the compiler finds the spelling error!",
+    "override val skalfaktor = 0.95" -> "override val peelFactor = 0.95",         // vego4.scala:19
+    "ger KOMPILERINGSFEL: \"cannot override final member\""                       // vego4.scala:20
+      -> "gives a COMPILE ERROR: \"cannot override final member\"",
+    "Lunds universitet" -> "Lund University",       // personExample2/3.scala:16, a string literal
+    "case klass Dim beskriver en 2-dimensionell ytas storlek"                     // w10-inheritance-exercise:323
+      -> "case class Dim describes the size of a 2-dimensional surface",
+    "Tryck Tab" -> "Press Tab",                                                  // w10-inheritance-exercise:1521
+    // lect-w10-override:61, left Swedish
+    """Om M2 är \code{protected} måste även M1 vara det (man får vidga men inte begränsa synligheten)."""
+      -> ("""If M2 is \code{protected}, M1 must be too (you may widen the visibility but not restrict it)."""),
+    // lect-w10-override:79, "if you not write override"; the REPL is inside the unit
+    """En abstrakt \code{var}-medlem får bytas ut mot en \code{var} om du \Alert{inte} skriver \code{override}:""" + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> trait AbstractVar { var x: Int }""" + "\n" + """scala> trait Sub extends AbstractVar { override var x = 43 }""" + "\n" + """-- Error:""" + "\n" + """1 |trait Sub extends AbstractVar { override var x = 43 }""" + "\n" + """  |                                             ^""" + "\n" + """  |             error overriding variable x in trait AbstractVar of type Int;""" + "\n" + """  |               variable x of type Int cannot override a mutable variable""" + "\n" + """scala> trait Sub extends AbstractVar { var x = 43 }   // funkar utan override""" + "\n" + """// defined trait Sub""" + "\n" + """\end{REPLsmall}""" + "\n" + """\end{itemize}""" + "\n" + """Undvik abstrakta \code{var}-medlemmar -- oftast bättre med abstrakt \code{def}."""
+      -> ("""An abstract \code{var} member can be replaced with a \code{var} if you do \Alert{not} write \code{override}:""" + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> trait AbstractVar { var x: Int }""" + "\n" + """scala> trait Sub extends AbstractVar { override var x = 43 }""" + "\n" + """-- Error:""" + "\n" + """1 |trait Sub extends AbstractVar { override var x = 43 }""" + "\n" + """  |                                             ^""" + "\n" + """  |             error overriding variable x in trait AbstractVar of type Int;""" + "\n" + """  |               variable x of type Int cannot override a mutable variable""" + "\n" + """scala> trait Sub extends AbstractVar { var x = 43 }   // works without override""" + "\n" + """// defined trait Sub""" + "\n" + """\end{REPLsmall}""" + "\n" + """\end{itemize}""" + "\n" + """Avoid abstract \code{var} members -- an abstract \code{def} is usually better."""),
+    // lect-w10-override:97, same shape as :79
+    """En abstrakt \code{def}-medlem får bytas ut mot en \code{var} om du \Alert{inte} skriver \code{override}:""" + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> trait Super { def x: Int }""" + "\n" + """scala> trait Sub extends Super { override var x = 43 }""" + "\n" + """-- Error:""" + "\n" + """1 |trait Sub extends Super { override var x = 43 }""" + "\n" + """  |                                       ^""" + "\n" + """  |                                       setter x_= overrides nothing""" + "\n" + """""" + "\n" + """scala> trait Sub extends Super { var x = 43 }   // funkar om ej override""" + "\n" + """\end{REPLsmall}""" + "\n" + """Den abstrakta \code{def}-medlemmen blir då implementerad av en konkret getter."""
+      -> ("""An abstract \code{def} member can be replaced with a \code{var} if you do \Alert{not} write \code{override}:""" + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> trait Super { def x: Int }""" + "\n" + """scala> trait Sub extends Super { override var x = 43 }""" + "\n" + """-- Error:""" + "\n" + """1 |trait Sub extends Super { override var x = 43 }""" + "\n" + """  |                                       ^""" + "\n" + """  |                                       setter x_= overrides nothing""" + "\n" + """""" + "\n" + """scala> trait Sub extends Super { var x = 43 }   // works without override""" + "\n" + """\end{REPLsmall}""" + "\n" + """The abstract \code{def} member is then implemented by a concrete getter."""),
+    // lect-w10-extends:332, left Swedish ("Typerna Tomato och Cucumber är subtypes typen"); the renamer turns the \code names English afterwards
+    """Typerna \code{Tomat} och \code{Gurka} är \Emph{subtyper} typen \code{Grönsak}."""
+      -> ("""The types \code{Tomat} and \code{Gurka} are \Emph{subtypes} of the type \code{Grönsak}."""),
+    // lect-w10-extends:917, half translated ("so must subtypen ge argument")
+    """Om supertypen har parametrar så \Alert{måste} subtypen ge argument efter \code{extends}."""
+      -> ("""If the supertype has parameters, the subtype \Alert{must} give arguments after \code{extends}."""),
+    // lect-w10-extends:1174, the link text stayed Swedish ("It often goes precis lika bra med en trait")
+    """Det går ofta \href{https://youtu.be/aFmIS5qeetA?t=221}{precis lika bra med en trait}.%""" + "\n" + """\label{slideW07:traitorclass}%""" + "\n" + """\begin{multicols}{2}""" + "\n" + """\noindent Använd en \Emph{trait} om..."""
+      -> ("""It often works \href{https://youtu.be/aFmIS5qeetA?t=221}{just as well with a trait}.%""" + "\n" + """\label{slideW07:traitorclass}%""" + "\n" + """\begin{multicols}{2}""" + "\n" + """\noindent Use a \Emph{trait} if..."""),
+    // w10-inheritance-lab:254, left Swedish
+    """Filen \code{pairs.scala} ska enligt laborationsförberedelser i övningsuppgift   \ref{exe:inheritance:labprep-pair} på sidan \pageref{exe:inheritance:labprep-pair} innehålla""" + "\n" + """\code{Pair[T]}, \code{Dim}, \code{Pos}, \code{Dir}, \code{North}, \code{South}, \code{East}, \code{West}. Se workspace här:"""
+      -> ("""According to the lab preparations in exercise task \ref{exe:inheritance:labprep-pair} on page \pageref{exe:inheritance:labprep-pair}, the file \code{pairs.scala} should contain""" + "\n" + """\code{Pair[T]}, \code{Dim}, \code{Pos}, \code{Dir}, \code{North}, \code{South}, \code{East}, \code{West}. See the workspace here:"""),
+    // w10-inheritance-exercise:1543, footnote linked the Swedish Wikipedia
+    """Gör så att metoden \code{reduce} i klassen \code{AbstractRational} använder algoritmen Greatest Common Divisor (GCD)\footnote{\url{https://sv.wikipedia.org/wiki/St\%C3\%B6rsta\_gemensamma\_delare}} så som beskrivs här:"""
+      -> ("""Make the method \code{reduce} in the class \code{AbstractRational} use the Greatest Common Divisor (GCD) algorithm\footnote{\url{https://en.wikipedia.org/wiki/Greatest\_common\_divisor}} as described here:"""),
+
     // ── w10-inheritance-exercise: clean prose around Swedish domain-term \code{} (Grönsak/Gurka kept) ──
     """Om en samling innehåller objekt av flera olika typer försöker kompilatorn härleda den mest specifika typen som objekten har gemensamt. Vad blir det för typ på värdet \code{grönsaker} ovan?""" ->
       """If a collection contains objects of several different types, the compiler tries to infer the most specific type the objects have in common. What type does the value \code{grönsaker} above get?""",
-    """Du ska nu göra så att du kan komma åt vikten på alla grönsaker genom att ge gurkor och tomater en gemensam bastyp som de olika konkreta grönsakstyperna utvidgar med nyckelordet \code{extends}. Det heter att subtyperna \code{Gurka} och \code{Tomat} \textbf{ärver} egenskaperna hos supertypen \code{Grönsak}.""" ->
-      """You will now make it possible to access the weight of all vegetables by giving cucumbers and tomatoes a common base type that the different concrete vegetable types extend with the keyword \code{extends}. We say that the subtypes \code{Gurka} and \code{Tomat} \textbf{inherit} the properties of the supertype \code{Grönsak}.""",
+    // Re-keyed 2026-12-10 to the current clean form: the source now clamps the three class names, so
+    // the old key matched nothing (an orphan) and the page fell back to a cache row that printed
+    // "Tomatoinherits" -- the clamp's `\fi \textbf` swallows the space, in Swedish too.
+    """Du ska nu göra så att du kan komma åt vikten på alla grönsaker genom att ge gurkor och tomater en gemensam bastyp som de olika konkreta grönsakstyperna utvidgar med nyckelordet \code{extends}. Det heter att subtyperna \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} och \ifswedish\code{Tomat}\else\code{Tomato}\fi \textbf{ärver} egenskaperna hos supertypen \ifswedish\code{Grönsak}\else\code{Vegetable}\fi.""" ->
+      """You will now make it possible to access the weight of all vegetables by giving cucumbers and tomatoes a common base type that the different concrete vegetable types extend with the keyword \code{extends}. We say that the subtypes \code{Cucumber} and \code{Tomato} \textbf{inherit} the properties of the supertype \code{Vegetable}.""",
     """Skapa en bastyp \code{Grönsak} med ett abstrakt attribut \code{vikt}. Låt sedan de konkreta grönsakerna ärva bastypen:""" ->
       """Create a base type \code{Grönsak} with an abstract attribute \code{vikt}. Then let the concrete vegetables inherit the base type:""",
     """Vad blir det nu för typ på variabeln \code{grönsaker} ovan?""" ->
