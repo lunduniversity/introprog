@@ -934,8 +934,10 @@ Compile and run the program repeatedly with different input until all branches i
       """The third branch matches \code{Vector("på", "dej")} where the first value is not bound to any variable because an underscore is in the corresponding place, while the second value is bound to \code{b}.""",
 
     // ── w01-intro-exercise: remaining clean prose ──
+    // `hi`, not `hej`: the code above it is `println(println("hej"))`, whose literal the global
+    // codeStr renders `"hi"`, so the answer has to name what the code prints.
     """Skriver först ut hej med det innersta anropet och sen \code{()} med det yttre anropet""" ->
-      """First prints hej with the innermost call and then \code{()} with the outer call""",
+      """First prints hi with the innermost call and then \code{()} with the outer call""",
     """Om du \emph{verkligen} vill ha sådana operatorer är det \emph{mycket} lämpligt att också erbjuda varianter i klartext:""" ->
       """If you \emph{really} want such operators, it is \emph{very} appropriate to also offer plain-text variants:""",
 
@@ -2050,4 +2052,109 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+
+    // ── chapter 1 (w01), lines the Swedish gauge missed or the model garbled ──────────────────────
+    // Keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // lect-w01-intro:284, the link text stayed Swedish
+    """Det finns många olika \href{https://en.wikipedia.org/wiki/Programming_paradigm}{programmeringsparadigm} (sätt att programmera på), till exempel:"""
+      -> ("""There are many different \href{https://en.wikipedia.org/wiki/Programming_paradigm}{programming paradigms} (ways to program), for example:"""),
+    // lect-w01-intro:433, the link text stayed Swedish
+    """Alla värden, uttryck och variabler har en \href{https://sv.wikipedia.org/wiki/Datatyp}{\Emph{datatyp}}, t.ex.:"""
+      -> ("""All values, expressions and variables have a \href{https://en.wikipedia.org/wiki/Data_type}{\Emph{data type}}, e.g.:"""),
+    // lect-w01-intro:442, whole sentence and footnote left Swedish (brace-unbalanced by design: the unit ends inside \footnote)
+    """Scala och Java är s.k. \href{https://sv.wikipedia.org/wiki/Typsystem}{\Emph{statiskt typade}} språk, vilket innebär att kontroll av typinformation sker vid kompilering \footnote{Andra språk, t.ex. Python och Javascript är \Emph{dynamiskt typade} och där skjuts typkontrollen upp till körningsdags"""
+      -> ("""Scala and Java are so-called \href{https://en.wikipedia.org/wiki/Type_system}{\Emph{statically typed}} languages, which means that type information is checked at compile time \footnote{Other languages, e.g. Python and Javascript, are \Emph{dynamically typed}, and there the type check is postponed until run time"""),
+    // lect-w01-intro:590, link to the Swedish Wikipedia
+    """De fyra räknesätten skrivs ungefär som i matematiken, med samma evalueringsordning (\href{https://sv.wikipedia.org/wiki/Operatorprioritet}{wikipedia.org/wiki/operatorprioritet}):"""
+      -> ("""The four arithmetic operations are written roughly as in mathematics, with the same order of evaluation (\href{https://en.wikipedia.org/wiki/Order_of_operations}{wikipedia.org/wiki/Order\_of\_operations}):"""),
+    // lect-w01-intro:536, printed "Simpleidentifier"
+    """Enkel} identifierare: t.ex."""
+      -> ("""Simple} identifier: e.g."""),
+    // lect-w01-intro:543
+    """Operator}-identifierare, t.ex."""
+      -> ("""Operator} identifier, e.g."""),
+    // lect-w01-intro:552, printed "Alphabeticidentifierator"
+    """Bokstavlig} identifierare:"""
+      -> ("""Literal} identifier:"""),
+    // lect-w01-intro:830, identity cache row
+    """En sats har en \Alert{effekt}."""
+      -> ("""A statement has an \Alert{effect}."""),
+    // lect-w01-intro:906, "I andra språk is used"
+    """I \href{https://en.wikipedia.org/wiki/Assignment_(computer_science)}{andra språk} används  t.ex."""
+      -> ("""\href{https://en.wikipedia.org/wiki/Assignment_(computer_science)}{Other languages} use, for example:"""),
+    // lect-w01-intro:1035, printed "whilestatements are good"
+    """-sats: bra när man \Alert{inte vet hur många gånger} det kan bli."""
+      -> (""" statement: good when you \Alert{do not know how many times} it will repeat."""),
+    // lect-w01-intro:1040-1043, the Code block sits inside the unit; the quoted output now matches the code's English literal
+    """-sats: bra när man \Alert{vill ange antalet repetitioner}:""" + "\n" + """\begin{Code}""" + "\n" + """for i <- 1 to 10 do println(s"gurka nr $i")""" + "\n" + """\end{Code}""" + "\n" + """Utläses: \textbf{för varje} $i$ som går från 1 till-och-med 10 skriv ''gurka nr $i$''"""
+      -> (""" statement: good when you \Alert{want to give the number of repetitions}:""" + "\n" + """\begin{Code}""" + "\n" + """for i <- 1 to 10 do println(s"gurka nr $i")""" + "\n" + """\end{Code}""" + "\n" + """Reads as: \textbf{for each} $i$ that goes from 1 up to and including 10, write ''cucumber nr $i$''"""),
+    // lect-w01-intro:1059 and :1064, "while-statement: parentheses but none do"
+    """-sats: parenteser men inget"""
+      -> (""" statement: parentheses but no"""),
+    // lect-w01-dod-os:487, the placeholder names are clamped in the first column
+    """Kopiera filen \texttt{orig} till \texttt{kopia}."""
+      -> ("""Copy the file \texttt{orig} to \texttt{copy}."""),
+    // lect-w01-dod-os:488
+    """Skriv ut \texttt{fil} på skärmen, en sida i taget."""
+      -> ("""Print \texttt{file} on the screen, one page at a time."""),
+    // lect-w01-dod-os:489
+    """Skriv ut en innehållsförteckning över katalogen \texttt{kat} (aktuell katalog om ingen katalog ges). \texttt{-l} skriv i ett längre format, \texttt{-a} skriv också ut punktfiler."""
+      -> ("""Print a listing of the directory \texttt{dir} (the current directory if none is given). \texttt{-l} prints a longer format, \texttt{-a} also prints dot files."""),
+    // lect-w01-dod-os:489, printed "Parentheses indicate"
+    """Hakparenteserna indikerar att optionerna är valfria."""
+      -> ("""The square brackets indicate that the options are optional."""),
+    // lect-w01-dod-os:490
+    """Döp om \texttt{fil1} till \texttt{fil2}. Om \texttt{fil2} är en katalog så flyttas filen till den katalogen."""
+      -> ("""Rename \texttt{file1} to \texttt{file2}. If \texttt{file2} is a directory, the file is moved into that directory."""),
+    // lect-w01-dod-os:500
+    """Ändra aktuell katalog till \texttt{kat}. Utan argument blir det hemkatalogen (samma som \texttt{cd} \url{~})."""
+      -> ("""Change the current directory to \texttt{dir}. Without an argument it becomes the home directory (same as \texttt{cd} \url{~})."""),
+    // lect-w01-dod-os:501
+    """Skapa underkatalogen \texttt{kat} i den aktuella katalogen."""
+      -> ("""Create the subdirectory \texttt{dir} in the current directory."""),
+    // lect-w01-dod-os:503
+    """Tag bort \texttt{kat}. Man måste först ta bort alla filerna i katalogen."""
+      -> ("""Remove \texttt{dir}. You must first remove all the files in the directory."""),
+    // lect-w01-dod-os:566, printed "As which has three different rights"
+    """Som vars har tre olika rättigheter:"""
+      -> ("""Each of them has three different permissions:"""),
+    // lect-w01-dod-os:569, printed "state to read"
+    """(read) tillstånd att läsa"""
+      -> ("""(read) permission to read"""),
+    // lect-w01-dod-os:570, printed "write to state"
+    """(write) tillstånd att skriva"""
+      -> ("""(write) permission to write"""),
+    // lect-w01-dod-os:571
+    """(execute) tillstånd att exekvera program (för kataloger betyder \texttt{x} tillstånd att titta på innehållet i katalogen)"""
+      -> ("""(execute) permission to execute programs (for directories, \texttt{x} means permission to look at the contents of the directory)"""),
+    // lect-w01-dod-os:741-745, the Code block is inside the unit
+    """Köra egna program:}""" + "\n" + """\begin{Code}[language=]""" + "\n" + """./programnamn""" + "\n" + """\end{Code}""" + "\n" + """{\SlideFontSmall Använd \texttt{./} för program i den aktuella katalogen, eftersom \texttt{.} inte ingår i \texttt{PATH}."""
+      -> ("""Running your own programs:}""" + "\n" + """\begin{Code}[language=]""" + "\n" + """./programname""" + "\n" + """\end{Code}""" + "\n" + """{\SlideFontSmall Use \texttt{./} for programs in the current directory, since \texttt{.} is not in \texttt{PATH}."""),
+    // w01-intro-exercise:465, task title printed "ifstatement."
+    """Alternativ med \code{if}-sats och \code{if}-uttryck."""
+      -> ("""Alternatives with \code{if} statements and \code{if} expressions."""),
+    // w01-intro-exercise:1335-1336 (string interpolator task): printed s"Hej $name" and "placed in parentheses" for klammer (braces)
+    """Variablernas namn ska föregås med ett dollartecken , t.ex. \code{s"Hej $namn"}.""" + "\n" + """Om man vill evaluera ett uttryck placeras detta inom klammer direkt efter dollartecknet, t.ex."""
+      -> ("""The names of the variables must be preceded by a dollar sign, e.g. \code{s"Hello $name"}.""" + "\n" + """If you want to evaluate an expression, it is placed within curly braces directly after the dollar sign, e.g."""),
+    // w01-intro-exercise:1624, task title printed "java.lang.Integerhexadecimal literals"
+    """, hexadecimala litteraler, BigDecimal."""
+      -> (""", hexadecimal literals, BigDecimal."""),
+    // w01-intro-exercise:1709-1710, SOLUTION of task 33 (typeset in the solutions appendix), left Swedish
+    """(Om du tycker att \code{$g%1.3f}""" + "\n" + """ser kryptiskt ut, så kan du trösta dig med att du nu får chansen att föra vidare ett anrikt arv från det urgamla språket C och den sägenomspunna funktionen \code{printf} till kommande generationer av invigda kodmagiker.)"""
+      -> ("""(If you think that \code{$g%1.3f}""" + "\n" + """looks cryptic, you can console yourself that you now get the chance to pass on a rich heritage from the ancient language C and the legendary function \code{printf} to coming generations of initiated code wizards.)"""),
+    // w01-intro-lab-dod:13, second half (starts inside the footnote, closes it)
+    """Källkoden finns här: \url{https://github.com/lunduniversity/introprog-linux/}}, fortsättningsvis benämnt ILL."""
+      -> ("""The source code is here: \url{https://github.com/lunduniversity/introprog-linux/}}, hereafter called ILL."""),
+    // w01-intro-lab-dod:18
+    """Vad menas med att \enquote{gå till} en katalog?"""
+      -> ("""What does it mean to \enquote{go to} a directory?"""),
+    // w01-intro-lab-dod:19
+    """Att \enquote{gå till} en sökväg innebär att ändra ditt \texttt{working directory}. (ILL~1.7)"""
+      -> ("""\enquote{Going to} a path means changing your \texttt{working directory}. (ILL~1.7)"""),
+    // w01-intro-lab-dod:130
+    """Tips}: I \code{nano} betyder~~\code{^} (den lilla \enquote{hatten}) Control-knappen (\code{CTRL}) på tangentbordet."""
+      -> ("""Tip}: In \code{nano},~~\code{^} (the little \enquote{hat}) means the Control key (\code{CTRL}) on the keyboard."""),
+    // w01-intro-lab-dod:147
+    """Hantering av processer (ILL 3.3, 3.8)."""
+      -> ("""Process management (ILL 3.3, 3.8)."""),
   )
