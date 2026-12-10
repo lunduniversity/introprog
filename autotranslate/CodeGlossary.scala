@@ -685,6 +685,8 @@ object CodeGlossary:
     // Which English `hej` should have outside w11 is therefore a vocabulary decision across those files,
     // not a scoping detail, and it is asked separately in #990.
     "hej" -> "hi",
+    // the ssh-keygen comment in w09-setmap-lab-dod.tex:131, the only occurrence in the corpus
+    "valfri kommentar" -> "any comment",
     // the other lect-w11-context strings moved to perFileCodeStr below, where they belong: each occurs
     // in that file and nowhere else, so scoping them changes no English anywhere and gives the new
     // mechanism a real user instead of a placeholder.
