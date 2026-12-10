@@ -275,14 +275,12 @@ object Overrides:
     // ── w06-patterns-exercise: prose around Swedish domain-term \code{} identifiers (kept code) ──
     """En \textbf{förseglad typ} måste ha alla sina subtyper i en och samma kodfil.""" ->
       """A \textbf{sealed type} must have all its subtypes in one and the same source file.""",
-    """Skapa en funktion \code{def parafärg(f: Färg): Färg} i en editor, som med hjälp av ett match-uttryck returnerar parallellfärgen till en färg.""" ->
-      """Create a function \code{def parafärg(f: Färg): Färg} in an editor that, using a match expression, returns the parallel suit of a suit.""",
-    """Parallellfärgen till \code{Hjärter} är \code{Ruter} och vice versa, medan parallellfärgen till \code{Klöver} är \code{Spader} och vice versa.""" ->
-      """The parallel suit of \code{Hjärter} is \code{Ruter} and vice versa, while the parallel suit of \code{Klöver} is \code{Spader} and vice versa.""",
-    """Anropa \code{parafärg} med den ''glömda'' färgen. Hur lyder felmeddelandet? Är det ett kompileringsfel eller ett körtidsfel?""" ->
-      """Call \code{parafärg} with the ''forgotten'' suit. What does the error message say? Is it a compile-time error or a run-time error?""",
-    """Tänk på att denna gången är \code{Färg} inget \code{sealed trait}, utan istället en enumeration (\code{enum}). Klistra in funktionen i REPL.""" ->
-      """Note that this time \code{Färg} is not a \code{sealed trait}, but instead an enumeration (\code{enum}). Paste the function into the REPL.""",
+    // Re-keyed 2026-12-10 (w06-en): the inline \ifswedish switches added for the Suit rename had
+    // stranded these keys, so the cache printed "parallel color"; "same-colour suit" follows sameColourSuit.
+    """Anropa \ifswedish\code{parafärg}\else\code{sameColourSuit}\fi{} med den ''glömda'' färgen. Hur lyder felmeddelandet? Är det ett kompileringsfel eller ett körtidsfel?""" ->
+      """Call \code{sameColourSuit} with the ''forgotten'' suit. What does the error message say? Is it a compile-time error or a run-time error?""",
+    """Tänk på att denna gången är \ifswedish\code{Färg}\else\code{Suit}\fi{} inget \code{sealed trait}, utan istället en enumeration (\code{enum}). Klistra in funktionen i REPL.""" ->
+      """Note that this time \code{Suit} is not a \code{sealed trait}, but instead an enumeration (\code{enum}). Paste the function into the REPL.""",
     """Andra grenen passar med \code{Vector("hej")} och variablen \code{a} binds till \code{"hej"}.""" ->
       """The second branch matches \code{Vector("hej")} and the variable \code{a} is bound to \code{"hej"}.""",
     """Ett \code{Exception} kastas med felmeddelandet \textit{PANG!}.""" ->
@@ -371,14 +369,14 @@ object Overrides:
     // ── w06-patterns-exercise: prose around Swedish domain-term \code{} identifiers (kept as code) ──
     """De angivna parametrarna tilldelas namn, \code{vikt} får namnet \code{v} och \code{ärRutten} namnet \code{rutten} och skrivs sedan ut. Byts namnen dessa ges skrivs de ut i den omvända ordningen.""" ->
       """The given parameters are assigned names: \code{vikt} gets the name \code{v} and \code{ärRutten} the name \code{rutten}, and are then printed. If the given names are swapped, they are printed in the reverse order.""",
-    """Vi ska nu undersöka vad som händer om man glömmer en av case-grenarna i matchningen i \code{parafärg}. ''Glöm'' alltså avsiktligt en av case-grenarna och klistra in den nya \code{parafärg} med den ofullständiga matchningen.""" ->
-      """We will now investigate what happens if you forget one of the case branches in the match in \code{parafärg}. So deliberately ''forget'' one of the case branches and paste in the new \code{parafärg} with the incomplete match.""",
-    """Felmeddelandet fås av att REPL:en behandlar varje inmatning individuellt och tillåter därför inte att subtypen \code{Spader} ärver från  supertypen \code{Färg} eftersom denna var förseglad . Mer om detta senare i kursen...""" ->
-      """The error message arises because the REPL treats each input individually and therefore does not allow the subtype \code{Spader} to inherit from the supertype \code{Färg}, since the latter was sealed. More on this later in the course...""",
-    """Nu accepteras koden utan fel eftersom den förseglade typen \code{Färg} och alla dess subtyper (\code{Spader}, \code{Hjärter}, \code{Ruter}, \code{Klöver}) ligger i samma kodfil, inuti det yttre objektet \code{Kortlek}.""" ->
-      """Now the code is accepted without error because the sealed type \code{Färg} and all its subtypes (\code{Spader}, \code{Hjärter}, \code{Ruter}, \code{Klöver}) are in the same source file, inside the outer object \code{Kortlek}.""",
-    """Likt uppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function} så kan även här en \code{import}-sats skrivas för att nå medlemmarna i \code{Färg} utan punktnotation.""" ->
-      """Like in task \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}, here too an \code{import} statement can be written to reach the members of \code{Färg} without dot notation.""",
+    """Vi ska nu undersöka vad som händer om man glömmer en av case-grenarna i matchningen i \ifswedish\code{parafärg}\else\code{sameColourSuit}\fi. ''Glöm'' alltså avsiktligt en av case-grenarna och klistra in den nya \ifswedish\code{parafärg}\else\code{sameColourSuit}\fi{} med den ofullständiga matchningen.""" ->
+      """We will now investigate what happens if you forget one of the case branches in the match in \code{sameColourSuit}. So deliberately ''forget'' one of the case branches and paste in the new \code{sameColourSuit} with the incomplete match.""",
+    """Felmeddelandet fås av att REPL:en behandlar varje inmatning individuellt och tillåter därför inte att subtypen \ifswedish\code{Spader}\else\code{Spades}\fi{} ärver från  supertypen \ifswedish\code{Färg}\else\code{Suit}\fi{} eftersom denna var förseglad . Mer om detta senare i kursen...""" ->
+      """The error message arises because the REPL treats each input individually and therefore does not allow the subtype \code{Spades} to inherit from the supertype \code{Suit}, since the latter was sealed. More on this later in the course...""",
+    """Nu accepteras koden utan fel eftersom den förseglade typen \ifswedish\code{Färg}\else\code{Suit}\fi{} och alla dess subtyper (\ifswedish\code{Spader}\else\code{Spades}\fi, \ifswedish\code{Hjärter}\else\code{Hearts}\fi, \ifswedish\code{Ruter}\else\code{Diamonds}\fi, \ifswedish\code{Klöver}\else\code{Clubs}\fi) ligger i samma kodfil, inuti det yttre objektet \ifswedish\code{Kortlek}\else\code{Deck}\fi.""" ->
+      """Now the code is accepted without error, because the sealed type \code{Suit} and all its subtypes (\code{Spades}, \code{Hearts}, \code{Diamonds}, \code{Clubs}) are in the same source file, inside the outer object \code{Deck}.""",
+    """Likt uppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function} så kan även här en \code{import}-sats skrivas för att nå medlemmarna i \ifswedish\code{Färg}\else\code{Suit}\fi{} utan punktnotation.""" ->
+      """Like in task \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}, here too an \code{import} statement can be written to reach the members of \code{Suit} without dot notation.""",
     """Om ett kanske saknat värde packas in i en \code{Option} , finns det i en speciell slags samling som bara kan innehålla \emph{inget} eller \emph{något} värde, och alltså har antingen storleken \code{0} eller \code{1}.""" ->
       """If a possibly-missing value is wrapped in an \code{Option}, it lives in a special kind of collection that can contain only \emph{no} or \emph{some} value, and thus has either size \code{0} or \code{1}.""",
     """applicerar \code{def öka} till det enda elementen i \code{kanske}, 42. Denna funktion returnerar en \code{Some} med värdet 43 som tilldelas \code{merKanske}.""" ->
@@ -388,7 +386,7 @@ object Overrides:
     """Ändra i huvudprogrammet i enlighet med ovan ändringar så att \code{ärÄtvärd} anropas som en metod på de skördade grönsaksobjekten när de ätvärda ska filtreras ut.""" ->
       """Modify the main program in accordance with the changes above so that \code{ärÄtvärd} is called as a method on the harvested vegetable objects when the edible ones are to be filtered out.""",
     """Mönstret \code{namn @ delmönster} binder ett namn till hela det matchade värdet samtidigt som delmönstret plockar isär det:""" ->
-      """The pattern \code{namn @ delmönster} binds a name to the whole matched value while the subpattern takes it apart:""",
+      """The pattern \code{name @ subpattern} binds a name to the whole matched value, while the subpattern takes it apart:""",
 
     // ── w07-sequences-exercise: clean prose ──
     """Tyvärr så följer ordningen av ÄÅÖ inte svenska regler, men det ignorerar vi i fortsättningen för enkelhets skull; om du är intresserad av hur man kan fixa  detta, gör uppgift \ref{task:swedish-letter-ordering}.""" ->
@@ -849,8 +847,9 @@ object Overrides:
     // the whole pdf, not the module, when checking whether a literal is named in prose.
     // "is executed" is restored while here: the build's English dropped the Swedish `utförs` and
     // left the sentence without a main verb.
+    // w06-en: the prose named ejMening while the code says notTheMeaning.
     """appliceras ännu en gång på \code{ejMening} men denna gång inkluderas metoden \code{orElse}. Om ett värde inte existerar hos en \code{Option}, alltså är av typen \code{None}, så utförs koden i \code{orElse}-metoden som i detta fall skriver ut \textit{saknas} för värdet som saknas.""" ->
-      """is applied once more on \code{ejMening} but this time includes the method \code{orElse}. If a value does not exist for an \code{Option}, that is, it is of type \code{None}, then the code in the \code{orElse} method is executed, which in this case prints \textit{missing} for the missing value.""",
+      """is applied once more to \code{notTheMeaning}, but this time includes the method \code{orElse}. If a value does not exist for an \code{Option}, that is, it is of type \code{None}, then the code in the \code{orElse} method is executed, which in this case prints \textit{missing} for the missing value.""",
     // 6.2.1 Task 13's footnote, and the sentence it hangs off. One give-up row (identity, sv == en)
     // covers both, which is why this unit stayed Swedish while the two sentences before it, in a
     // different unit, translated fine.
@@ -928,8 +927,8 @@ Compile and run the program repeatedly with different input until all branches i
        "case branch, as the example below shows (note that \\code{v} and " +
        "\\ifswedish\\code{rutten}\\else\\code{rotten}\\fi{} do not need to be declared explicitly). " +
        "This is called \\textbf{pattern matching}. \nWhat is printed below?"),
-    """Skapa med hjälp av en editor igen en funktion \code{def parafärg(f: Färg): Färg}, nästintill likadan som den som vi skapade i deluppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. Funktionen ska återigen utnyttja match-uttryck för att returnera paralellfärgen till argumentet som ges.""" ->
-      """Using an editor again, create a function \code{def parafärg(f: Färg): Färg}, almost identical to the one we created in subtask \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. The function should again use a match expression to return the parallel suit of the given argument.""",
+    """Skapa med hjälp av en editor igen en funktion \ifswedish\code{def parafärg(f: Färg): Färg}\else\code{def sameColourSuit(f: Suit): Suit}\fi, nästintill likadan som den som vi skapade i deluppgift \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. Funktionen ska återigen utnyttja match-uttryck för att returnera paralellfärgen till argumentet som ges.""" ->
+      """Using an editor again, create a function \code{def sameColourSuit(f: Suit): Suit}, almost identical to the one we created in subtask \ref{task:match-sealedtrait}\ref{subtask:match-sealedtrait-function}. The function should again use a match expression to return the same-colour suit of the given argument.""",
     """Tredje grenen matchar \code{Vector("på", "dej")} där första värdet binds inte till någon variabel eftersom understreck finns på motsvarande plats, medan andra värdet binds till \code{b}.""" ->
       """The third branch matches \code{Vector("på", "dej")} where the first value is not bound to any variable because an underscore is in the corresponding place, while the second value is bound to \code{b}.""",
 
@@ -2050,4 +2049,249 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+    // ── chapter 6: lect-w06-matching/-exceptions/-equals, w06-patterns-exercise, w06-patterns-lab ──
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // Units that embed a Code/REPL block are written out whole, in English, because an Override
+    // value is used verbatim. A value that starts with a space continues a unit that opens right
+    // after a masked \code{} (`\code{lift}-metoden ...`): the splice is verbatim.
+    // w06 chaphead item, printed "try" (so the list read try, try); identity, catch is the keyword
+    """catch"""
+      -> ("""catch"""),
+    // w06 chaphead item, printed "gather"; identity, collect is the method name
+    """collect"""
+      -> ("""collect"""),
+    // lect-w06-matching:10, printed "is fully :" (the \Alert word was lost)
+    """Scalas typsystem är \Alert{fullständigt}:"""
+      -> ("""Scala's type system is \Alert{unified}:"""),
+    // lect-w06-matching:14, printed "more specific" (mindre = less)
+    """Inget värde har enbart typen \code{Nothing}; alla objekttyper är mindre specifika än så."""
+      -> ("""No value has only the type \code{Nothing}; all object types are less specific than that."""),
+    // lect-w06-matching:22 code comment, printed "will give"; it states the hashCode contract
+    """ska ge samma heltal om equals true"""
+      -> ("""must give the same integer if equals is true"""),
+    // lect-w06-matching:30 code comment, printed "runtime type casting uncertainty"
+    """osäker typkonvertering vid körtid"""
+      -> ("""unsafe type cast at runtime"""),
+    // lect-w06-matching:84 code comment; no åäö, so no cache row was ever made
+    """en annan subtyp"""
+      -> ("""another subtype"""),
+    // lect-w06-matching:116, was Swedish (compendium-todo 6.1.3)
+    """Med match-uttryck kan man också göra \Emph{mönstermatchning} mot case-klass-instanser, t.ex. för att på ett smidigt sätt undersöka om attribut har speciella värden."""
+      -> ("""With match expressions you can also do \Emph{pattern matching} on case class instances, e.g. to conveniently check whether attributes have particular values."""),
+    // lect-w06-matching:139 code comment, printed "split on a dot" (punkt = Point here)
+    """plocka isär en punkt"""
+      -> ("""take a point apart"""),
+    // lect-w06-matching:143, printed "a Constructor patterns"
+    """kallas ett \Emph{konstruktormönster}."""
+      -> ("""is called a \Emph{constructor pattern}."""),
+    // lect-w06-matching:187, slide title, printed "Check if it matches match-expression"
+    """Kolla om det passar med \texttt{match}-uttryck"""
+      -> ("""Checking for a match with \texttt{match} expressions"""),
+    // lect-w06-matching:234, printed "Parentheses after match optional on a new line case."
+    """Klammerparenteser efter \code{match} valfria om \code{case} på ny rad."""
+      -> ("""Curly braces after \code{match} are optional if \code{case} is on a new line."""),
+    // lect-w06-matching:236, printed "Klammernessers are not needed" (compendium-todo 6.1.7)
+    """Klammerparenteser behövs ej efter \code{=>} vid många rader."""
+      -> ("""Curly braces are not needed after \code{=>} for several lines."""),
+    // lect-w06-matching:247, printed "a so-called garden"; the unit embeds a clamped Code block, kept as is
+    """Man kan stoppa in en s.k \Emph{gard}  innan pilen \code{=>} för att villkora matchningen: (notera \code{if} utan \code{then})""" + "\n" + """\ifswedish""" + "\n" + """\begin{Code}""" + "\n" + """val g = scala.io.StdIn.readLine("Ange en grönsak: ")""" + "\n" + """val smak = g match """ + "\n" + """  case "gurka" if math.random() > 0.5 => "gott ibland!"""" + "\n" + """  case "tomat" => "jättegott!"""" + "\n" + """  case "broccoli" => "ganska gott..."""" + "\n" + """  case _ => "mindre gott..."""" + "\n" + """\end{Code}""" + "\n" + """\else""" + "\n" + """\begin{Code}""" + "\n" + """val g = scala.io.StdIn.readLine("Enter a vegetable: ")""" + "\n" + """val taste = g match """ + "\n" + """  case "cucumber" if math.random() > 0.5 => "tasty sometimes!"""" + "\n" + """  case "tomato" => "very tasty!"""" + "\n" + """  case "broccoli" => "quite tasty..."""" + "\n" + """  case _ => "less tasty..."""" + "\n" + """\end{Code}""" + "\n" + """\fi{}""" + "\n" + """\code{case}-grenen med gard ger bara en lyckad matchning"""
+      -> ("""You can put a so-called \Emph{guard} before the arrow \code{=>} to make the match conditional: (note \code{if} without \code{then})""" + "\n" + """\ifswedish""" + "\n" + """\begin{Code}""" + "\n" + """val g = scala.io.StdIn.readLine("Ange en grönsak: ")""" + "\n" + """val smak = g match """ + "\n" + """  case "gurka" if math.random() > 0.5 => "gott ibland!"""" + "\n" + """  case "tomat" => "jättegott!"""" + "\n" + """  case "broccoli" => "ganska gott..."""" + "\n" + """  case _ => "mindre gott..."""" + "\n" + """\end{Code}""" + "\n" + """\else""" + "\n" + """\begin{Code}""" + "\n" + """val g = scala.io.StdIn.readLine("Enter a vegetable: ")""" + "\n" + """val taste = g match """ + "\n" + """  case "cucumber" if math.random() > 0.5 => "tasty sometimes!"""" + "\n" + """  case "tomato" => "very tasty!"""" + "\n" + """  case "broccoli" => "quite tasty..."""" + "\n" + """  case _ => "less tasty..."""" + "\n" + """\end{Code}""" + "\n" + """\fi{}""" + "\n" + """The \code{case} branch with a guard only gives a successful match"""),
+    // lect-w06-matching:347, printed "Upon successful matching transformed the value"; the unit embeds a clamped Code block, kept as is
+    """Antag att vi har nedan oäkta funktion \code{f} som vi vill matcha på:""" + "\n" + """\ifswedish""" + "\n" + """\begin{Code}""" + "\n" + """def f() =   // Vilken returtyp härleds av kompilatorn? """ + "\n" + """  if math.random() < 0.5 then 42 + math.random() """ + "\n" + """  else s"gurka ${math.random()}"""" + "\n" + """\end{Code}""" + "\n" + """\else""" + "\n" + """\begin{Code}""" + "\n" + """def f() =   // Which return type does the compiler infer?""" + "\n" + """  if math.random() < 0.5 then 42 + math.random() """ + "\n" + """  else s"cucumber ${math.random()}"""" + "\n" + """\end{Code}""" + "\n" + """\fi{}""" + "\n" + """\pause """ + "\n" + """Med en typannotering efter en variabel får man ett \Emph{typat mönster} . Vid lyckad matchning \Alert{omvandlas} värdet till den specifika typen och binds till variabeln."""
+      -> ("""Suppose we have the impure function \code{f} below, which we want to match on:""" + "\n" + """\ifswedish""" + "\n" + """\begin{Code}""" + "\n" + """def f() =   // Vilken returtyp härleds av kompilatorn? """ + "\n" + """  if math.random() < 0.5 then 42 + math.random() """ + "\n" + """  else s"gurka ${math.random()}"""" + "\n" + """\end{Code}""" + "\n" + """\else""" + "\n" + """\begin{Code}""" + "\n" + """def f() =   // Which return type does the compiler infer?""" + "\n" + """  if math.random() < 0.5 then 42 + math.random() """ + "\n" + """  else s"cucumber ${math.random()}"""" + "\n" + """\end{Code}""" + "\n" + """\fi{}""" + "\n" + """\pause """ + "\n" + """With a type annotation after a variable you get a \Emph{typed pattern}. On a successful match, the value is \Alert{converted} to the specific type and bound to the variable."""),
+    // lect-w06-matching:411, printed "Matchable introduced in Scala 3 with opaque type alias as guaranteed never boxed"; the unit opens after \code{Matchable}
+    """infördes i Scala 3 med \Emph{opaka typalias} som garanterat aldrig boxas men inte kan mönstermatchas. (Ingår ej i denna kurs.)"""
+      -> (""" was introduced in Scala 3 together with \Emph{opaque type aliases}, which are guaranteed never to be boxed but cannot be pattern matched. (Not part of this course.)"""),
+    // lect-w06-matching:664, printed "Fallgrop"; brace-unbalanced like the key
+    """Fallgrop}: matcha \Alert{värde} som börjar med \Alert{liten} bokstav."""
+      -> ("""Pitfall}: matching a \Alert{value} that starts with a \Alert{lowercase} letter."""),
+    // lect-w06-matching:795, printed "_ confirms" (kvittar = does not matter)
+    """matchar om 3 element, \_ kvittar"""
+      -> ("""matches if 3 elements, \_ does not matter"""),
+    // lect-w06-matching:797, printed "tail receipt"
+    """intresserad av första, svans kvittar"""
+      -> ("""interested in the first, the tail does not matter"""),
+    // lect-w06-matching:826, printed "curly braces are neededcase when using match" -- the meaning was reversed
+    """Notera att \Alert{krullparentes behövs} vid \code{case} utan \code{match}."""
+      -> ("""Note that \Alert{curly braces are needed} for \code{case} without \code{match}."""),
+    // lect-w06-exceptions:41, printed "Memory is lost."
+    """Minnet är slut."""
+      -> ("""Out of memory."""),
+    // lect-w06-exceptions:55, printed "With the function require(b), a IllegalArgumentException" -- no verb
+    """Med funktionen \code{require(b)} skapas ett"""
+      -> ("""The function \code{require(b)} creates an"""),
+    // lect-w06-exceptions:57, printed "With the function assert(b), a AssertionError" -- no verb
+    """Med funktionen \code{assert(b)} skapas ett"""
+      -> ("""The function \code{assert(b)} creates an"""),
+    // lect-w06-exceptions:69, slide title, printed "with primitives throw"
+    """Kasta undantag direkt med primitiva"""
+      -> ("""Throw exceptions directly with the primitive"""),
+    // lect-w06-exceptions:87, printed "encloses code ... in."; brace-unbalanced like the key
+    """kapslar in} kod som kan ge undantag."""
+      -> ("""encapsulates} code that can throw exceptions."""),
+    // lect-w06-equals:17, printed "Överskugga equals" and "Shadowing equals" (överskugga = override)
+    """Svårare: Gör fördjupningsuppgifterna  \textit{''Överskugga \code{equals}''} och \textit{''Överskugga equals vid arv''} om du vill se hur en \Emph{komplett} \code{equals} ska se ut som fungerar \Alert{i alla lägen}."""
+      -> ("""Harder: Do the deep-dive tasks \textit{''Override \code{equals}''} and \textit{''Override equals in inheritance''} if you want to see what a \Emph{complete} \code{equals} that works \Alert{in all situations} looks like."""),
+    // lect-w06-equals:29, printed "for types like not have no subtypes"
+    """Recept för implementation av \code{equals} som fungerar för typer som \Alert{inte} har några subtyper:"""
+      -> ("""A recipe for implementing \code{equals} that works for types that have \Alert{no} subtypes:"""),
+    // lect-w06-equals:45, printed "A type-safe ... test that guarantees only compares"
+    """Ett \Alert{typsäkrare} innehållslikhetstest som \Emph{garanterat} bara jämför en gurka med en gurka och inget annat:"""
+      -> ("""A \Alert{more type-safe} structural equality test that is \Emph{guaranteed} to compare a cucumber only with a cucumber and nothing else:"""),
+    // lect-w06-equals:58, printed "Before this method:" (inför = introduce)
+    """Inför denna metod:"""
+      -> ("""Introduce this method:"""),
+    // lect-w06-equals:58, printed "If a subclass is needed, override."
+    """Observera att typen på parametern ska vara \code{Any}. Om subklass behövs \code{override}."""
+      -> ("""Note that the parameter type must be \code{Any}. In a subclass, \code{override} is needed."""),
+    // lect-w06-equals:62, printed "Before the method equals"
+    """Inför metoden \code{equals} och var noga med att parametern har typen \code{Any}:"""
+      -> ("""Introduce the method \code{equals}, and make sure that the parameter has the type \code{Any}:"""),
+    // lect-w06-equals:100, printed "universal equality" twice on one slide
+    """Detta kalla \Emph{multiversell likhet}."""
+      -> ("""This is called \Emph{multiversal equality}."""),
+    // lect-w06-equals:110, printed "You misses write" (compendium-todo 6.1.32)
+    """Du \Emph{slipper} skriva \code{derives CanEqual} om du gör:"""
+      -> ("""You \Emph{do not need to} write \code{derives CanEqual} if you do:"""),
+    // w06-patterns-exercise:250, Task 4, printed "the parallel color to a color" (färg = suit here)
+    """Skapa en funktion \ifswedish\code{def parafärg(f: Färg): Färg}\else\code{def sameColourSuit(f: Suit): Suit}\fi{} i en editor, som med hjälp av ett match-uttryck returnerar parallellfärgen till en färg."""
+      -> ("""In an editor, create a function \ifswedish\code{def parafärg(f: Färg): Färg}\else\code{def sameColourSuit(f: Suit): Suit}\fi{} that uses a match expression to return the suit of the same colour as a given suit."""),
+    // w06-patterns-exercise:250, Task 4, printed "parallel color"
+    """Parallellfärgen till \ifswedish\code{Hjärter}\else\code{Hearts}\fi{} är \ifswedish\code{Ruter}\else\code{Diamonds}\fi{} och vice versa, medan parallellfärgen till \ifswedish\code{Klöver}\else\code{Clubs}\fi{} är \ifswedish\code{Spader}\else\code{Spades}\fi{} och vice versa."""
+      -> ("""The same-colour suit of \ifswedish\code{Hjärter}\else\code{Hearts}\fi{} is \ifswedish\code{Ruter}\else\code{Diamonds}\fi{} and vice versa, while the same-colour suit of \ifswedish\code{Klöver}\else\code{Clubs}\fi{} is \ifswedish\code{Spader}\else\code{Spades}\fi{} and vice versa."""),
+    // w06-patterns-exercise:558, Task 8, printed "In Java3 uses the value null"
+    """I Java\footnote{Scala har också \code{null} men det behövs bara vid samverkan med Java-kod.} används värdet \code{null} för att indikera att en referens saknar värde."""
+      -> ("""In Java\footnote{Scala also has \code{null}, but it is only needed when interacting with Java code.} the value \code{null} is used to indicate that a reference has no value."""),
+    // w06-patterns-exercise:747, Task 10, printed "with a large T"
+    """I paketet \code{scala.util} finns typen \code{Try} med stort T som är som en slags samling som kan innehålla antingen ett ''lyckat'' eller ''misslyckat'' värde."""
+      -> ("""The package \code{scala.util} has the type \code{Try}, with a capital T, which is a kind of collection that can contain either a ''successful'' or a ''failed'' value."""),
+    // w06-patterns-exercise:954, Task 11; the Swedish names the predicate the previous item removes (w06-patterns-exercise:954), and the solution calls isEdible
+    """Ändra i huvudprogrammet i enlighet med ovan ändringar så att \ifswedish\code{ärÄtvärd}\else\code{isWorthEating}\fi{} anropas som en metod på de skördade grönsaksobjekten när de ätvärda ska filtreras ut."""
+      -> ("""Change the main program in line with the changes above, so that \ifswedish\code{ärÄtvärd}\else\code{isEdible}\fi{} is called as a method on the harvested vegetable objects when the edible ones are filtered out."""),
+    // w06-patterns-exercise:1331, Task 17, printed "Before the abstract method"
+    """Inför nedan abstrakta metod \code{===} i traiten \code{polynomial.Term} i uppgift \ref{task:polynomial} på sidan \pageref{task:polynomial} och överskugga den sedan i alla subklasser till Term."""
+      -> ("""Introduce the abstract method \code{===} below in the trait \code{polynomial.Term} in task \ref{task:polynomial} on page \pageref{task:polynomial}, and then override it in all subclasses of Term."""),
+    // w06-patterns-exercise:1352, Task 18 title and its solution, printed "Shadow equals"
+    """Överskugga \code{equals} med innehållslikhet även för icke-finala klasser."""
+      -> ("""Override \code{equals} with structural equality for non-final classes too."""),
+    // w06-patterns-exercise:1386, Task 18, printed "If you override a other equals method"
+    """Om du överskuggar en \textit{annan} equals än den standard-equals som finns i \code{AnyRef}, vill du förmodligen börja det logiska uttrycket med att anropa superklassens equals-metod:""" + "\n" + """ \code{super.equals(that) && } men du får fundera noga på vad likhet av underklasser egentligen ska innebära i ditt speciella fall."""
+      -> ("""If you override an equals \textit{other} than the standard equals in \code{AnyRef}, you probably want to start the logical expression by calling the superclass's equals method:""" + "\n" + """ \code{super.equals(that) && }, but you have to think carefully about what equality of subclasses should really mean in your particular case."""),
+    // w06-patterns-exercise:1069, Task 12, överskugga = override
+    """Överskugga metoderna \code{equals} och \code{hashCode}."""
+      -> ("""Override the methods \code{equals} and \code{hashCode}."""),
+    // w06-patterns-exercise:126, Task 1 solution, printed "Gardens requirements"
+    """Gardens krav måste uppfyllas för att det ska matcha som vanligt."""
+      -> ("""The guard's condition must be satisfied for the branch to match as usual."""),
+    // w06-patterns-exercise:342, Task 5 solution, printed "A sealed supertyp"
+    """En förseglad supertyp innebär att programmeraren redan vid kompileringstid får en varning om ett fall inte täcks och i sånt fall vilket av undertyperna, liksom annan hjälp av kompilatorn."""
+      -> ("""A sealed supertype means that the programmer gets a warning already at compile time if a case is not covered, and which of the subtypes it is, as well as other help from the compiler."""),
+    // w06-patterns-exercise:620, Task 8 solution, printed "but is worthless"
+    """blir en \code{Option} som håller \code{Int} men är utan något värde, kallas då \code{None}."""
+      -> ("""becomes an \code{Option} that holds \code{Int} but has no value; this is called \code{None}."""),
+    // w06-patterns-exercise:641, Task 8 solution, named ejMening while the code says notTheMeaning
+    """appliceras på \code{ejMening} men eftersom inget värde existerar fortsätter denna vara \code{None}."""
+      -> ("""is applied to \code{notTheMeaning}, but since no value exists, it remains \code{None}."""),
+    // w06-patterns-exercise:652, Task 8 solution, was Swedish
+    """Som i föregående rad men denna gång används \code{getOrElse} som om den \code{Option} som returneras saknar ett värde, alltså är av typen \code{None}, returnerar 0 istället."""
+      -> ("""As in the previous line, but this time \code{getOrElse} is used, so that if the returned \code{Option} has no value, that is, is \code{None}, 0 is returned instead."""),
+    // w06-patterns-exercise:653, Task 8 solution, was Swedish (the second sentence of the item above)
+    """Eftersom \code{xs} har minst ett värde så är den \code{Option} som returneras inte \code{None} och ger samma värde som i föregående, 42."""
+      -> ("""Since \code{xs} has at least one value, the returned \code{Option} is not \code{None}, and it gives the same value as before, 42."""),
+    // w06-patterns-exercise:659, Task 8 solution, printed "returns a e empty vector a None"
+    """Liksom föregående rad returnerar \code{headOption} på den tomma vektorn \code{e} en \code{None}. När  \code{get}-metoden försöker hämta ett värde från en \code{None} som saknar värde ger detta upphov till ett körtidsfel."""
+      -> ("""Like the previous line, \code{headOption} on the empty vector \code{e} returns a \code{None}. When the \code{get} method tries to fetch a value from a \code{None}, which has no value, this causes a runtime error."""),
+    // w06-patterns-exercise:665, Task 8 solution, printed "lift-the method"; the unit opens after \code{lift}
+    """-metoden hämtar det eventuella värdet på plats 0  i \code{xs} och returnerar den i en \code{Option} som blir \code{Some(42)}."""
+      -> (""" method fetches the value, if any, at index 0 in \code{xs} and returns it in an \code{Option}, which becomes \code{Some(42)}."""),
+    // w06-patterns-exercise:666, Task 8 solution, printed "lift-the method"
+    """-metoden försöker hämta elementet på plats 1000 i \code{xs}, eftersom detta inte existerar returneras \code{None}."""
+      -> (""" method tries to fetch the element at index 1000 in \code{xs}; since it does not exist, \code{None} is returned."""),
+    // w06-patterns-exercise:668, Task 8 solution, printed "find-the method is called" (two identical units)
+    """-metoden anropas på \code{xs}-vektorn."""
+      -> (""" method is called on the vector \code{xs}."""),
+    // w06-patterns-exercise:670, Task 8 solution, printed "findThe method is called"
+    """-metoden anropas på \code{e}-vektorn och skriver ut \textit{HITTAT!} om ett element under 42 hittas."""
+      -> (""" method is called on the vector \code{e} and prints \textit{FOUND!} if an element below 42 is found."""),
+    // w06-patterns-exercise:673, Task 8 solution, printed "uses a getOrElse-expression or similar so the program will not crash either"
+    """har inte samma problem som dessa, används ett \code{getOrElse}-uttryck eller dylikt så kraschar inte heller programmet."""
+      -> ("""does not have the same problem as these: if a \code{getOrElse} expression or similar is used, the program does not crash either."""),
+    // w06-patterns-exercise:718, Task 9 solution, was Swedish; the task throws "error error error"
+    """En typ av \code{Exception}, \code{IllegalArgumentException}, kastas med felmeddelandet \textit{fel fel fel}."""
+      -> ("""A kind of \code{Exception}, \code{IllegalArgumentException}, is thrown with the error message \textit{error error error}."""),
+    // w06-patterns-exercise:723, Task 9 solution, printed "OutOfMemoryErrorif the program"
+    """, om programmet får slut på minne."""
+      -> (""", if the program runs out of memory."""),
+    // w06-patterns-exercise:812, Task 10 solution, printed "instead of trying to catch the exception"
+    """Metoden \code{getOrElse} anropas på den \code{Failure} som finns i \code{badOpt}. Eftersom detta är en \code{Exception} utförs \code{orElse}-biten istället för att undantaget försöker hämtas."""
+      -> ("""The method \code{getOrElse} is called on the \code{Failure} in \code{badOpt}. Since this is an \code{Exception}, the \code{orElse} part runs instead of an attempt to fetch the value."""),
+    // w06-patterns-exercise:822, Task 10 solution, printed "and therefore the return type is."
+    """Detta innebär att den även är en subtyp av \code{String} vilket implicerar att \code{String} inkluderar både strängar och \code{Nothing} och därav blir returtypen."""
+      -> ("""This means that it is also a subtype of \code{String}, which implies that \code{String} includes both strings and \code{Nothing}, and so \code{String} becomes the return type."""),
+    // w06-patterns-exercise:1040, Task 11 solution, printed "rather depend on the availability of vegetables, then the polyvariant alternative"
+    """Fördelarna med \code{match}-versionen, och mönstermatchning i sig, är att det är väldigt lätt att göra ändringar på hur matchningen sker. Detta innebär att det skulle vara väldigt lätt att ändra definitionen för ätbarheten. Skulle dock dessa inte ändras ofta utan snarare grönsaksutbudet så kan det polyformistiska alternativet vara att föredra. Detta eftersom det skulle implementeras och ändras lättare än mönstermatchningen vid byte av grönsaker."""
+      -> ("""The advantage of the \code{match} version, and of pattern matching in itself, is that it is very easy to change how the matching is done. This means that it would be very easy to change the definition of edibility. If, however, that rarely changes, but the range of vegetables does, the polymorphic alternative may be preferable, since it would be easier to implement and change than the pattern matching when vegetables are swapped."""),
+    // w06-patterns-exercise:1119, Task 12 solution; the Swedish has a bare ärÄtbar outside \ifswedish (w06-patterns-exercise:1119), so the English lost the name
+    """En klass \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} skapas med parametrarna \ifswedish\code{vikt}\else\code{weight}\fi{} av typen \code{Int} och ärÄtbar av typen \code{Boolean}."""
+      -> ("""A class \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} is created with the parameters \ifswedish\code{vikt}\else\code{weight}\fi{} of type \code{Int} and \code{isEdible} of type \code{Boolean}."""),
+    // w06-patterns-exercise:1123, Task 12 solution, printed "==The equals-method"
+    """(\code{equals})-metoden jämför g1 med g2 och returnerar \code{true}."""
+      -> ("""The \code{==} (\code{equals}) method compares g1 with g2 and returns \code{true}."""),
+    // w06-patterns-exercise:1124, Task 12 solution, printed "==The equals-method"
+    """(\code{equals})-metoden jämför g1 med g3 och returnerar \code{false}."""
+      -> ("""The \code{==} (\code{equals}) method compares g1 with g3 and returns \code{false}."""),
+    // w06-patterns-exercise:1167, Task 12 solution, printed "g1 == g3 false gave structural equality despite content similarity"
+    """I deluppgift a gav \code{g1 == g3 false} trots innehållslikhet."""
+      -> ("""In subtask a, \code{g1 == g3} gave \code{false} despite equal content."""),
+    // w06-patterns-exercise:1211, Task 17 solution, printed "(e.g., gives Const(1) * x the term x)"
+    """Metoden \code{*} multiplicerar termer (t.ex. ger \code{Const(1) * x} termen \code{x}) och upphöjningsmetoden ger en ny term med uppdaterad exponent."""
+      -> ("""The method \code{*} multiplies terms (e.g. \code{Const(1) * x} gives the term \code{x}), and the power method gives a new term with an updated exponent."""),
+    // w06-patterns-exercise:1252, Task 15 title
+    """Fånga undantag med \code{catch} i Java och Scala."""
+      -> ("""Catch exceptions with \code{catch} in Java and Scala."""),
+    // w06-patterns-exercise:1263, Task 15 solution, was Swedish; the unit embeds the Code block, written out in English
+    """I Scala är \code{try}-\code{catch} ett \textbf{uttryck} som ger ett värde, så \code{input} och \code{output} kan bindas med \code{val} direkt från resultatet i stället för att (som i Java) först deklarera oinitialiserade variabler:""" + "\n" + """\begin{Code}""" + "\n" + """@main def TryCatch(args: String*): Unit =""" + "\n" + """  val (input, output) =""" + "\n" + """    if args(0) == "safe" then""" + "\n" + """      try""" + "\n" + """        val in = args(1).toInt""" + "\n" + """        println("Skyddad division!")""" + "\n" + """        (in, 42 / in)""" + "\n" + """      catch""" + "\n" + """        case e: Exception =>""" + "\n" + """          println("Undantag fångat: " + e)""" + "\n" + """          println("Dividerar ändå med säker default!")""" + "\n" + """          (1, 42 / 1)""" + "\n" + """    else""" + "\n" + """      val in = args(0).toInt""" + "\n" + """      println("Oskyddad division!")""" + "\n" + """      (in, 42 / in)""" + "\n" + """  println(s"42 / $input == $output")""" + "\n" + """\end{Code}""" + "\n" + """Programmet beter sig precis som Java-versionen."""
+      -> ("""In Scala, \code{try}-\code{catch} is an \textbf{expression} that gives a value, so \code{input} and \code{output} can be bound with \code{val} directly from the result, instead of (as in Java) first declaring uninitialized variables:""" + "\n" + """\begin{Code}""" + "\n" + """@main def TryCatch(args: String*): Unit =""" + "\n" + """  val (input, output) =""" + "\n" + """    if args(0) == "safe" then""" + "\n" + """      try""" + "\n" + """        val in = args(1).toInt""" + "\n" + """        println("Protected division!")""" + "\n" + """        (in, 42 / in)""" + "\n" + """      catch""" + "\n" + """        case e: Exception =>""" + "\n" + """          println("Exception caught: " + e)""" + "\n" + """          println("Dividing anyway with a safe default!")""" + "\n" + """          (1, 42 / 1)""" + "\n" + """    else""" + "\n" + """      val in = args(0).toInt""" + "\n" + """      println("Unprotected division!")""" + "\n" + """      (in, 42 / in)""" + "\n" + """  println(s"42 / $input == $output")""" + "\n" + """\end{Code}""" + "\n" + """The program behaves exactly like the Java version."""),
+    // w06-patterns-exercise:1283, Task 15 solution, printed "Scalas try-"
+    """De viktigaste skillnaderna: Scalas \code{try}-\code{catch} returnerar ett värde (här en tupel), \code{catch} använder mönstermatchning (\code{case e: Exception =>}), och Scala kräver varken att undantag fångas eller deklareras."""
+      -> ("""The main differences: Scala's \code{try}-\code{catch} returns a value (here a tuple), \code{catch} uses pattern matching (\code{case e: Exception =>}), and Scala requires neither that exceptions are caught nor that they are declared."""),
+    // w06-patterns-exercise:1256, Task 15, printed "Scalas try-catch"
+    """Gör motsvarande program i Scala som visas i uppgift \ref{task:javatry}, men utnyttja att Scalas \code{try}-\code{catch} är ett uttryck."""
+      -> ("""Write the corresponding program in Scala to the one shown in task \ref{task:javatry}, but make use of the fact that Scala's \code{try}-\code{catch} is an expression."""),
+    // w06-patterns-exercise:1527, Task 22 solution, printed "value and path" (värd = host)
+    """Här plockas värd och sökväg ut ur en http-adress:"""
+      -> ("""Here the host and the path are extracted from an http address:"""),
+    // w06-patterns-exercise:1562, Task 21, printed "as if sitting at a table" (liggande stol = long division)
+    """Ledtråd.} Polynomdivision är en öppen och klurig uppgift: gör som vid liggande stol --- dividera upprepat den ledande termen i resten med den ledande termen i nämnaren, multiplicera och subtrahera tills restens grad är mindre än nämnarens."""
+      -> ("""Hint.} Polynomial division is an open and tricky task: do it as in long division -- repeatedly divide the leading term of the remainder by the leading term of the divisor, multiply and subtract until the degree of the remainder is less than that of the divisor."""),
+    // w06-patterns-lab:65, printed "Required Requirements"
+    """Obligatoriska krav"""
+      -> ("""Mandatory requirements"""),
+    // w06-patterns-lab:73, printed "It will score points to dig tunnels."
+    """Det ska ge poäng att gräva tunnlar."""
+      -> ("""Digging tunnels should give points."""),
+    // w06-patterns-lab:99, printed "It will be much faster to get started compared to digging in the ground"
+    """Det ska gå fortare att gå i gångar jämfört med att gräva i jord."""
+      -> ("""Moving through existing tunnels should be faster than digging through soil."""),
+    // w06-patterns-lab:108, printed "describe them in your submission" (redovisning = the lab presentation)
+    """Studera någon annans spel och ge din kamrat minst ett tips om hur kodens läsbarhet kan förbättras. Skriv ner dina tips och beskriv dem vid redovisningen."""
+      -> ("""Study someone else's game and give your classmate at least one tip on how the readability of the code could be improved. Write down your tips and describe them when you present your lab."""),
+    // w06-patterns-lab:118, printed "Run compilation with --watch under change tracking"
+    """Många små steg.} Kör kompilering under ändringsbevakning med \code{--watch} i ett eget terminalfönster, så att du vid varje ändring kan rätta ev. kompileringsfel."""
+      -> ("""Many small steps.} Run the compiler in watch mode with \code{--watch} in a terminal window of its own, so that you can fix any compile errors after each change."""),
+    // w06-patterns-lab:120, printed "Before good names."
+    """Inför bra namn}. Din kod blir lättare att läsa och ändra i om du hittar på bra namn på medlemmar och lägger dem på lämpligt ställe."""
+      -> ("""Introduce good names}. Your code becomes easier to read and change if you come up with good names for members and put them in suitable places."""),
+    // w06-patterns-lab:163, printed "with your mentor"
+    """Diskutera gärna med handledare om du är osäker på hur de koddelar du utvecklat i föregående veckas övning \ref{exe:classes:labprep}, klasserna \code{Pos}, \code{KeyControl}, \code{Mole} och \code{BlockWindow}, är tänkta att samverka."""
+      -> ("""Feel free to discuss with a teaching assistant if you are unsure how the code parts you developed in last week's exercise \ref{exe:classes:labprep}, the classes \code{Pos}, \code{KeyControl}, \code{Mole} and \code{BlockWindow}, are meant to work together."""),
+    // w06-patterns-lab:183, printed "If no events are to be handled, return Undefined."
+    """Om ingen händelse finns att behandla returneras \code{Undefined}. Använd en loop som betar av alla händelser tills \code{Undefined} påträffas, enligt nedan:"""
+      -> ("""If there is no event to handle, \code{Undefined} is returned. Use a loop that works through all events until \code{Undefined} is encountered, as below:"""),
+    // w06-patterns-lab:201, printed "Flame-free graphics."
+    """Flimmerfri grafik.} För att minska mängden flimmer  är det bäst att i varje iteration i spel-loopen (1) bara rita om det som ändrats för att minimera tiden som spenderas på att rita, och (2) vid ändringar rita nya delar före att gamla delar raderas."""
+      -> ("""Flicker-free graphics.} To reduce flicker, it is best in each iteration of the game loop to (1) redraw only what has changed, to minimize the time spent drawing, and (2) when something changes, draw new parts before erasing old ones."""),
+    // w06-patterns-lab:155 code comment, printed "fills" (sudda = erase)
+    """flyttar, ritar, suddar, etc."""
+      -> ("""moves, draws, erases, etc."""),
   )

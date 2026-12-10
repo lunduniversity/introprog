@@ -1201,7 +1201,15 @@ object CodeGlossary:
     // (`stormvind`), and a second entry for one file in one map is silently discarded.
     // No echoes to pair with: these REPL blocks show input lines only, since the task asks the
     // reader to explain what each line does rather than showing its output.
+    // lect-w06-matching:195 (6.1.7): the one unclamped `case "tomat" => "jättegott!"`. The cache
+    // renders that literal "awesome!", while the clamped English versions of the same demo on the
+    // slides before and after it say "very tasty!". Scoped: other files use `jättegott` freely.
+    "lect-w06-matching" -> Map("jättegott!" -> "very tasty!"),
     "w06-patterns-exercise" -> Map(
+      // Task 7's `case Vector() => "tom"` (w06-patterns-exercise:521), approved by Hans 2026-12-10
+      // with the rest of the `tom`/`beskriv`/`hela`/`första` family, whose solution REPLs are clamped.
+      // No echo to pair with here: the Task 7 transcript never matches an empty vector.
+      "tom" -> "empty",
       // the inline mention `\code{val x = "urka"}` in Task 6's solution, which sits OUTSIDE the
       // unit the override covers and must follow the demo's English value. The Swedish REPL block
       // keeps "urka": it is inside \ifswedish, and clamped regions are skipped entirely.
