@@ -2202,9 +2202,6 @@ Digging tunnels and catching block worms give points.""",
     // lect-w03-functions:959, printed "You misses an error message"
     """Du \Alert{slipper} felmeddelande som beror på att du ännu inte skrivit klart..."""
       -> ("""You \Alert{avoid} error messages caused by code you have not finished writing yet..."""),
-    // lect-w03-functions:63, slide-only list item, printed "functions that return values"
-    """funktioner som äkta värden"""
-      -> ("""functions as first-class values"""),
     // lect-w03-functions:52, slide-only title, printed "If this week's topic"
     """Om veckans tema: Funktioner"""
       -> ("""About this week's topic: Functions"""),
