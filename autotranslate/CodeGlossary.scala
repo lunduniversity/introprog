@@ -37,16 +37,20 @@ object CodeGlossary:
     // \begin{Code} block alone would have left the quiz asking about `Punkt.x` against a block
     // declaring `Point`, and a student pasting the block as instructed would get "Not found" where
     // the quiz gives "value is not a member of object". #1024 has landed, so both halves move together.
-    // Length-preserving on purpose -- Punkt/Point are both 5 chars and Singelpunkt/SinglePoint both
-    // 11 -- so the quiz table's hand-aligned column padding (`\code|Punkt.x    |`) still lines up.
+    // Singelpunkt/PtSingleton are both 11 chars; Punkt -> Pt is 3 shorter. The quiz cells' padding
+    // (`\code|Punkt.x    |`) is harmless inside a table cell. Task 2's two declarations are aligned
+    // by hand, so that block is clamped in w05-classes-exercise.tex with English written out.
     // Census with renderCodeIds and a marker value: 31 code-region lines for `Punkt`, 8 for
     // `Singelpunkt`. Every one outside w05-classes-exercise, its old- twin and the two generated quiz
     // files is a `%`-commented REPL transcript in w09-setmap-exercise -- 0 live lines there.
-    // Only `Punkt` is added: `Singelpunkt -> SinglePoint` was already ratified further down, and it
+    // Only `Punkt` is added: `Singelpunkt` was already in the glossary further down, and it
     // simply had nothing to act on until #1024 made the pipe-delimited quiz rows reachable.
-    // `Coord`, not `Point` (BR, 2026-12-06): task 8 of the same chapter declares `case class Point`,
-    // and the Swedish keeps the two classes apart by name (Punkt vs Point). Coord is also 5 chars.
-    "Punkt" -> "Coord",
+    // Not `Point`: task 3 of the same chapter declares its own `class Point` right after
+    // "Klassen Punkt i föregående uppgift", so the two classes must differ by name.
+    // `Pt`/`PtSingleton` (BR on #993, 2026-12-09, replacing `Coord` from 2026-12-06). Accepted clash:
+    // task 5 (w05-classes-exercise.tex:201) declares an unrelated `case class Pt` in both languages,
+    // so a student keeping one REPL session across the tasks simply redefines `Pt` there.
+    "Punkt" -> "Pt",
     // The REPL ECHO of the require above, `requirement failed: negativ vikt: -42`, is plain text in the
     // code env -- neither comment nor literal -- so `vikt` -> `weight` already renames half of it and the
     // English reads "requirement failed: negativ weight: -42". This completes the phrase. Scope-checked:
@@ -250,7 +254,7 @@ object CodeGlossary:
     "exkluderaMig" -> "excludeMe",
     "ärTonåring" -> "isTeenager",
     "ärGammal" -> "isOld",
-    "Singelpunkt" -> "SinglePoint",
+    "Singelpunkt" -> "PtSingleton",
     "ärSkuldsatt" -> "isInDebt",
     "bk1" -> "ba1",
     "bk2" -> "ba2",
