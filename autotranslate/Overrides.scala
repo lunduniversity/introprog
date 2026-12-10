@@ -398,6 +398,46 @@ object Overrides:
     """Antalet krona och klave blir ungefär lika (cirka 500 vardera); det exakta utfallet varierar mellan körningar eftersom \code{flips} singlar slumpmässigt.""" ->
       """The number of heads and tails becomes roughly equal (about 500 each); the exact outcome varies between runs because \code{flips} flips randomly.""",
 
+    // ── lect-w08-generics: "Generic functions and classes" and "Example: Generic function" ──
+    """En \emph{icke-generisk} datastruktur har inga obundna typparametrar; alla typer är \Emph{konkreta} (alltså specifika).""" ->
+      """A \emph{non-generic} data structure has no unbound type parameters; all types are \Emph{concrete} (that is, specific).""",
+    """Bindingen av typargument till typparametrar sker vid \Alert{kompileringstid}.""" ->
+      """Type arguments are bound to type parameters at \Alert{compile time}.""",
+    """En typparameter är \Emph{fri} om den \Alert{inte} fått något värde, annars \Emph{bunden}.""" ->
+      """A type parameter is \Emph{free} if it has \Alert{not} been given a value, otherwise it is \Emph{bound}.""",
+    """Skuggning kan förekomma}: Om \code{replaced} i \code{Cell} hade använt namnet A på sin typparameter hade den \Emph{skuggat} klassens typparameter, därav nytt namn \code{B} -- vore förvirrande att använda samma namn på olika typparametrar (jämför  namnöverskuggning vid \Emph{lokala} namn i nästlade block).""" ->
+      """Shadowing can occur}: If \code{replaced} in \code{Cell} had used the name A for its type parameter, it would have \Emph{shadowed} the class's type parameter, hence the new name \code{B} -- it would be confusing to use the same name for different type parameters (compare name shadowing of \Emph{local} names in nested blocks).""",
+    """Om ingen typparameter deklareras inom hakparenteser efter funktionens namn så vet inte kompilatorn vad \code{T} är för en typ.""" ->
+      """If no type parameter is declared within square brackets after the function name, the compiler does not know what type \code{T} is.""",
+    // the class Cell's comments; "vid anv." abbreviates "vid användning" (when used)
+    "A är här fri men måste bindas vid användning" -> "A is free here but must be bound when used",
+    "A är bunden vid användning av Cell" -> "A is bound when Cell is used",
+    "A är även här bunden vid anv." -> "A is also bound here when used",
+
+    // ── w08-matrices-exercise and its goals ──
+    """Implementera \code{isYatzy} från uppgift \ref{matrices:task:yatzy}\ref{matrices:subtask:isyatzyforall} igen, men nu med ett imperativt angreppssätt som använder en \code{while}-sats i stället för funktionella \code{forall}. Ta hjälp av en variabel \code{i} som håller reda på index och en variabel \code{foundDiff} som håller reda på om ett avvikande värde upptäcks.""" ->
+      """Implement \code{isYatzy} from task \ref{matrices:task:yatzy}\ref{matrices:subtask:isyatzyforall} again, but now with an imperative approach that uses a \code{while} statement instead of the functional \code{forall}. Use a variable \code{i} that keeps track of the index and a variable \code{foundDiff} that keeps track of whether a deviating value has been found.""",
+    // ScalaSpec bodies are translated as PROSE units: comment + the next code line. The model
+    // dropped the two-space indentation of `def apply`, which put it outside the class.
+    "/** Ger ett par med antal rader och kolumner. */\n" +
+    "  val dim: (Int, Int) = ???" ->
+      ("/** Returns a pair with the number of rows and columns. */\n" +
+       "  val dim: (Int, Int) = ???"),
+    "/** Ger elementet på plats (row, col). */\n" +
+    "  def apply(row: Int, col: Int): T = ???" ->
+      ("/** Returns the element at position (row, col). */\n" +
+       "  def apply(row: Int, col: Int): T = ???"),
+    """Kunna iterera över elementen i en matris med nästlade \code{for}-satser och \code{for}-\code{yield}-uttryck, samt nästlad applicering av \code{map} respektive \code{foreach}.""" ->
+      """Be able to iterate over the elements of a matrix with nested \code{for} statements and \code{for}-\code{yield} expressions, as well as nested application of \code{map} and \code{foreach}.""",
+
+    // ── w08-matrices-lab ──
+    """Gör övning {\tt \ExeWeekEIGHT} i kapitel \ref{chapter:W08}, speciellt uppgift \ref{exe:matrices:labprep}.""" ->
+      """Do exercise {\tt \ExeWeekEIGHT} in chapter \ref{chapter:W08}, especially task \ref{exe:matrices:labprep}.""",
+    // the suggested cell colours (w08-matrices-lab.tex:85-87). "snart levande" has no å/ä/ö, so only
+    // this key reaches it; "rödklämd av trängsel" was cached as "crowded red with anger".
+    "snart levande" -> "soon alive",
+    "rödklämd av trängsel" -> "overcrowded red cell",
+
     // ── w10-inheritance-exercise: clean prose around Swedish domain-term \code{} (Grönsak/Gurka kept) ──
     """Om en samling innehåller objekt av flera olika typer försöker kompilatorn härleda den mest specifika typen som objekten har gemensamt. Vad blir det för typ på värdet \code{grönsaker} ovan?""" ->
       """If a collection contains objects of several different types, the compiler tries to infer the most specific type the objects have in common. What type does the value \code{grönsaker} above get?""",
