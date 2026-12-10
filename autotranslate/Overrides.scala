@@ -814,7 +814,9 @@ object Overrides:
     """Om man anropar \code{run} direkt blir det \emph{inte} jämlöpande exekvering.""" ->
       """If you call \code{run} directly, you do \emph{not} get concurrent execution.""",
     """Alltså kommer det skrivas ut \code{zzz snark hej!} i de flesta fall, men det är inte garanterat.""" ->
-      """So \code{zzz snark hej!} will be printed in most cases, but it is not guaranteed.""",
+      // `hello!`, not `hej!`: the task's code is `println("hej!")`, which the string-literal cache
+      // (translate-code-cache.tsv) renders `"hello!"`, so the answer has to name what the code prints.
+      """So \code{zzz snark hello!} will be printed in most cases, but it is not guaranteed.""",
     """I \code{slösaSpara} hämtas saldot, ändras och placeras tillbaka i minnet -  fördröjs -  upprepas.""" ->
       """In \code{slösaSpara} the balance is fetched, changed and placed back in memory -  delayed -  repeated.""",
     """En operation som inte kan avbrytas kallas \textbf{atomär} . Studera dokumentationen för \code{AtomicInteger}\footnote{\href{https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/AtomicInteger.html}{docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/AtomicInteger.html}} och prova nedan kod.""" ->
@@ -822,7 +824,7 @@ object Overrides:
     """I \code{slösaSpara} pausas tråden i en millisekund så \code{vargen}-tråden kan hinna ta ut pengar innan \code{farmor}-sätter hinner sätta in pengar igen och saldot blir negativt.""" ->
       """In \code{slösaSpara} the thread is paused for a millisecond so the \code{vargen} thread can withdraw money before the \code{farmor} depositor can deposit money again and the balance becomes negative.""",
     """Akka erbjuder automatisk  multitrådning med s.k. trådpooler och möjliggör avancerad parallellprogrammering på en hög  abstraktionsnivå, där man själv slipper skapa instanser av klassen \code{Thread}. I stället kan man helt enkelt placera sin kod inramad med \code|Future{ "körs parallellt" }| efter att man importerat det som behövs.""" ->
-      """Akka offers automatic multithreading with so-called thread pools and enables advanced parallel programming at a high abstraction level, where you don't have to create instances of the class \code{Thread} yourself. Instead you can simply place your code wrapped in \code|Future{ "körs parallellt" }| after importing what is needed.""",
+      """Akka offers automatic multithreading with so-called thread pools and enables advanced parallel programming at a high abstraction level, where you don't have to create instances of the class \code{Thread} yourself. Instead you can simply place your code wrapped in \code|Future{ "runs in parallel" }| after importing what is needed.""",
 
     // ── w06-patterns-exercise: remaining clean prose (Färg/Gurka kept as code) ──
     // 6.2.1 Task 4. The sentence clamps EIGHT card terms and leaves the ninth bare, so the English
@@ -2050,4 +2052,71 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+
+    // ── chapter 12 (w12), lines the Swedish gauge missed or the model garbled ─────────────────────
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script;
+    // the code comment/string keys are the trimmed literal content that Code.translate looks up.
+    // w12-extra-exercise:229, the subtask and its footnote stayed Swedish
+    """Klistra in objektet \code{courses} på sidan \pageref{lth-courses} i REPL.\footnote{Du kan ladda ner koden från:"""
+      -> ("""Paste the object \code{courses} on page \pageref{lth-courses} into the REPL.\footnote{You can download the code from:"""),
+    // w12-extra-exercise:613, left Swedish (the link after it is clamped)
+    """Lösningsidé:} För alla index $i$: sök $minIndex$ för ''minsta'' strängen från plats $i$ till sista plats och byt plats mellan strängarna på plats $i$ och plats $minIndex$. Se även animering här:"""
+      -> ("""Solution idea:} For every index $i$: find $minIndex$ of the ''smallest'' string from position $i$ to the last position, and swap the strings at position $i$ and position $minIndex$. See also the animation here:"""),
+    // w12-extra-exercise:1089 (task title, also the solution heading), printed "Echoing execution"
+    """Jämlöpande exekvering med \code{scala.concurrent.Future}."""
+      -> ("""Concurrent execution with \code{scala.concurrent.Future}."""),
+    // w12-extra-exercise:1097, printed "a coexisting execution"
+    """Med en \code{Future} skapas jämlöpande exekvering som ''under huven'' använder ett ramverk som heter Akka\footnote{\url{http://akka.io/}}, skrivet i Scala och Java."""
+      -> ("""A \code{Future} creates concurrent execution that ''under the hood'' uses a framework called Akka\footnote{\url{http://akka.io/}}, written in Scala and Java."""),
+    // w12-extra-exercise:1100, printed "thread-pool compatible execution"
+    """För att skapa jämlöpande exekvering med \code{Future} behöver man först göra import enligt nedan; då skapas ett exekveringssammanhang med trådpooler redo för användning."""
+      -> ("""To create concurrent execution with \code{Future}, you first need to import as below; this creates an execution context with thread pools ready for use."""),
+    // w12-extra-exercise:1173, printed "failing web servers" for slöa (slow)
+    """För att simulera slöa webbservrar kan man ladda ner en sida via sajten"""
+      -> ("""To simulate slow web servers, you can download a page via the site"""),
+    // w12-extra-exercise:1176, \code{laddningar} is renamed to loads (CodeGlossary, this file only)
+    """Försök, med ledning av hur \code{delay} beräknas, uppskatta hur lång tid du måste vänta i medeltal, i bästa fall, respektive värsta fall, innan du kan se första webbsidan i vektorn \code{laddningar} nedan?"""
+      -> ("""Try, guided by how \code{delay} is computed, to estimate how long you have to wait on average, in the best case and in the worst case, before you can see the first web page in the vector \code{loads} below."""),
+    // w12-extra-exercise:1252, SOLUTION of the Future download task (typeset in the solutions appendix): `seg` is renamed to slow (CodeGlossary, this file only)
+    """Ladda data parallellt så att nedladdningen sker samtidigt, men det går olika snabbt pga metoden seg."""
+      -> ("""Load the data in parallel so that the downloads happen at the same time, but at different speeds because of the method \code{slow}."""),
+    // w12-assignment-photo:140, left Swedish
+    """Tips:} Du har nytta av metoden \code{getBlue} i klassen \code{java.awt.Color}."""
+      -> ("""Tip:} The method \code{getBlue} in the class \code{java.awt.Color} is useful here."""),
+    // w12-assignment-photo:147, left Swedish
+    """Kryptering.} Skapa ett filter \code{XOrCrypto} som krypterar bilden med xor-operatorn ˆ. Denna operator gör binär xor mellan bitarna i ett heltal."""
+      -> ("""Encryption.} Create a filter \code{XOrCrypto} that encrypts the image with the xor operator ˆ. This operator does a binary xor between the bits of an integer."""),
+    // w12-assignment-photo:180, printed "folding core"
+    """För att åstadkomma detta utnyttjar man en så kallad \emph{faltningskärna} K som är en liten kvadratisk heltalsmatris."""
+      -> ("""To do this, you use a so-called \emph{convolution kernel} K, which is a small square integer matrix."""),
+    // w12-assignment-photo:180-181, left Swedish
+    """Man summerar produkterna och dividerar summan med summan av elementen i K för att få det nya värdet på intensiteten i punkten (alltså ett slags medelvärde). Divisionen görs för att den nya intensiteten ska hamna i rätt intervall (0 -- 255).""" + "\n" + """Exempel:"""
+      -> ("""You sum the products and divide the sum by the sum of the elements in K to get the new value of the intensity at that point (a kind of mean value). The division is done so that the new intensity ends up in the right interval (0 -- 255).""" + "\n" + """Example:"""),
+    // w12-assignment-photo:243, Gauss task, printed "folding matrix"
+    """Det kan vara intressant att prova med andra värden än 4 i mitten av faltningsmatrisen."""
+      -> ("""It can be interesting to try values other than 4 in the middle of the convolution matrix."""),
+    // w12-assignment-music:10, a longer form of the other labs' `Hämta given kod via ... kursen github-plats` entry, plus the website (its heading is Swedish)
+    """Hämta given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/}{kursen github-plats} eller via kurshemsidan under \href{https://lunduniversity.github.io/pgk/#l%C3%A4nkar}{Länkar}."""
+      -> ("""Get the given code from the \href{https://github.com/lunduniversity/introprog/tree/master/workspace/}{course's GitHub site} or from the course website under \href{https://lunduniversity.github.io/pgk/#l%C3%A4nkar}{Länkar} (Links)."""),
+    // w12-extra-exercise:166, SOLUTION REPL (typeset in the solutions appendix) comment, the first of three lines; the other two were translated
+    """Search kan inte hitta udda.last + 1 eftersom det inte existerar i samlingen"""
+      -> ("""Search cannot find udda.last + 1 because it does not exist in the collection"""),
+    // w12-extra-exercise:1102 and :1105, string literal (no å/ä/ö)
+    """En sekund senare!"""
+      -> ("""One second later!"""),
+    // w12-extra-exercise:1203, REPL comment (no å/ä/ö)
+    """kolla igen senare om ej klar"""
+      -> ("""check again later if not ready"""),
+    // w12-extra-exercise:915, the string " VAKEN!" (translatePlain keeps the leading space)
+    """VAKEN!"""
+      -> ("""AWAKE!"""),
+    // w12-assignment-music:191, Code comment (no å/ä/ö); the next line says "before the first tone"
+    """millisekunder mellan tonerna"""
+      -> ("""milliseconds between the tones"""),
+    // w12-extra-exercise:1436 and examples/simple-web-server/fibserver*.scala, the placeholder in the hint
+    """Error: $uri </br> use /fib/heltal"""
+      -> ("""Error: $uri </br> use /fib/number"""),
+    // w12-extra-exercise:1471 and examples/simple-web-server/*.scala; any path works (the server echoes it reversed), and no text quotes the reply
+    """http://localhost:${server.getLocalPort}/hej"""
+      -> ("""http://localhost:${server.getLocalPort}/hello"""),
   )

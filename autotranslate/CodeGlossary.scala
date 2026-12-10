@@ -786,7 +786,13 @@ object CodeGlossary:
     // the corpus. `def ofta` / `def ibland` exist in exactly ONE file, this one, where they are the
     // two helper functions that start threads. A global entry would rewrite the adverb everywhere it
     // appears in a code environment. Ratified scoped by BR on #993.
-    "w12-extra-exercise" -> Map("ofta" -> "often", "ibland" -> "sometimes"),
+    "w12-extra-exercise" -> Map("ofta" -> "often", "ibland" -> "sometimes",
+      // The Future download task (w12-extra-exercise:1179-1219): `ladda` loads a page,
+      // `slöladda` loads it through a delaying site, `seg` (sluggish) is one slow load, and
+      // `laddningar` is the vector of ten. Scoped for the same reason as above: `ladda`, `seg`
+      // and `laddningar` are ordinary Swedish words; a marker probe finds them only in that task
+      // and in the prose naming `laddningar` (:1176).
+      "ladda" -> "load", "slöladda" -> "slowLoad", "seg" -> "slow", "laddningar" -> "loads"),
     // The bare half of the `najs toString` pair: `val p: Person = najs toString` is the REPL echoing
     // the literal back, and an unquoted echo is only reachable by the id map. SCOPED, not global,
     // because `najs` also appears in lect-w07-enums at `val res0: String = najs` -- and that line is a
