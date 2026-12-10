@@ -872,7 +872,15 @@ object CodeGlossary:
     // only hej literal in this file IS the bare one -- files mixing in `"hej 42"` or
     // `"hej hej hemskt mycket hej"` need their own literal entries first.
     "lect-w02-codestruct" -> Map("slut" -> "until", "god" -> "tasty", "selleri" -> "celery",
-                                 "hej" -> "hi"),
+                                 "hej" -> "hi",
+                                 // the placeholder in `\code{xs.apply(platsnummer)}` (:159); a
+                                 // marker probe finds no other code-region `platsnummer` here.
+                                 "platsnummer" -> "index",
+                                 // the block template `{ uttryck1; uttryck2; ... uttryckN }` (:809);
+                                 // numbered placeholders follow the bare `uttryck` -> `expression`
+                                 // used elsewhere (Hans, 2026-12-10). Probe: only that line.
+                                 "uttryck1" -> "expression1", "uttryck2" -> "expression2",
+                                 "uttryckN" -> "expressionN"),
     // e.g. "w01-kojo" -> Map("Färg" -> "Colour", "Röd" -> "Red", "Svart" -> "Black")
     // `uttryck` as a PLACEHOLDER meaning "some expression" -- `var name = uttryck`,
     // `lazy val a = uttryck` -- reads Swedish inside otherwise English code. Scoped to three files,
@@ -881,7 +889,8 @@ object CodeGlossary:
     // A global entry would be a PARTIAL fix in two ways the id map cannot help, because it matches
     // whole tokens:
     //   - `uttryck1`, `uttryck2`, `uttryckN` (lect-w02-codestruct:802, lect-w07-seq:362) would keep
-    //     their Swedish beside a renamed bare `uttryck`.
+    //     their Swedish beside a renamed bare `uttryck`. (Since 2026-12-10 both have their own
+    //     scoped entries, `expression1`, `expression2`, `expressionN`, under their files below.)
     //   - the prose leaks ("Scalas match-uttryck är extra kraftfulla", "O-notationen uttrycker ...")
     //     are prose, which the id map never enters; they need their own overrides.
     // Worse, `lect-w03-functions` contains BOTH `f(uttryck)` in a code region AND the syntax template
@@ -1054,7 +1063,10 @@ object CodeGlossary:
     // `hi` -- so they are the unrenamed halves of pairs, and renaming them closes those too.
     "lect-wjava-body" -> Map("fyll" -> "fill", "slut" -> "end", "hej" -> "hi",
                              "Skriv" -> "Write", "gott" -> "tasty", "mycket" -> "very"),
-    "lect-w07-seq" -> Map("fyll" -> "fill", "hej" -> "hi"),
+    // `uttryck1 yield uttryck2` (:362), the guard syntax template. Numbered placeholders follow the
+    // bare `uttryck` -> `expression` used in three other files (Hans, 2026-12-10).
+    "lect-w07-seq" -> Map("fyll" -> "fill", "hej" -> "hi",
+                          "uttryck1" -> "expression1", "uttryck2" -> "expression2"),
     // `hej` in four more files whose ONLY hej literal is the bare `"hej"`, which the global codeStr
     // already renders `hi`. Scoped and not global, because other files mix in compound literals
     // (`"hej 42"`, `"hej hej hemskt mycket hej"`, `"hej w!"`, `"hejsan"`) that a bare-token entry
