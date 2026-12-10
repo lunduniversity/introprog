@@ -781,6 +781,10 @@ object CodeGlossary:
   // must be `Colour` (not the global `Färg->Suit` for cards). Slide files with hand `\ifswedish` clamps
   // need nothing here (their clamps are masked verbatim, so the mirror pass leaves them alone).
   val perFileId: Map[String, Map[String, String]] = Map(
+    // The w08 matrices REPL exercises leave the answers as placeholders, `res0: typ??? värde???`,
+    // which printed Swedish in English. Marker probe via renderCodeIds: exactly the ten placeholder
+    // lines, lect-w08-matrices:241-298, and nothing else in the file.
+    "lect-w08-matrices" -> Map("typ" -> "type", "värde" -> "value"),
     // ⚠ SCOPED, NOT GLOBAL, and that is the whole point of this entry. `ofta` and `ibland` are
     // ordinary Swedish adverbs ("often", "sometimes") and occur as PROSE about 148 and 49 times across
     // the corpus. `def ofta` / `def ibland` exist in exactly ONE file, this one, where they are the
