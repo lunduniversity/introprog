@@ -843,7 +843,29 @@ object CodeGlossary:
     // below) and the bare echo `hejsan hejsan` becomes `hi there hi there`, which is exactly what
     // `"hi" + " there " + "hi" + " there "` prints. `"hejsan".contains("ejsa")` on this slide is a
     // literal, which the id map never enters, so it stays true.
-    "lect-w03-functions" -> Map("hej" -> "hi", "hejsan" -> "hi there"),
+    // Chapter 3 batch (Hans, 2026-12-10), probed with Translate.scalaCodeEnvs + inline \code:
+    //   `upprepa` -> `repeat`: our own control structure, built on the slides at lect-w03-functions:700,
+    //     783-794 and 815. `repeat` is also Kojo's English name for it, so the slide titled "How does
+    //     repeat actually work in Kojo?" stays true. Scoped: w01-intro-lab uses it next to `fram` and
+    //     `höger`, which are not renamed (see the held global entry above). The two slide units that
+    //     embed the Code blocks are Overrides written out with `repeat`, so all six sites agree.
+    //   `ledtext` -> `label`: the named-argument demo, 4 sites (lect-w03-functions:170-176).
+    //   `uttryck` -> `expression`: the two inline templates `f(uttryck)` / `f{uttryck}` at :771. The
+    //     prose template `funktionsnamn(...): returtyp = uttryck` at :84 is an Override in the same
+    //     PR, which is what the note on the `uttryck` entry below was waiting for.
+    "lect-w03-functions" -> Map("hej" -> "hi", "hejsan" -> "hi there",
+                                "upprepa" -> "repeat", "ledtext" -> "label", "uttryck" -> "expression"),
+    // Chapter 3 exercise (Hans, 2026-12-10). `upprepa` -> `repeat` as on the slides, which COLLIDES
+    // with Task 18's own `def repeat(n: Int)(p: Int => Unit)` -- the loop-variable version the task
+    // contrasts with upprepa. So Task 18's becomes `repeatWithIndex` (w03-functions-exercise:765-799 and
+    // the inline \code at :771). The id map renames each token once, so `upprepa` lands on `repeat` and
+    // stays there. Task 19 has a third, unrelated `repeat(s: String)(n: Int)`; its REPL block
+    // (:826-842) is clamped so the English keeps `repeat`.
+    // `fel` -> `error`: Task 9's file `fel.scala`, its run command and the stack trace in the solution
+    // (:412-421), including `fel$package$`. The \texttt{fel.scala} in the task prose is an Override.
+    // `tärningskast` -> `diceRoll`: Task 8's solution (:381); its interpolated use is in perFileCodeStr.
+    "w03-functions-exercise" -> Map("upprepa" -> "repeat", "repeat" -> "repeatWithIndex",
+                                    "fel" -> "error", "tärningskast" -> "diceRoll"),
     // `slut` -> `end`. The soft-keyword objection does not hold here, and Scala settles it: `Range`
     // itself declares `def end: Int`, so a parameter named `end` is demonstrably legal -- only the
     // `end marker` form, a line beginning `end foo`, is special, and this one sits inside parens.
@@ -889,7 +911,8 @@ object CodeGlossary:
     // `def` is marked up) and so is out of this map's reach. Renaming one and not the other would
     // introduce a disagreement inside a single deck. That whole template family -- funktionsnamn,
     // parameterdeklarationer, returtyp, uttryck, uttryck1..N -- is the open question on #1017 and
-    // should be settled in one go, so the two slide decks are deliberately NOT listed here.
+    // should be settled in one go, so lect-w02-codestruct and lect-w07-seq are deliberately NOT listed
+    // here. lect-w03-functions now is (entry above): its prose template is an Override, so both halves move.
     // Census behind this: 386 occurrences of uttryck/uttrycket/uttrycken/uttrycks across 57 files,
     // of which 17 are in code regions, measured by applying renderCodeIds with a marker value.
     // `nu` joins the same scope as `uttryck` because the `"nu!" -> "now!"` codeStr entry fixes only
@@ -1174,6 +1197,23 @@ object CodeGlossary:
       "san" -> " there",
       "hejsan svejsan" -> "hi there folks"),
     "lect-w03-functions" -> Map("san " -> " there "),
+    // Chapter 3 exercise (Hans, 2026-12-10):
+    //   `hejsan` in Task 4's tip `Vector("hej", "hejsan", "hej")`, w03-functions-exercise:197: the global
+    //     `hej` -> `hi` already reached the other two, leaving `Vector("hi", "hejsan", "hi")`.
+    //     "hi there" is BR's word for hejsan (2026-12-06, see the lect-w03-functions id entry).
+    //   `Klar! ` -> `Done! `, Task 22 (:963-970), printed when the countdown reaches zero.
+    //   `\$tärningskast `, Task 8's solution (:382): `print(s"\$tärningskast ")`. The `\$` is a bug in
+    //     the Swedish source (the Code env prints the backslash, visible in the Swedish solutions pdf,
+    //     and Scala rejects `\$` in an s-string), and it also hides the name from renameInterp, which
+    //     left the declaration renamed and its use not. A codeStr hit replaces the literal wholesale,
+    //     so the English reads `s"$diceRoll "`, which is what the code means.
+    "w03-functions-exercise" -> Map("hejsan" -> "hi there", "Klar! " -> "Done! ",
+                                    "\\$tärningskast " -> "$diceRoll "),
+    // Task 13's match table (compendium/generated/quiz-w03-function-values-*-generated.tex): `greet()`
+    // prints "Hello!" in the English build (code cache), but the table rows are pipe-delimited inline
+    // code the cache never sees, so they still said `f2("Hej!")` and `f2("Hej!\nHej!")` -- answers that
+    // no longer match what the code prints. The key is the raw literal, so `\n` is two characters.
+    "quiz-w03-function-values" -> Map("Hej!" -> "Hello!", "Hej!\\nHej!" -> "Hello!\\nHello!"),
     // Task 10's timing report, which the build left as `"Counted to " + i + " on " + t +
     // " sekunder."` -- two of the three concatenated literals English and the third Swedish.
     // `sekunder.` had no entry at all. `på` had one, the global code-cache row `på -> on`, and

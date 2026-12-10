@@ -992,7 +992,7 @@ Compile and run the program repeatedly with different input until all branches i
     "Framkalla värde med"                             -> "Summon a value with", // was "Predefine"
     """Egentyp + anonym klass för att ''injektera'' beroenden"""
       -> """Self type + anonymous class for ''injecting'' dependencies""", // egentyp = self type
-    """Stegade funktioner, ''Curry-funktioner''"""    -> """Stepped functions, ''curried functions''""",
+    """Stegade funktioner, ''Curry-funktioner''"""    -> """Curried functions""", // was "Stepped functions"; the source glosses \Eng{curried functions}
     """Exempel på \textbf{funktionell nedbrytning"""  -> """Examples of \textbf{functional decomposition""", // no closing brace: unit ends there
     // the Swedish glosses the English term in parentheses; English does not need to gloss itself
     """Grenar (\emph{Branches})"""                    -> """Branches""",
@@ -2050,4 +2050,297 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+    // ── chapter 3: lect-w03-functions, w03-functions-exercise(-goals), w03-functions-lab ──────────
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // Units that embed a Code/REPL block are written out whole, in English, because an Override
+    // value is used verbatim. The identifier half (repeat, label, error, diceRoll, ...) is the
+    // lect-w03-functions and w03-functions-exercise entries in CodeGlossary.perFileId.
+    // lect-w03-functions:24, printed "new concept that give us"
+    """Vi ''hittar på'' nya \Emph{begrepp} som ger oss återanvändbara ''byggblock'' för våra tankar och vår kommunikation"""
+      -> ("""We ''invent'' new \Emph{concepts} that give us reusable ''building blocks'' for our thoughts and our communication"""),
+    // lect-w03-functions:26, printed "its Usage (invocation)"
+    """Skilj på abstraktionens \Emph{namn} (begrepp, koncept), dess \Emph{användning} (anrop) och dess detaljerade \Emph{beskrivning} (definition, implementation)"""
+      -> ("""Distinguish between an abstraction's \Emph{name} (term, concept), its \Emph{use} (call) and its detailed \Emph{description} (definition, implementation)"""),
+    // lect-w03-functions:39, list item, printed "object" between Functions and Classes; same list item at lect-w01-about:92
+    """Objekt"""
+      -> ("""Objects"""),
+    // lect-w03-functions:84, syntax template after \code{def}; was copied through in Swedish
+    """funktionsnamn(parameterdeklarationer): returtyp = uttryck"""
+      -> ("""functionName(parameterDeclarations): returnType = expression"""),
+    // lect-w03-functions:92, printed "A function has a main" (huvud = head/header)
+    """En funktion har ett \Emph{huvud} och efter \code{=} kommer dess \Emph{kropp}."""
+      -> ("""A function has a \Emph{header}, and after \code{=} comes its \Emph{body}."""),
+    // lect-w03-functions:93, printed "A given name function declared with the keyword"
+    """En \Alert{namngiven} funktion \Emph{deklareras} med nyckelordet"""
+      -> ("""A \Alert{named} function is \Emph{declared} with the keyword"""),
+    // lect-w03-functions:96, printed "Parameters bind to arguments at call"; brace-unbalanced like the key
+    """Parametrar} binds till \Emph{argument} vid \Alert{anrop}."""
+      -> ("""Parameters} are bound to \Emph{arguments} at a \Alert{call}."""),
+    // lect-w03-functions:97, was Swedish
+    """Uttrycket i funktionens kropp \Emph{evalueras} vid \Alert{varje anrop}."""
+      -> ("""The expression in the function body is \Emph{evaluated} at \Alert{every call}."""),
+    // lect-w03-functions:117, printed "Overridden functions"; the slide is about overloading
+    """Överlagrade funktioner i samma namnrymd:"""
+      -> ("""Overloaded functions in the same namespace:"""),
+    // lect-w03-functions:130, printed "they are various functions"
+    """Trots att de har \Emph{samma namn} är de \Alert{olika funktioner}; kompilatorn kan skilja dem åt med hjälp av de \Alert{olika parameterlistorna}."""
+      -> ("""Even though they have the \Emph{same name}, they are \Alert{different functions}; the compiler can tell them apart by their \Alert{different parameter lists}."""),
+    // lect-w03-functions:220, printed "a activation record" and "Local variables"
+    """På anropsstacken läggs en \Emph{aktiveringspost}  för varje funktionsanrop med plats för \Alert{parametrar} och \Alert{lokala variabler}."""
+      -> ("""On the call stack, an \Emph{activation record} is pushed for each function call, with space for \Alert{parameters} and \Alert{local variables}."""),
+    // lect-w03-functions:221, printed "Activation post are deleted"
+    """Aktiveringsposten \Alert{raderas} när \Emph{returvärdet} har levererats."""
+      -> ("""The activation record is \Alert{removed} when the \Emph{return value} has been delivered."""),
+    // lect-w03-functions:224, the footnote linked sv.wikipedia and read "heapsv.wikipedia.org"; brace-unbalanced like the key
+    """Objektheapen}: I objektheapen\footnote{\href{https://en.wikipedia.org/wiki/Memory_management}{en.wikipedia.org/wiki/Memory\_management}}$^{,}$\footnote{Ej att förväxlas med datastrukturen heap  \href{https://sv.wikipedia.org/wiki/Heap}{sv.wikipedia.org/wiki/Heap}} sparas alla objekt (data) som allokeras under körning."""
+      -> ("""Object heap}: In the object heap\footnote{\href{https://en.wikipedia.org/wiki/Memory_management}{en.wikipedia.org/wiki/Memory\_management}}$^{,}$\footnote{Not to be confused with the data structure heap: \href{https://en.wikipedia.org/wiki/Heap_(data_structure)}{en.wikipedia.org/wiki/Heap\_(data\_structure)}} all objects (data) allocated at runtime are stored."""),
+    // lect-w03-functions:274, printed "Stacken contains"; brace-unbalanced like the key
+    """Stacken} med 3 aktiveringsposter då f anropar g som anropar h:"""
+      -> ("""The stack} with 3 activation records when f calls g, which calls h:"""),
+    // lect-w03-functions:306, printed "Study carefully The printing of the call stack"
+    """När du letar buggar vid körtidsfel har du nytta av att \Alert{noga studera} \Emph{utskriften av anropsstacken} :"""
+      -> ("""When you hunt for bugs after a runtime error, it pays to \Alert{study carefully} the \Emph{stack trace}, the printout of the call stack:"""),
+    // lect-w03-functions:359, dropped "Java" from "Java-klass"
+    """Singelobjekt i Scala kodas som en Java-klass med dollar-tecken efter namnet, eftersom det inte finns singelobjekt i JVM."""
+      -> ("""Singleton objects in Scala are compiled to a Java class with a dollar sign after the name, since the JVM has no singleton objects."""),
+    // lect-w03-functions:404, printed "With help only the function name we get the function that has a value"
+    """Med hjälp \Alert{enbart} \Emph{funktionsnamnet} får vi funktionen som har ett \Alert{värde} (inga argument har applicerats än):"""
+      -> ("""Using \Alert{only} the \Emph{function name}, we get the function as a \Alert{value} (no arguments have been applied yet):"""),
+    // lect-w03-functions:451, second map slide, printed "takes a function that takes an argument"; the unit embeds the REPL, written out in English
+    """Metoden \Emph{\texttt{map}} fungerar på alla Scala-samlingar och tar \Emph{en funktion som argument} och applicerar denna funktion på alla element och \Alert{skapar en ny samling} med resultaten:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> xs.map(öka)""" + "\n" + """val res0: scala.collection.immutable.Vector[Int] = Vector(2, 3, 4)""" + "\n" + """""" + "\n" + """scala> xs.map(minska)""" + "\n" + """val res1: scala.collection.immutable.Vector[Int] = Vector(0, 1, 2)""" + "\n" + """\end{REPL}""" + "\n" + """Metoden \Emph{\texttt{map}} är en smidig och ofta använd \Alert{högre ordningens funktion}."""
+      -> ("""The method \Emph{\texttt{map}} works on all Scala collections; it takes \Emph{a function as an argument}, applies this function to all elements and \Alert{creates a new collection} with the results:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> xs.map(increase)""" + "\n" + """val res0: scala.collection.immutable.Vector[Int] = Vector(2, 3, 4)""" + "\n" + """""" + "\n" + """scala> xs.map(decrease)""" + "\n" + """val res1: scala.collection.immutable.Vector[Int] = Vector(0, 1, 2)""" + "\n" + """\end{REPL}""" + "\n" + """The method \Emph{\texttt{map}} is a handy and frequently used \Alert{higher-order function}."""),
+    // lect-w03-functions:485, printed "A real function"; the \Eng{pure} gloss says pure
+    """En \Emph{äkta}  funktion är en funktion som ger ett resultat som \Alert{enbart} beror av dess argument."""
+      -> ("""A \Emph{pure} function is a function whose result depends \Alert{only} on its arguments."""),
+    // lect-w03-functions:485, printed "Therefore, like"
+    """Alltså som funktioner i matematiken."""
+      -> ("""Just like functions in mathematics."""),
+    // lect-w03-functions:486, printed "A true (mathematical) function"
+    """En äkta (matematisk) funktion är \Emph{referentiellt transparent} . Det innebär att \Alert{varje anrop} \Emph{kan bytas ut} mot \Alert{värdet av} \Emph{funktionskroppen} där parametrarna ersatts med motsvarande argument före evaluering."""
+      -> ("""A pure (mathematical) function is \Emph{referentially transparent}. This means that \Alert{every call} \Emph{can be replaced} with \Alert{the value of} the \Emph{function body}, with the parameters replaced by the corresponding arguments before evaluation."""),
+    // lect-w03-functions:495, printed "the same each time when the function"
+    """Resultatet av \code{add(41, 1)} blir \Emph{samma varje gång} funktionen appliceras med dessa argument"""
+      -> ("""The result of \code{add(41, 1)} is \Emph{the same every time} the function is applied to these arguments"""),
+    // lect-w03-functions:496, printed "not reference transparent"
+    """Alltså: \emph{ej referentiellt transparent}."""
+      -> ("""So: \emph{not referentially transparent}."""),
+    // lect-w03-functions:501, slide title, printed "random"
+    """Exempel på oäkta funktioner: slumptal"""
+      -> ("""Examples of impure functions: random numbers"""),
+    // lect-w03-functions:516, printed "placeholder random number sequences"
+    """Med klassen \code{scala.util.Random} kan man skapa \Emph{pseudo}-slumptalssekvenser."""
+      -> ("""With the class \code{scala.util.Random} you can create \Emph{pseudo}-random number sequences."""),
+    // lect-w03-functions:526, printed "If one not gives a seed"
+    """Om man \Alert{inte} ger ett \Emph{frö} så sätts fröet till ''\emph{a value very likely to be distinct from any other invocation of this constructor}''. Då vet vi inte vilket fröet blir och det blir olika varje gång man kör programmet."""
+      -> ("""If you do \Alert{not} give a \Emph{seed}, the seed is set to ''\emph{a value very likely to be distinct from any other invocation of this constructor}''. Then we do not know which seed it will be, and it will be different every time the program runs."""),
+    // lect-w03-functions:558, printed "since the reserved symbol combination" (sedan = then)
+    """sedan den reserverade teckenkombinationen"""
+      -> ("""then the reserved character combination"""),
+    // lect-w03-functions:601, printed "are called placeholder and provide a concise way"; the unit embeds a Code block
+    """Understreck i funktionslitteraler kallas \Emph{platshållare}  och medger ett förkortat skrivsätt \Alert{om} den parameter som understrecket representerar används \Alert{endast en gång}.""" + "\n" + """\begin{Code}[basicstyle=\ttfamily\fontsize{10}{12}\selectfont]""" + "\n" + """_ + 1""" + "\n" + """\end{Code}""" + "\n" + """Ovan expanderas av kompilatorn till följande funktionslitteral"""
+      -> ("""Underscores in function literals are called \Emph{placeholders} and allow a shorter notation \Alert{if} the parameter that the underscore represents is used \Alert{only once}.""" + "\n" + """\begin{Code}[basicstyle=\ttfamily\fontsize{10}{12}\selectfont]""" + "\n" + """_ + 1""" + "\n" + """\end{Code}""" + "\n" + """The compiler expands the above into the following function literal"""),
+    // lect-w03-functions:605, printed "(d where the name"; the unit embeds two Code blocks
+    """(där namnet på parametern är godtyckligt):""" + "\n" + """\begin{Code}[basicstyle=\ttfamily\fontsize{10}{12}\selectfont]""" + "\n" + """x => x + 1""" + "\n" + """\end{Code}""" + "\n" + """\pause""" + "\n" + """Det kan förekomma flera understreck; det första avser första parametern, det andra avser andra parametern etc.""" + "\n" + """\begin{Code}[basicstyle=\ttfamily\fontsize{10}{12}\selectfont]""" + "\n" + """_ + _""" + "\n" + """\end{Code}""" + "\n" + """\pause""" + "\n" + """... expanderas till:"""
+      -> ("""(where the name of the parameter is arbitrary):""" + "\n" + """\begin{Code}[basicstyle=\ttfamily\fontsize{10}{12}\selectfont]""" + "\n" + """x => x + 1""" + "\n" + """\end{Code}""" + "\n" + """\pause""" + "\n" + """There can be several underscores; the first refers to the first parameter, the second to the second parameter, etc.""" + "\n" + """\begin{Code}[basicstyle=\ttfamily\fontsize{10}{12}\selectfont]""" + "\n" + """_ + _""" + "\n" + """\end{Code}""" + "\n" + """\pause""" + "\n" + """... expands to:"""),
+    // lect-w03-functions:671, printed "Do you want the function as value – Write only your name"
+    """Vill du ha funktionen som värde -- \Emph{skriv bara namnet} och inte parameterlistan:"""
+      -> ("""If you want the function as a value -- \Emph{write only its name}, not the parameter list:"""),
+    // lect-w03-functions:677, printed "At empty parameter list an anonymous function is needed"
+    """MEN: Vid \Alert{tom parameterlista} behövs anonym funktion som \Emph{fördröjer anrop} för att få motsvarande funktionsvärde:"""
+      -> ("""BUT: with an \Alert{empty parameter list}, you need an anonymous function that \Emph{delays the call} to get the corresponding function value:"""),
+    // lect-w03-functions:689, printed "an thunk"; brace-unbalanced like the key
+    """Notera typen: \code{() => Int} ~~Ett sådant funktionsvärde kallas \Alert{thunk"""
+      -> ("""Note the type: \code{() => Int} ~~Such a function value is called a \Alert{thunk"""),
+    // lect-w03-functions:690, printed "Suggested Swedish name: think (because thunk is a pun on think = think)" -- a Swedish coinage has no English counterpart
+    """Förslag på svenskt namn: \Emph{tånk}   (eftersom thunk är en ordvits på \emph{think} = tänk)"""
+      -> ("""The name is a pun: \emph{thunk} is a playful past tense of \emph{think}."""),
+    // lect-w03-functions:698, slide title; the code below it says repeat (perFileId)
+    """Hur fungerar egentligen \texttt{upprepa} i Kojo?"""
+      -> ("""How does \texttt{repeat} actually work in Kojo?"""),
+    // lect-w03-functions:739, Kluring printed "Why is hej printed" above output that says hi; the unit embeds both REPL blocks, written out in English
+    """Det vi sett hittills är \Emph{värdeanrop}: argumentet evalueras \Alert{först} innan dess \Alert{värde} \emph{sedan} appliceras:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> def byValue(n: Int): Unit = for i <- 1 to n do print(" " + n)""" + "\n" + """""" + "\n" + """scala> byValue(21 + 21)""" + "\n" + """ 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42""" + "\n" + """""" + "\n" + """scala> byValue({print(" hej"); 21 + 21})""" + "\n" + """ hej 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42""" + "\n" + """\end{REPL}""" + "\n" + """\pause""" + "\n" + """Men man kan med \code{=>} före parametertypen åstadkomma \Emph{namnanrop}: argumentet \Alert{''klistras in''} i stället för \Alert{namnet} och evalueras \Alert{varje gång} (kallas även \Emph{fördröjd evaluering}):""" + "\n" + """\begin{REPL}""" + "\n" + """scala> def byName(n: => Int): Unit = for i <- 1 to n do print(" " + n)""" + "\n" + """""" + "\n" + """scala> byName({print(" hej"); 21 + 21})""" + "\n" + """ hej hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42 hej 42""" + "\n" + """\end{REPL}""" + "\n" + """\Alert{Kluring}: Varför skrivs ''hej'' ut en extra gång i början?"""
+      -> ("""What we have seen so far is \Emph{call by value}: the argument is evaluated \Alert{first}, and its \Alert{value} is \emph{then} applied:""" + "\n" + """\begin{REPL}""" + "\n" + """scala> def byValue(n: Int): Unit = for i <- 1 to n do print(" " + n)""" + "\n" + """""" + "\n" + """scala> byValue(21 + 21)""" + "\n" + """ 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42""" + "\n" + """""" + "\n" + """scala> byValue({print(" hi"); 21 + 21})""" + "\n" + """ hi 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42 42""" + "\n" + """\end{REPL}""" + "\n" + """\pause""" + "\n" + """But with \code{=>} before the parameter type you get \Emph{call by name}: the argument is \Alert{''pasted in''} in place of the \Alert{name} and evaluated \Alert{every time} (also called \Emph{delayed evaluation}):""" + "\n" + """\begin{REPL}""" + "\n" + """scala> def byName(n: => Int): Unit = for i <- 1 to n do print(" " + n)""" + "\n" + """""" + "\n" + """scala> byName({print(" hi"); 21 + 21})""" + "\n" + """ hi hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42 hi 42""" + "\n" + """\end{REPL}""" + "\n" + """\Alert{Puzzle}: Why is ''hi'' printed an extra time at the beginning?"""),
+    // lect-w03-functions:757, printed "handout:"
+    """ledtråd:"""
+      -> ("""hint:"""),
+    // lect-w03-functions:762, printed "So here we have seen how to do:"
+    """Så här har vi sett nyss att man man göra:"""
+      -> ("""Here is what we just saw you can do:"""),
+    // lect-w03-functions:771, was Swedish; brace-unbalanced like the key
+    """om} parameterlistan har \Alert{exakt en} parameter."""
+      -> ("""if} the parameter list has \Alert{exactly one} parameter."""),
+    // lect-w03-functions:761, slide title, printed "Parentheses around single parameter" (klammerparentes = curly brace)
+    """Klammerparenteser vid ensam parameter"""
+      -> ("""Curly braces around a single parameter"""),
+    // lect-w03-functions:65, list item, printed "single parameter parentheses"
+    """klammerparentes vid ensam paramenter"""
+      -> ("""curly braces around a single parameter"""),
+    // lect-w03-functions:783, printed "By combine multiple parameter lists"; the unit embeds the Code block, written out in English
+    """Genom att \Alert{kombinera} \Emph{multipla parameterlistor} med \Emph{namnanrop} med \Emph{klammerparentes vid ensam parameter} kan vi skapa vår egen kontrollstruktur: \code{upprepa} \pause""" + "\n" + """\begin{Code}""" + "\n" + """upprepa(42){""" + "\n" + """  if math.random() < 0.5 then print(" gurka")""" + "\n" + """  else print(" tomat")""" + "\n" + """}""" + "\n" + """\end{Code}""" + "\n" + """Hur då?"""
+      -> ("""By \Alert{combining} \Emph{multiple parameter lists} with \Emph{call by name} and \Emph{curly braces around a single parameter}, we can create our own control structure: \code{repeat} \pause""" + "\n" + """\begin{Code}""" + "\n" + """repeat(42){""" + "\n" + """  if math.random() < 0.5 then print(" cucumber")""" + "\n" + """  else print(" tomato")""" + "\n" + """}""" + "\n" + """\end{Code}""" + "\n" + """How?"""),
+    // lect-w03-functions:813, printed "instead of parentheses for a single parameter"; the unit embeds the Code block, written out in English
+    """Du kan i Scala 3 i stället för klammerparentes vid ensam parameter använda kolon för att få färre ''krullisar'' .""" + "\n" + """\begin{Code}""" + "\n" + """  upprepa(42):""" + "\n" + """    if math.random() < 0.5 """ + "\n" + """    then print(" gurka")""" + "\n" + """    else print(" tomat")""" + "\n" + """\end{Code}""" + "\n" + """Denna förenklade syntax föregicks av långa diskussioner innan den till slut accepterades.\footnote{""" + "\n" + """Den nyfikne kan läsa förslaget före omröstning här:"""
+      -> ("""In Scala 3 you can use a colon instead of curly braces around a single parameter, to get ''fewer braces''.""" + "\n" + """\begin{Code}""" + "\n" + """  repeat(42):""" + "\n" + """    if math.random() < 0.5 """ + "\n" + """    then print(" cucumber")""" + "\n" + """    else print(" tomato")""" + "\n" + """\end{Code}""" + "\n" + """This simplified syntax was preceded by long discussions before it was finally accepted.\footnote{""" + "\n" + """The curious can read the proposal as it stood before the vote here:"""),
+    // lect-w03-functions:69, list item
+    """stegade funktioner (''Curry-funktioner'')"""
+      -> ("""curried functions"""),
+    // lect-w03-functions:825, printed "stepped functions"
+    """Om en funktion har multipla parameterlistor kan man skapa \Emph{stegade funktioner} , även kallat \Emph{partiellt applicerade} funktioner  eller \Emph{''Curry''-funktioner}."""
+      -> ("""If a function has multiple parameter lists, you can create \Emph{curried functions}, also called \Emph{partially applied} functions."""),
+    // lect-w03-functions:848, printed "in a functions object"
+    """Funktionen \code{g} \Alert{fångar} den lokala variabeln \code{a} i ett funktionsobjekt."""
+      -> ("""The function \code{g} \Alert{captures} the local variable \code{a} in a function object."""),
+    // lect-w03-functions:901, printed "In the activation post"
+    """I aktiveringsposten sparas varje returvärde som gör att \code{5 * (4 * (3 * (2 * 1)))} kan beräknas."""
+      -> ("""Each activation record keeps its return value, which is what allows \code{5 * (4 * (3 * (2 * 1)))} to be computed."""),
+    // lect-w03-functions:942, printed "processed with advantage"
+    """Dessa datastrukturer bearbetas med fördel med rekursiva algoritmer."""
+      -> ("""These data structures are well suited to processing with recursive algorithms."""),
+    // lect-w03-functions:958, printed "compiler output that occurs first when you save" (först = only)
+    """Ändringar bevakas och du kan tydligt se ev. felmeddelande i en kompilator-utskrift som sker först när du sparar din ändring med Ctrl+S."""
+      -> ("""Changes are watched, and any error messages show up clearly in the compiler output, which appears only when you save your change with Ctrl+S."""),
+    // lect-w03-functions:959, printed "You misses an error message"
+    """Du \Alert{slipper} felmeddelande som beror på att du ännu inte skrivit klart..."""
+      -> ("""You \Alert{avoid} error messages caused by code you have not finished writing yet..."""),
+    // lect-w03-functions:52, slide-only title, printed "If this week's topic"
+    """Om veckans tema: Funktioner"""
+      -> ("""About this week's topic: Functions"""),
+    // w03-functions-exercise-goals:6, printed "true and false functions"
+    """Kunna förklara skillnaden mellan äkta och ''oäkta'' funktioner."""
+      -> ("""Be able to explain the difference between pure and ''impure'' functions."""),
+    // w03-functions-exercise-goals:13, printed "staged functions (also known as curried functions)"
+    """Känna till att det går att partiellt applicera argument på funktioner med uppdelad parameterlista för att skapa s.k. stegade funktioner (ä.k. curry-funktioner)."""
+      -> ("""Know that arguments can be partially applied to functions with a split parameter list, to create so-called curried functions."""),
+    // w03-functions-exercise-goals:18, printed "using namnanrop"
+    """Känna till att det går att skapa egna kontrollstrukturer med hjälp av namnanrop."""
+      -> ("""Know that you can create your own control structures using call by name."""),
+    // w03-functions-exercise:161, Task 4, was Swedish
+    """Ladda ner spelet nedan \footnote{""" + "\n" + """\url{https://raw.githubusercontent.com/lunduniversity/introprog/master/compendium/examples/AliensOnEarth.scala}} och studera koden."""
+      -> ("""Download the game below\footnote{""" + "\n" + """\url{https://raw.githubusercontent.com/lunduniversity/introprog/master/compendium/examples/AliensOnEarth.scala}} and study the code."""),
+    // w03-functions-exercise:209, Task 4 tips, printed "in one own terminal window"
+    """När jag kodar har jag REPL igång i ett eget terminalfönster och min kodeditor i ett annat fönster."""
+      -> ("""When I code, I have the REPL running in a terminal window of its own and my code editor in another window."""),
+    // w03-functions-exercise:241, Task 5, footnote printed "Purified functions adhere by definition"
+    """En äkta funktion%""" + "\n" + """\footnote{Äkta funktioner uppfyller per definition  \textit{referentiell transparens}  som du kan läsa mer om här:  \href{https://simple.wikipedia.org/wiki/Referential_transparency}{simple.wikipedia.org/wiki/Referential\_transparency}}""" + "\n" + """ ger alltid samma resultat med samma argument (så som vi är vana vid inom matematiken) och har inga externt observerbara sidoeffekter (till exempel utskrifter)."""
+      -> ("""A pure function%""" + "\n" + """\footnote{Pure functions are by definition \textit{referentially transparent}; you can read more about this here: \href{https://simple.wikipedia.org/wiki/Referential_transparency}{simple.wikipedia.org/wiki/Referential\_transparency}}""" + "\n" + """ always returns the same result for the same arguments (as we are used to in mathematics) and has no externally observable side effects (for example, printing)."""),
+    // w03-functions-exercise:274, Task 5 solution, printed "are actual"
+    """Funktionerna  \code{inc}, \code{addY} och \code{isPalindrome} är äkta."""
+      -> ("""The functions \code{inc}, \code{addY} and \code{isPalindrome} are pure."""),
+    // w03-functions-exercise:316, Task 7, printed "instead a colon => is used" (likhetstecken = equals sign)
+    """Syntaxen \code{(i: Int) => i + 1} är en litteral för att skapa ett \emph{funktionsvärde} (kallas även \emph{anonym funktion} eller \emph{lambda-uttryck}). Syntaxen liknar den för funktionsdeklarationer, men nyckelordet \code{def} saknas i funktionshuvudet och i stället för likhetstecken används \code{=>} för att avskilja parameterlistan från funktionskroppen."""
+      -> ("""The syntax \code{(i: Int) => i + 1} is a literal for creating a \emph{function value} (also called an \emph{anonymous function} or a \emph{lambda expression}). The syntax resembles that of function declarations, but the keyword \code{def} is missing from the function header, and instead of an equals sign, \code{=>} separates the parameter list from the function body."""),
+    // w03-functions-exercise:328, Task 7, linked sv.wikipedia Lambdakalkyl
+    """Funktionslitteraler kallas \textit{anonyma funktioner}, eftersom de inte har något namn, till skillnad från t.ex. \code{def öka(i: Int): Int = i + 1}, som ju heter \code{öka}. Ett annat vanligt namn är \textit{lambda-uttryck} efter det datalogiska matematikverktyget \href{https://sv.wikipedia.org/wiki/Lambdakalkyl}{lambdakalkyl}."""
+      -> ("""Function literals are called \textit{anonymous functions}, because they have no name, unlike e.g. \code{def increase(i: Int): Int = i + 1}, which is named \code{increase}. Another common name is \textit{lambda expression}, after the mathematical tool of computer science \href{https://en.wikipedia.org/wiki/Lambda_calculus}{lambda calculus}."""),
+    // w03-functions-exercise:347, Task 8, printed "evaluated each time it is called"
+    """Namnanrop skrivs med en raket efter kolon före parametertypen och innebär att argumentet evalueras på plats varje gång."""
+      -> ("""Call by name is written with a rocket \code{=>} after the colon, before the parameter type, and means that the argument is evaluated in place every time it is used."""),
+    // w03-functions-exercise:349, Task 8; brace-unbalanced like the key (the footnote closes outside it)
+    """Använd namnanrop i kombination med en uppdelad parameterlista och skapa din egen kontrollstruktur enligt nedan.\footnote{Det är så loopen \code{upprepa} i Kojo är definierad."""
+      -> ("""Use call by name in combination with a split parameter list to create your own control structure as below.\footnote{This is how the loop \code{upprepa} is defined in Kojo."""),
+    // w03-functions-exercise:359, Task 8, printed "fewer parentheses by employing colons"
+    """Testa din kontrollstruktur i REPL. Låt upprepa 100 gånger att ett slumptal mellan 1 och 6 dras och sedan skrivs ut. Prova även att använda färre klammerparenteser med hjälp av kolon."""
+      -> ("""Test your control structure in the REPL. Use it to draw and print a random number between 1 and 6, 100 times. Also try using fewer curly braces with the help of a colon."""),
+    // w03-functions-exercise:395, Task 9, fel.scala -> error.scala (Hans 2026-12-10); the solution's stack trace follows via perFileId
+    """Skriv ett program i filen \texttt{fel.scala} som orsakar ett \emph{körtidsfel} och kör igång det i terminalen med \code{scala run fel.scala}. Studera den stack trace som skrivs ut. Vad innehåller en \code{stack trace}?"""
+      -> ("""Write a program in the file \texttt{error.scala} that causes a \emph{runtime error} and run it in the terminal with \code{scala run error.scala}. Study the stack trace that is printed. What does a \code{stack trace} contain?"""),
+    // w03-functions-exercise:407, Task 9 solution, printed "eventually the error might occur"
+    """eventuellt kan felet inträffa i standardbibliotekets funktioner och då är din egen funktion tidigare i anropskedjan"""
+      -> ("""the error may occur in a function of the standard library, in which case your own function is earlier in the call chain"""),
+    // w03-functions-exercise:97, Task 2 solution, printed "Further, more exact explanation: An parameter"; brace-unbalanced like the key
+    """Längre, mer exakt förklaring:} En \textbf{parameter} är en deklaration av en oföränderlig variabel i ett funktionshuvud vars namn finns tillgängligt lokalt i funktionskroppen."""
+      -> ("""Longer, more exact explanation:} A \textbf{parameter} is a declaration of an immutable variable in a function header, whose name is available locally in the function body."""),
+    // w03-functions-exercise:97, Task 2 solution, printed "An parameter is an expression" -- the definition of argument named the wrong term
+    """Ett \textbf{argument} är ett uttryck som  appliceras på en funktion vid anrop."""
+      -> ("""An \textbf{argument} is an expression that is applied to a function at a call."""),
+    // w03-functions-exercise:466, Task 10 solution, printed "It becomes -100 thereafter"
+    """Det blir \code{-100} efter som"""
+      -> ("""It is \code{-100} since"""),
+    // w03-functions-exercise:468, Task 10 solution
+    """Det blir \code{15} eftersom det nästlade anropet motsvarar"""
+      -> ("""It is \code{15}, because the nested call corresponds to"""),
+    // w03-functions-exercise:470, Task 10 solution
+    """Det blir \code{185} eftersom det nästlade anropet motsvarar"""
+      -> ("""It is \code{185}, because the nested call corresponds to"""),
+    // w03-functions-exercise:472, Task 10 solution; printed "codeByte.MinValue" from a `\  code` typo in the Swedish source (also visible in the Swedish pdf)
+    """Det blir \code{256} eftersom \code{Byte.MaxValue == 127} och \  code{Byte.MinValue == -128} och"""
+      -> ("""It is \code{256}, because \code{Byte.MaxValue == 127} and \code{Byte.MinValue == -128} and"""),
+    // w03-functions-exercise:535, Task 13 title, printed "Function that returns a value"
+    """Funktion som äkta värde."""
+      -> ("""Function as a first-class value."""),
+    // w03-functions-exercise:580, Task 13 solution, printed "f1 and f3 is of type"
+    """och \code{f3} är av typen \code{() => Unit} och \code{f2} av typen \code{String => Unit}."""
+      -> ("""and \code{f3} are of type \code{() => Unit}, and \code{f2} is of type \code{String => Unit}."""),
+    // w03-functions-exercise:582, Task 13 solution, printed "is of two different"
+    """och \code{f2} är av två olika funktionstyper."""
+      -> ("""and \code{f2} have two different function types."""),
+    // w03-functions-exercise:584, Task 13 solution, printed "Yes, it's going well."
+    """Ja, det går fint."""
+      -> ("""Yes, that works fine."""),
+    // w03-functions-exercise:703, Task 17, printed "declare that => call by name will occur, using the syntax before the parameter type"
+    """Man kan också i Scala (men inte i Java) med syntaxen \code{=>} framför parametertypen deklarera att \emph{namnanrop} ska ske, vilket innebär att evalueringen av argumentuttrycket \emph{fördröjs} och sker \emph{varje gång} namnet används i metodkroppen."""
+      -> ("""In Scala (but not in Java) you can also declare, with the syntax \code{=>} before the parameter type, that \emph{call by name} should occur, which means that the evaluation of the argument expression is \emph{delayed} and happens \emph{every time} the name is used in the method body."""),
+    // w03-functions-exercise:746, Task 17 solution, printed "because the val variables are assigned"
+    """Utskriften sker en gång eftersom \code{val}-variabler tilldelas sitt värde en gång för alla vid den fördröjda initialiseringen."""
+      -> ("""The output occurs only once, because a \code{val} is assigned its value once and for all, at the delayed initialization."""),
+    // w03-functions-exercise:762, Task 18 (the \ref prints 7, not 8, in both languages: the \label sits before \Task)
+    """Fördelen med \code{upprepa} i uppgift \ref{func:upprepa} är att den är koncis och lättanvänd."""
+      -> ("""The advantage of \code{upprepa} in task \ref{func:upprepa} is that it is concise and easy to use."""),
+    // w03-functions-exercise:811, Task 19 title, printed "stepped functions"
+    """Uppdelad parameterlista och stegade funktioner."""
+      -> ("""Split parameter list and curried functions."""),
+    // w03-functions-exercise:823, Task 19, printed "stepped functions" and "Also known as Curry functions"
+    """En fördel med uppdelade parameterlistor är att man kan skapa s.k. \emph{stegade funktioner}\footnote{Kallas även Curry-funktioner efter matematikern och logikern Haskell Brooks Curry.} där argumenten är partiellt applicerade."""
+      -> ("""One advantage of split parameter lists is that you can create so-called \emph{curried functions}\footnote{Named after the mathematician and logician Haskell Brooks Curry.} where the arguments are partially applied."""),
+    // w03-functions-exercise:912, Task 20 solution, printed "a final repetition"
+    """Resultatet blir en ändlig  repetition."""
+      -> ("""The result is a finite repetition."""),
+    // w03-functions-exercise:913, Task 20 solution, printed "If the delay decreases to"
+    """Vid -128 blir det \emph{overflow} eftersom bitarna inte räcker till för större negativa tal och räkningen börjar om på 127. (Om minskar fördröjningen till \code{Thread.sleep(1)} blir det ganska snabbt \emph{stack overflow})"""
+      -> ("""At -128 there is an \emph{overflow}, because the bits are not enough for more negative numbers, and the count starts over at 127. (If you reduce the delay to \code{Thread.sleep(1)}, you quite soon get a \emph{stack overflow})"""),
+    // w03-functions-exercise:919, Task 20 solution, printed "as both the base case and the recursive call are constructed. Please include"
+    """Den sista raden leder till många fler rekursiva anrop, så som basvillkoret och det rekursiva anropet är konstruerade. Lägg gärna in en \code{println}-sats före det rekursiva anropet och undersök i detalj vad som sker."""
+      -> ("""The last line leads to many more recursive calls, given how the base condition and the recursive call are constructed. Feel free to add a \code{println} statement before the recursive call and examine in detail what happens."""),
+    // w03-functions-exercise:948, Task 21 solution, printed "an expression efter that recurses" (efter was in \code{})
+    """är inte svansrekursiv eftersom den har ett uttryck \code{efter} det rekursiva anropet."""
+      -> ("""is not tail-recursive, because it has an expression \emph{after} the recursive call."""),
+    // w03-functions-exercise:948, Task 21 solution, printed "When condition countdown2(10000) is not met"
+    """Vid \code{countdown2(10000)} uppfylls inte basvillkoret innan det blir \code{StackOverflowError}."""
+      -> ("""With \code{countdown2(10000)}, the base condition is not reached before a \code{StackOverflowError} occurs."""),
+    // w03-functions-exercise:958, Task 22, printed "risk of a full stack"
+    """Detta kan användas i de fall man vill vara helt säker på att kompilatorn kan optimera koden och det inte kan finnas risk för en överfull stack  på grund av för djup anropsnästling."""
+      -> ("""This can be used when you want to be completely sure that the compiler can optimize the code, so that there is no risk of a stack overflow from too deeply nested calls."""),
+    // w03-functions-exercise:978, Task 22 solution, printed "And heaven's sake, it goes fast!!"
+    """Och himla snabbt går det!!"""
+      -> ("""And it is blazingly fast!!"""),
+    // w03-functions-lab:56, printed "a lively fantasy location" and "Chemcentrum" (Kemicentrum is the building's name)
+    """Beskriv en läskig fantasiplats där användaren befinner sig, till exempel en grotta | en källare | ett rymdskepp | Kemicentrum."""
+      -> ("""Describe a spooky fantasy place where the user is, for example a cave | a basement | a spaceship | Kemicentrum."""),
+    // w03-functions-lab:57, printed "fancy weapons ... ornamental top | fool's hat | poisoned candy"
+    """Låt användaren välja mellan fåniga vapen, till exempel golvmopp | örontops | foliehatt | förgiftad kexchoklad."""
+      -> ("""Let the user choose between silly weapons, for example a floor mop | a cotton bud | a tinfoil hat | a poisoned chocolate wafer."""),
+    // w03-functions-lab:59, printed "For some kind of points"
+    """Inför någon slags poäng som redovisas under spelets gång och i slutet."""
+      -> ("""Keep some kind of score that is shown during the game and at the end."""),
+    // w03-functions-lab:60, printed "For various types of points"
+    """Inför olika sorters poäng för hälsa, stridskraft, uppnådd skicklighetsnivå, etc."""
+      -> ("""Keep different kinds of points for health, combat strength, skill level reached, etc."""),
+    // w03-functions-lab:61, printed "Include cute comments" (knasiga = silly)
+    """Fråga användaren om mer eller mindre relevanta detaljer: namn | skonummer | favorithusdjur. Ge knasiga kommentarer där dessa detaljer ingår som delsträngar."""
+      -> ("""Ask the user for more or less relevant details: name | shoe size | favorite pet. Make silly comments that include these details as substrings."""),
+    // w03-functions-lab:64, printed "give points thereafter"
+    """Mät hur lång tid det tar för användaren att klara ditt spel och ge poäng därefter."""
+      -> ("""Measure how long it takes the user to complete your game and award points accordingly."""),
+    // w03-functions-lab:65, printed \code{"NU!"}
+    """Kolla reaktionstiden hos användaren genom att mäta tiden det tar att trycka Enter efter att man fått vänta en slumpmässig tid på att strängen \code{"NU!"} skrivs ut. Om man trycker Enter innan startutskriften ges blir den uppmätta tiden 0 och på så sätt kan ditt program detektera att användaren har tryckt för tidigt. Mät reaktionstiden upprepade gånger och ge poäng efter medelvärdet."""
+      -> ("""Check the user's reaction time by measuring how long it takes to press Enter after waiting a random amount of time for the string \code{"NOW!"} to be printed. If Enter is pressed before the start output is given, the measured time is 0, so your program can detect that the user pressed too early. Measure the reaction time repeatedly and award points based on the average."""),
+    // w03-functions-lab:70, printed "fuskcode"
+    """Gör det möjligt att ge ett extra argument med en ''fuskkod'' som ger användaren speciella förmågor eller på annat sätt underlättar för användaren under spelets gång."""
+      -> ("""Make it possible to give an extra argument with a ''cheat code'' that gives the user special powers or otherwise makes things easier for the user during the game."""),
+    // w03 chaphead item, printed "parameter" (the item above it IS parameter); identity, argument is English
+    """argument"""
+      -> ("""argument"""),
+    // lect-w03-functions:282 table cell (variable n), printed "new"; identity
+    """n"""
+      -> ("""n"""),
   )
