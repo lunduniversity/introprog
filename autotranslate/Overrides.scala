@@ -462,7 +462,8 @@ object Overrides:
     """I Java måste man skriva \Alert{tomma parentes-par} efter metodnamnet vid \Alert{anrop av parameterlösa metoder}.""" ->
       """In Java you must write \Alert{empty parenthesis pairs} after the method name when \Alert{calling parameterless methods}.""",
     """Med \code{new java.util.Scanner("hej 42")} kan man även scanna en sträng.""" ->
-      """With \code{new java.util.Scanner("hej 42")} you can also scan a string.""",
+      // `hi 42`: the REPL below it renders `Scanner("hi 42 42.0   42 end")`.
+      """With \code{new java.util.Scanner("hi 42")} you can also scan a string.""",
     """Scanna \code{Int} och \code{Double} med metoderna \code{nextInt} och \code{nextDouble}.\\Se doc:""" ->
       """Scan \code{Int} and \code{Double} with the methods \code{nextInt} and \code{nextDouble}.\\See the doc:""",
     """Fungerar \Alert{inte} rakt av med primitiva typer \code{int}, \code{double}, \code{char}, ... \\ (men det finns sätt komma runt detta, tack vare s.k. wrapper-klasser och autoboxning; mer om detta snart)""" ->
@@ -2050,4 +2051,179 @@ Digging tunnels and catching block worms give points.""",
     // dangling cross-reference pointing the other way.
     "Klassen Punkt i föregående uppgift är inte så smidig att använda eftersom man först \\emph{efter} instansiering kan ge attributen \\code{x} och \\code{y} de koordinatvärden man önskar och detta måste ske med explicita tilldelningssatser."
       -> "The class Coord in the previous task is not very convenient to use, because only \\emph{after} instantiation can you give the attributes \\code{x} and \\code{y} the coordinate values you want, and that has to be done with explicit assignment statements.",
+
+    // ── appendices A-K, lines the Swedish gauge missed or the model garbled ─────────────────────
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script;
+    // the code comment key is the trimmed comment that Code.translate looks up.
+    // kojo-commands:21, printed "Writes the text hej" next to println("hi")
+    """Skriver texten \texttt{hej}."""
+      -> ("""Writes the text \texttt{hi}."""),
+    // kojo-commands:41, printed "Sets over time."
+    """Sätter på siktet."""
+      -> ("""Turns on the crosshairs."""),
+    // terminal:101, sentence and footnote left Swedish (the unit ends inside the footnote)
+    """Du kan se var ett program ligger i Linux med hjälp av kommandot \texttt{which} enligt nedan.\footnote{Skriv \texttt{ gcm ls } i Windows Powershell för motsvarighet till"""
+      -> ("""You can see where a program is located in Linux with the command \texttt{which}, as below.\footnote{Type \texttt{ gcm ls } in Windows Powershell for the equivalent of"""),
+    // terminal:142
+    """lista filer i katalogen  \textit{p"""
+      -> ("""list files in the directory  \textit{p"""),
+    // terminal:147
+    """''copy'', kopiera filen med path \textit{p1} till en ny fil kallad \textit{p2"""
+      -> ("""''copy'', copy the file with path \textit{p1} to a new file called \textit{p2"""),
+    // terminal:148, printed "rename" for ''move''
+    """''move'', byt namn på filen \textit{p1} till \textit{p2"""
+      -> ("""''move'', rename the file \textit{p1} to \textit{p2"""),
+    // terminal:149
+    """''remove'', ta bort filen \textit{p"""
+      -> ("""''remove'', delete the file \textit{p"""),
+    // terminal:154
+    """ladda ner \textit{url}, t.ex."""
+      -> ("""download \textit{url}, e.g."""),
+    // debug:101, the footnote linked the Swedish Wikipedia
+    """Användbarhetskrav}\footnote{\href{https://sv.wikipedia.org/wiki/Anv\%C3\%A4ndbarhet}{sv.wikipedia.org/wiki/Användbarhet}}  avser krav på hur lättanvänt systemet ska vara för en given användarkategori."""
+      -> ("""Usability requirements}\footnote{\href{https://en.wikipedia.org/wiki/Usability}{en.wikipedia.org/wiki/Usability}}  concern how easy the system should be to use for a given category of users."""),
+    // document:58, left Swedish
+    """Dokumentationen av Scalas standardbiliotek är genererad med \scaladoc\ och att navigera i denna ger bra träning i hur man använder avancerad api-dokumentation."""
+      -> ("""The documentation of Scala's standard library is generated with \scaladoc\ and navigating it is good practice in using advanced API documentation."""),
+    // build:228-233, the unit contains the REPLnonum block, copied byte for byte
+    """Med \sbt\ installerat, är det bara att köra igång \sbt och skriva \texttt{run} enligt nedan""" + "\n" + """\begin{REPLnonum}""" + "\n" + """> sbt""" + "\n" + """sbt> run""" + "\n" + """\end{REPLnonum}""" + "\n" + """i terminalen i den katalog där dina kodfiler ligger."""
+      -> ("""With \sbt\ installed, you can simply get started by running \sbt\ and typing \texttt{run}, as shown below""" + "\n" + """\begin{REPLnonum}""" + "\n" + """> sbt""" + "\n" + """sbt> run""" + "\n" + """\end{REPLnonum}""" + "\n" + """in the terminal, in the directory where your code files are."""),
+    // build:324, the sbt reference sentence
+    """Du kan läsa mer om alla möjligheter med \sbt\ och hur man skapar mer avancerade byggkonfigurationsfiler här:"""
+      -> ("""You can read more about the full capabilities of \sbt\ and how to create more advanced build configuration files here:"""),
+    // build:315, build.sbt comment (no å/ä/ö)
+    """mer info vid kompilering"""
+      -> ("""more info when compiling"""),
+    // version-control:26-27
+    """Det finns många olika versionshanteringsverktyg\footnote{\href{https://en.wikipedia.org/wiki/List_of_version_control_software}{https://en.wikipedia.org/wiki/List\_of\_version\_control\_software}}""" + "\n" + """ som använder olika modeller för kodlagring; lokal, centraliserad, distribuerad eller kombinationer därav."""
+      -> ("""There are many different version control tools\footnote{\href{https://en.wikipedia.org/wiki/List_of_version_control_software}{https://en.wikipedia.org/wiki/List\_of\_version\_control\_software}}""" + "\n" + """ that use various models for code storage: local, centralized, distributed, or combinations thereof."""),
+    // version-control:32-34, the footnote explains the Swedish term, so it keeps the Swedish word
+    """Varje ny version av koden lagras som en avgränsad mängd ändringar sedan förra versionen, en s.k. \textbf{commit}%""" + "\n" + """\footnote{På svenska kan t.ex. ''inlämning'' användas, men låneordet commit är redan etablerat.}%""" + "\n" + """, och hanteras internt av Git i en lokal databas i katalogen \code{.git} som ligger överst i din projektkatalog."""
+      -> ("""Each new version of the code is stored as a discrete set of changes since the previous version, a so-called \textbf{commit}%""" + "\n" + """\footnote{In Swedish, ''inlämning'' (a submission) can be used, but the loanword commit is already established.}%""" + "\n" + """, and is managed internally by Git in a local database in the directory \code{.git} at the top of your project directory."""),
+    // version-control:48
+    """repo} (\textit{substantiv}: ett repositorium, \textit{eng. a repository}) En koddatabas med ändringshistorik."""
+      -> ("""repo} (\textit{noun}: a repository) A code database with a change history."""),
+    // version-control:50-51, Hans's wording
+    """commit}{en inlämning}{att lämna in} """ + "\n" + """  En avgränsad mängd nya ändringar lämnas in i det lokala repot."""
+      -> ("""commit}{a submission}{to submit} """ + "\n" + """  A discrete set of new changes is submitted to the local repo."""),
+    // version-control:51, printed "Reports change history"
+    """Repots ändringshistorik utgörs av sekvensen av alla inlämningar."""
+      -> ("""The repo's change history consists of the sequence of all submissions."""),
+    // version-control:53, printed "that to push up"
+    """push}{en leverans}{att leverera, att trycka upp} En eller flera inlämningar trycks upp till ett annat repo."""
+      -> ("""push}{a delivery}{to deliver, to push up} One or more submissions are pushed up to another repo."""),
+    // version-control:55
+    """pull}{en hämtning}{att hämta, att dra ner} En eller flera inlämningar dras ner från ett annat repo."""
+      -> ("""pull}{a fetch}{to fetch, to pull down} One or more submissions are pulled down from another repo."""),
+    // version-control:57, printed "a concatenation"
+    """merge}{en sammanfogning}{att sammanfoga} En eller flera inlämningar slås samman till en ny inlämning."""
+      -> ("""merge}{a merge}{to merge} One or more submissions are merged into a new submission."""),
+    // version-control:59, printed "a merge conflicteng. a merge conflict"
+    """merge conflict} (\textit{substantiv}: en sammanfogningskonflikt, \textit{eng. a merge conflict}) Problem vid sammanfogning; ändringar kan inte enkelt sammanfogas på ett entydigt sätt."""
+      -> ("""merge conflict} (\textit{noun}: a merge conflict) A problem during merging; the changes cannot easily be merged in an unambiguous way."""),
+    // version-control:61, printed "fork." for förk. (abbreviation)
+    """pull request} (förk."""
+      -> ("""pull request} (abbr."""),
+    // version-control:61
+    """PR, \textit{substantiv}: en hämtningsbegäran, \textit{verb}: att begära en hämtning). Utvecklare A ber en annan utvecklare B att hämta en eller flera inlämningar från A:s repo och sammanfoga med B:s repo."""
+      -> ("""PR, \textit{noun}: a fetch request, \textit{verb}: to request a fetch). Developer A asks another developer B to fetch one or more submissions from A's repo and merge them with B's repo."""),
+    // version-control:80, the placeholders match the clamped command below it
+    """Innan du börjar använda git, konfigurera ditt namn och din email med nedan terminalkommando, där du anger ditt namn i stället för \code{Förnamn Efternamn} och din mejladress i stället för \code{mejladr@plats.se}. Namnet och mejladressen kommer lagras i varje commit som du gör så att det går att se vem som har gjort en given ändring."""
+      -> ("""Before you start using git, configure your name and your email with the terminal command below, where you give your name instead of \code{Firstname Lastname} and your email address instead of \code{name@example.com}. The name and the email address will be stored in every commit you make, so that it is possible to see who made a given change."""),
+    // version-control:73, printed "eller" (the GitKraken link is nested inside the GitHub Desktop link text in the source)
+    """Det finns även många andra grafiska användargränssnitt till git, t.ex. \href{https://desktop.github.com/}{GitHub Desktop (Windows/Mac) eller \href{https://www.gitkraken.com/}{GitKraken (Linux/Windows/Mac)}}. Se fler exempel här:"""
+      -> ("""There are also many other graphical user interfaces for git, e.g. \href{https://desktop.github.com/}{GitHub Desktop (Windows/Mac) or \href{https://www.gitkraken.com/}{GitKraken (Linux/Windows/Mac)}}. See more examples here:"""),
+    // version-control:171, left Swedish
+    """GitHub köptes \href{https://computersweden.idg.se/2.2683/1.703485/microsoft-kop-github}{2018} av Microsoft för 65 miljarder kronor."""
+      -> ("""GitHub was bought by Microsoft in \href{https://computersweden.idg.se/2.2683/1.703485/microsoft-kop-github}{2018} for SEK 65 billion."""),
+    // version-control:192, printed "a branch of a full repo"
+    """fork}{en förgrening av ett helt repo}{att förgrena ett repo, att ''forka''} Genom att förgrena ett repo skapar du en kopia, normalt även den nätlagrad på en kodlagringsplats, som du kan utveckla separat från originalet."""
+      -> ("""fork}{a fork of a whole repo}{to fork a repo} By forking a repo you create a copy, normally also hosted on a code hosting site, which you can develop separately from the original."""),
+    // version-control:192, printed "submit changes and print them"
+    """Det blir då möjligt för dig att lämna in ändringar och trycka upp dem, även om du inte har rättigheter att leverera (''pusha'') till originalet."""
+      -> ("""You can then submit changes and push them, even if you do not have the rights to deliver (''push'') to the original."""),
+    // ide-vscode:21, left Swedish
+    """Här finns en sammanfattning av de viktigaste kortkommandona för VS Code för Linux:"""
+      -> ("""Here is a summary of the most important keyboard shortcuts for VS Code on Linux:"""),
+    // lect-wjava-body:565, printed "In Scala, it is preferred to uses.indices!" (Hans); the unit holds the whole Java listing, whose comments are copied as the build already printed them
+    """Java}""" + "\n" + """\begin{CodeSmall}[language=Java,basicstyle=\ttfamily\SlideFontSize{6}{8},backgroundcolor=\color{white},""" + "\n" + """  frame=none]""" + "\n" + """String s = "Abbasillen";""" + "\n" + """""" + "\n" + """// Loopa över index framlänges:""" + "\n" + """""" + "\n" + """for (int i = 0; i < s.length(); i++) {""" + "\n" + """    System.out.println(s.charAt(i));""" + "\n" + """}""" + "\n" + """""" + "\n" + """// Loopa över index baklänges:""" + "\n" + """""" + "\n" + """for (int i = s.length()-1; i >= 0; i--) {""" + "\n" + """    System.out.println(s.charAt(i));""" + "\n" + """}""" + "\n" + """\end{CodeSmall}""" + "\n" + """\end{multicols}""" + "\n" + """I Scala är \code{s.indices} att föredra!"""
+      -> ("""Java}""" + "\n" + """\begin{CodeSmall}[language=Java,basicstyle=\ttfamily\SlideFontSize{6}{8},backgroundcolor=\color{white},""" + "\n" + """  frame=none]""" + "\n" + """String s = "Abbasillen";""" + "\n" + """""" + "\n" + """// Loop over indices forward:""" + "\n" + """""" + "\n" + """for (int i = 0; i < s.length(); i++) {""" + "\n" + """    System.out.println(s.charAt(i));""" + "\n" + """}""" + "\n" + """""" + "\n" + """// Loop over indices backwards:""" + "\n" + """""" + "\n" + """for (int i = s.length()-1; i >= 0; i--) {""" + "\n" + """    System.out.println(s.charAt(i));""" + "\n" + """}""" + "\n" + """\end{CodeSmall}""" + "\n" + """\end{multicols}""" + "\n" + """In Scala, use \code{s.indices} instead of counting the indices yourself, as shown in the next section!"""),
+    // lect-wjava-body:617-630, the for-statement template kept initialisering/slutvillkor/inkrementering/sats1 (Hans); the unit holds both listings, the rest copied as the build already printed it
+    """En for-sats i Java har följande struktur:""" + "\n" + """\begin{Code}[language=Java, basicstyle=\fontsize{10}{12}\ttfamily\selectfont]""" + "\n" + """for (initialisering; slutvillkor; inkrementering) {""" + "\n" + """    sats1;""" + "\n" + """    sats2;""" + "\n" + """    ...""" + "\n" + """}""" + "\n" + """\end{Code}""" + "\n" + """En primitiv heltals-array deklareras så här i Java:""" + "\n" + """\begin{Code}[language=Java, basicstyle=\fontsize{9}{11}\ttfamily\selectfont]""" + "\n" + """int[] xs = new int[42];  // rymmer 42 st heltal, init 0:or""" + "\n" + """int[] ys = {10, 42, -1}; // initera med 3 st heltal""" + "\n" + """\end{Code}""" + "\n" + """Exempel på for-sats: fyll en array med 1:or"""
+      -> ("""A for statement in Java has the following structure:""" + "\n" + """\begin{Code}[language=Java, basicstyle=\fontsize{10}{12}\ttfamily\selectfont]""" + "\n" + """for (initialization; condition; increment) {""" + "\n" + """    statement1;""" + "\n" + """    statement2;""" + "\n" + """    ...""" + "\n" + """}""" + "\n" + """\end{Code}""" + "\n" + """A primitive integer array is declared like this in Java:""" + "\n" + """\begin{Code}[language=Java, basicstyle=\fontsize{9}{11}\ttfamily\selectfont]""" + "\n" + """int[] xs = new int[42];  // holds 42 integers, initialized to 0""" + "\n" + """int[] ys = {10, 42, -1}; // initialize with 3 integers""" + "\n" + """\end{Code}""" + "\n" + """Example of a for statement: fill an array with ones"""),
+    // lect-wjava-body:712, printed "Typical “ anatomy”"; the listing below it is clamped (ClassName)
+    """Typisk ''anatomi'' hos en Java-klass:"""
+      -> ("""Typical ''anatomy'' of a Java class:"""),
+    // lect-wjava-body:1314, \code{Klassnamn<Typ>}; ClassName as in the clamped class template
+    """Generiska klasser i Java känns igen med syntaxen \code{Klassnamn<Typ>}, till exempel"""
+      -> ("""Generic classes in Java are recognized by the syntax \code{ClassName<Type>}, for example"""),
+    // lect-wjava-body:324, the code after it is clamped (def name_=)
+    """Egna setters med"""
+      -> ("""Custom setters with"""),
+    // lect-wjava-body:1063, printed "(men there just aren't …"
+    """(men det finns ju inte namngivna parametrar och default-argument så denna blir osmidig)"""
+      -> ("""(but there are no named parameters or default arguments, so this one becomes awkward)"""),
+    // lect-wjava-body:1064, printed "(men there is no pattern matching …"
+    """(men det finns ju inte mönstermatchning så denna struntar man nog i)"""
+      -> ("""(but there is no pattern matching, so you can probably skip this one)"""),
+    // lect-wjava-body:1541-1542, link text Javaspecifikationen
+    """(Om du är nyfiken på alla intrikata detaljer, se""" + "\n" + """\href{https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html}{Java tutorial} och   \href{https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.7}{Javaspecifikationen}.)"""
+      -> ("""(If you are curious about all the intricate details, see""" + "\n" + """\href{https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html}{Java tutorial} and   \href{https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.7}{the Java specification}.)"""),
+    // lect-wjava-body:1895, left Swedish; the unit ends inside \Alert{ (brace-unbalanced by design)
+    """Dessutom ger operatorerna \code{==} och \code{!=} \emph{inte} innehålls(o)likhet utan \Alert{referens(o)likhet"""
+      -> ("""Moreover, the operators \code{==} and \code{!=} do \emph{not} test content (in)equality but \Alert{reference (in)equality"""),
+    // lect-wjava-body:1916, link text stränginternalisering (Hans)
+    """Detta beror på en minnesoptimering som kallas \href{https://stackoverflow.com/questions/10578984/what-is-java-string-interning}{stränginternalisering} (eng."""
+      -> ("""This is due to a memory optimization called \href{https://stackoverflow.com/questions/10578984/what-is-java-string-interning}{string interning}"""),
+    // lect-wjava-body:1916, second half
+    """string interning}) som ofta sker, men inte alltid."""
+      -> ("""}(which happens often, but not always)."""),
+    // java-exercise:75-76, left Swedish (Hans's wording)
+    """Du kan ladda ner Java-koden till \code{Hangman}-klassen nedan från kursens repo%""" + "\n" + """\footnote{\href{https://github.com/lunduniversity/introprog/blob/master/compendium/examples/scalajava/Hangman.java}{github.com/lunduniversity/introprog/blob/master/compendium/examples/scalajava/Hangman.java}}. I samma bibliotek ligger även lösningarna till översättningen i Scala, men kolla \emph{inte} på dessa förrän du gjort klart översättningarna och fått dem att kompilera och köra felfritt!"""
+      -> ("""You can download the Java code for the \code{Hangman} class below from the course repository%""" + "\n" + """\footnote{\href{https://github.com/lunduniversity/introprog/blob/master/compendium/examples/scalajava/Hangman.java}{github.com/lunduniversity/introprog/blob/master/compendium/examples/scalajava/Hangman.java}}. The solutions for the translation into Scala are also in the same directory, but do \emph{not} look at them until you have finished the translations and made sure they compile and run without errors!"""),
+    // java-exercise:746-747, left Swedish (Hans's wording)
+    """Till vilka typer konverteras Scalasamlingarna""" + "\n" + """\code{Vector[Int]}, \code{Set[Char]} och"""
+      -> ("""To which types are the Scala collections""" + "\n" + """\code{Vector[Int]}, \code{Set[Char]} and"""),
+    // java-exercise:755-756, left Swedish (Hans's wording)
+    """Läs mer i dokumentationen om CollectionConverters\footnote{\href{https://docs.scala-lang.org/overviews/collections-2.13/conversions-between-java-and-scala-collections.html}{docs.scala-lang.org/overviews/collections-2.13/conversions-between-java-and-scala-collections.html}}""" + "\n" + """och prova några fler konverteringar."""
+      -> ("""Read more in the documentation about CollectionConverters\footnote{\href{https://docs.scala-lang.org/overviews/collections-2.13/conversions-between-java-and-scala-collections.html}{docs.scala-lang.org/overviews/collections-2.13/conversions-between-java-and-scala-collections.html}}""" + "\n" + """and try a few more conversions."""),
+    // java-exercise:913-919, the unit holds the Code block (Hans's wording)
+    """Implementera nedan metod \code{fillRnd} inuti klassen \code{JavaArrayTest}. Skriv kod som fyller matrisen \code{m} med slumptal mellan \code{1} och \code{n}.""" + "\n" + """\begin{Code}[language=Java]""" + "\n" + """    public static void fillRnd(int[][] m, int n){""" + "\n" + """        /* ??? */""" + "\n" + """    }""" + "\n" + """\end{Code}""" + "\n" + """\noindent \emph{Tips:} med detta uttryck skapas ett slumptal mellan 1 och 42 i Java:"""
+      -> ("""Implement the method \code{fillRnd} below inside the class \code{JavaArrayTest}. Write code that fills the matrix \code{m} with random numbers between \code{1} and \code{n}.""" + "\n" + """\begin{Code}[language=Java]""" + "\n" + """    public static void fillRnd(int[][] m, int n){""" + "\n" + """        /* ??? */""" + "\n" + """    }""" + "\n" + """\end{Code}""" + "\n" + """\noindent \emph{Tip:} in Java, this expression creates a random number between 1 and 42:"""),
+    // java-lab:27, left Swedish (Hans's wording)
+    """För varje spelomgång ska programmet komma ihåg spelarens namn\footnote{eller spelar\emph{nas} namn om det är ett spel för två eller flera personer} med tillhörande resultat."""
+      -> ("""For each game session, the program must remember the player's name\footnote{or the \emph{players'} names if it is a game for two or more people} with the associated result."""),
+    // examples/JComplex.java:20, comment (no å/ä/ö)
+    """Math med stort M i Java"""
+      -> ("""Math with a capital M in Java"""),
+    // lect-wjava-body:1136, comment (no å/ä/ö)
+    """EJ length()"""
+      -> ("""NOT length()"""),
+    // examples/scalajava/Test.java:48, comment (no å/ä/ö)
+    """OBS! EJ length()"""
+      -> ("""NOTE! NOT length()"""),
+    // lect-wjava-body:1180 and examples/scalajava/vector/Polygon.java:18, comment (no å/ä/ö)
+    """kopiera"""
+      -> ("""copy"""),
+    // lect-wjava-body:1909, REPL comment (no å/ä/ö)
+    """motsvarar == i Java"""
+      -> ("""corresponds to == in Java"""),
+    // examples/scalajava/JShowInt.java:32, string "Tecken: " (no å/ä/ö)
+    """Tecken:"""
+      -> ("""Char:"""),
+    // examples/scalajava/JShowInt.java:35, string "Oktalt: "
+    """Oktalt:"""
+      -> ("""Octal:"""),
+    // java-exercise:1045, Scala solution string "Tecken : "
+    """Tecken :"""
+      -> ("""Char   :"""),
+    // java-exercise:1048, Scala solution string "Oktal  : "
+    """Oktal  :"""
+      -> ("""Octal  :"""),
+    // vbox:29, "med" (no å/ä/ö)
+    """VS \texttt{code} version \VSCodeVersion~med Scala (Metals) version"""
+      -> ("""VS \texttt{code} version \VSCodeVersion~with Scala (Metals) version"""),
+    // vbox:39, left Swedish
+    """Även om det går lite segt är en virtuell maskin ett utmärkt sätt att prova på Linux och Ubuntu. Eftersom man lätt kan spara undan en hel maskin är det ett bra sätt att experimentera med olika inställningar och installationer utan att din normala miljö påverkas. Du kan lätt klona maskinen för att spara undan den i ett visst läge. Och kör du terminalfönster och en enkel editor brukar svag prestanda och lite minne inte vara ett stort problem. Om du tycker det går alltför segt kan du istället installera Linux direkt på din dator jämsides ditt andra operativsystem -- fråga någon som vet om hur man gör detta."""
+      -> ("""Even if it is a bit sluggish, a virtual machine is an excellent way to try out Linux and Ubuntu. Since you can easily save away a whole machine, it is a good way to experiment with different settings and installations without affecting your normal environment. You can easily clone the machine to save it in a certain state. And if you run terminal windows and a simple editor, weak performance and little memory are usually not a big problem. If you think it is too sluggish, you can instead install Linux directly on your computer alongside your other operating system -- ask someone who knows how to do this."""),
   )
