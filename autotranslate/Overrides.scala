@@ -705,8 +705,9 @@ object Overrides:
       """The predicate \code{ärRaktUnderUppgången} should be true if the $x$ and $y$ coordinates coincide with the secret entrance to the overworld.""",
     """Undersök i REPL vad uttrycket \code{"päronisglass".split('i')} har för värde.""" ->
       """Investigate in the REPL what value the expression \code{"päronisglass".split('i')} has.""",
+    // w04-objects-exercise:1050, Task 15, the bare <villkor> stayed Swedish (compendium-todo); the \code spans follow perFileId
     """I många språk finns en konstruktion med följande syntax: \code{do <satser> while <villkor>} där \code{<satser>} görs minst en gång innan sanningsvärdet för <villkor> testas.""" ->
-      """In many languages there is a construct with the following syntax: \code{do <satser> while <villkor>} where \code{<satser>} are executed at least once before the truth value of <villkor> is tested.""",
+      """Many languages have a construct with the following syntax: \code{do <satser> while <villkor>}, where \code{<satser>} are executed at least once before the truth value of <condition> is tested.""",
     """Vad händer om du trycker \Button{Ok} efter att du valt en grön färg?""" ->
       """What happens if you press \Button{Ok} after choosing a green colour?""",
     """Vad händer om du trycker \Button{Cancel}~?""" -> """What happens if you press \Button{Cancel}~?""",
@@ -1979,12 +1980,12 @@ Digging tunnels and catching block worms give points.""",
 
     // 5.2.2 Task 8. Whole unit Swedish. The key spans a REAL NEWLINE (between `polära koordinater`
     // and its \footnote), which is why it is triple-quoted here — unit-probe prints that newline as ⏎.
-    // The two \url targets are left pointing at sv.wikipedia: swapping them for the English articles
-    // is a content decision for BR, not a translation, and is raised separately.
+    // The English edition now links the English Wikipedia articles (w05-classes-exercise:500; this
+    // entry used to keep the sv.wikipedia targets and leave that choice open).
     """Du ska skapa en oföränderlig case-klass \code{Point} som kan representera en koordinat både med ''vanliga'' kartesiska koordinater\footnote{\url{https://sv.wikipedia.org/wiki/Kartesiskt_koordinatsystem}} och med polära koordinater
 \footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. Sedan ska du använda denna klass för att skapa regelbundna polygoner med en oföränderlig case-klass \code{Polygon}."""
-      -> """You will create an immutable case class \code{Point} that can represent a coordinate both with ''standard'' Cartesian coordinates\footnote{\url{https://sv.wikipedia.org/wiki/Kartesiskt_koordinatsystem}} and with polar coordinates
-\footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. You will then use this class to create regular polygons with an immutable case class \code{Polygon}.""",
+      -> """You will create an immutable case class \code{Point} that can represent a coordinate using both ''ordinary'' Cartesian coordinates\footnote{\url{https://en.wikipedia.org/wiki/Cartesian_coordinate_system}} and polar coordinates
+\footnote{\url{https://en.wikipedia.org/wiki/Polar_coordinate_system}}. You will then use this class to create regular polygons with an immutable case class \code{Polygon}.""",
 
     // ── 5.2.3 Task 12: one person, four names ────────────────────────────────────────────────────
     // ANGLICISED to `Kim Codesavvy` (BR on #993: invented surnames are anglicised and gender
@@ -2162,9 +2163,6 @@ Digging tunnels and catching block worms give points.""",
     // w04-objects-exercise:941, Task 14, printed "in the current library" (bibliotek = directory here); paket.scala -> packages.scala via perFileId
     """Koden nedan ligger i filen \code{paket.scala}. Rita en bild av katalogstrukturen som skapas i aktuellt bibliotek i underkatalogen \code{main} i \code{.scala-build} när nedan kod kompileras med:"""
       -> ("""The code below is in the file \code{paket.scala}. Draw a picture of the directory structure that is created in the current directory, in the subdirectory \code{main} of \code{.scala-build}, when the code below is compiled with:"""),
-    // w04-objects-exercise:1050, Task 15, the bare <villkor> stayed Swedish (compendium-todo); the \code spans follow perFileId
-    """I många språk finns en konstruktion med följande syntax: \code{do <satser> while <villkor>} där \code{<satser>} görs minst en gång innan sanningsvärdet för <villkor> testas."""
-      -> ("""Many languages have a construct with the following syntax: \code{do <satser> while <villkor>}, where \code{<satser>} are executed at least once before the truth value of <condition> is tested."""),
     // w04-objects-exercise:1052, Task 15 (compendium-todo); the \code spans follow perFileId
     """Denna konstruktion finns i Scala 2 men inte i Scala 3 eftersom nyckelordet \code{do} i Scala 3 används vid valfria klammerparenteser och indenteringssyntax i ''vanliga while''. Ett skäl att det kan anses ok att ta bort \code{do <satser> while <villkor>} är att en ''bakvänd while'' ändå i Scala 3 går att skriva om till en ''vanlig while'' genom att inkludera satserna som ska göras minst en gång i ett block på villkorets plats och låta satserna i loopen vara tomma värdet, alltså:"""
       -> ("""This construct exists in Scala 2 but not in Scala 3, because in Scala 3 the keyword \code{do} is used with optional braces and indentation syntax in ''ordinary while''. One reason why it can be considered OK to remove \code{do <satser> while <villkor>} is that in Scala 3 a ''backward while'' can still be rewritten as an ''ordinary while'' by putting the statements that must run at least once in a block in the place of the condition, and letting the loop body be the empty value, that is:"""),
@@ -2306,9 +2304,6 @@ Digging tunnels and catching block worms give points.""",
     // w05-classes-exercise:464, Task 7, printed "Man creates instances"
     """Man skapar instanser av klasser med \code{new}. Då anropas konstruktorn och plats reserveras i datorns minne för objektet."""
       -> ("""Instances of classes are created with \code{new}. The constructor is then called, and space is reserved in the computer's memory for the object."""),
-    // w05-classes-exercise:500, Task 8, the footnotes linked sv.wikipedia (compendium-todo)
-    """Du ska skapa en oföränderlig case-klass \code{Point} som kan representera en koordinat både med ''vanliga'' kartesiska koordinater\footnote{\url{https://sv.wikipedia.org/wiki/Kartesiskt_koordinatsystem}} och med polära koordinater""" + "\n" + """\footnote{\url{https://sv.wikipedia.org/wiki/Pol\%C3\%A4ra\_koordinater}}. Sedan ska du använda denna klass för att skapa regelbundna polygoner med en oföränderlig case-klass \code{Polygon}."""
-      -> ("""You will create an immutable case class \code{Point} that can represent a coordinate using both ''ordinary'' Cartesian coordinates\footnote{\url{https://en.wikipedia.org/wiki/Cartesian_coordinate_system}} and polar coordinates""" + "\n" + """\footnote{\url{https://en.wikipedia.org/wiki/Polar_coordinate_system}}. You will then use this class to create regular polygons with an immutable case class \code{Polygon}."""),
     // w05-classes-exercise:1126, Task 15, printed "a bouncing ball"
     """Du ska implementera en modell av en hoppande groda som uppfyller följande krav:"""
       -> ("""You will implement a model of a jumping frog that meets the following requirements:"""),
