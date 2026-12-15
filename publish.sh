@@ -20,6 +20,29 @@ echo "*** scp ENGLISH pdfs to $WEB_REMOTE_LU"
 ls compendium-en/*.pdf >/dev/null 2>&1 && scp compendium-en/*.pdf $LUCATID@$WEB_REMOTE_LU:/Websites/Fileadmin/pgk/. || echo "  (no compendium-en/*.pdf yet — run 'sbt pdfCompendiumEn')"
 ls slides-en/*.pdf     >/dev/null 2>&1 && scp slides-en/*.pdf     $LUCATID@$WEB_REMOTE_LU:/Websites/Fileadmin/pgk/. || echo "  (no slides-en/*.pdf yet — run 'sbt \"pdfSlidesEn w01 ...\"')"
 
+# GitHub release: since 2026-12 fileadmin.cs.lth.se is only reachable from the LU network or via
+# VPN, so the course page links PDFs as .../introprog/releases/latest/download/<name>.pdf instead.
+# Those links follow whichever release is newest, so refresh the files of the LATEST release here
+# with --clobber (replace a file with the same name). Trade-off: the release's files can then be
+# newer than its git tag; make a new release (gh release create, BR) when the tag should match.
+# Only files the release ALREADY has are refreshed: some PDFs here (e.g. info-week00*) were left
+# out of the release on purpose, and --clobber would otherwise add them.
+echo "*** refresh the files of the latest GitHub release"
+REL_TAG=$(gh release view --repo lunduniversity/introprog --json tagName -q .tagName)
+if [ -n "$REL_TAG" ]
+then
+  REL_HAS=$(gh release view "$REL_TAG" --repo lunduniversity/introprog --json assets -q '.assets[].name')
+  REL_FILES=()
+  for f in compendium/*.pdf slides/*.pdf quickref/quickref*.pdf plan/courseplan/courseplan.pdf compendium-en/*.pdf slides-en/*.pdf
+  do
+    [ -f "$f" ] && echo "$REL_HAS" | grep -qxF "$(basename $f)" && REL_FILES+=("$f")
+  done
+  echo "  $REL_TAG: uploading ${#REL_FILES[@]} file(s)"
+  gh release upload "$REL_TAG" --repo lunduniversity/introprog --clobber "${REL_FILES[@]}" || echo "  !!! gh release upload FAILED"
+else
+  echo "  !!! no latest release found (gh not logged in?): SKIPPING the release refresh"
+fi
+
 # Pull the website clone BEFORE copying into it. Commits pushed from elsewhere (another machine, the
 # GitHub web UI) otherwise make every push below fail with "rejected (fetch first)". --ff-only never
 # merges or rewrites: if the clone has diverged it stops, says so, and the website update is skipped.
@@ -59,6 +82,24 @@ do
               git commit -m "update $WEB_LOCAL_GITHUB_PATH/$b and pgk/resources/$b" && \
                 git push
     cd $HERE
+  else
+    echo "  no changes: $f"
+  fi
+done
+
+# The compendium PDFs ALSO go to GitHub Pages (pgk/), not only to the release. muntabot links into
+# compendium.pdf with #page=N jumps, and a release file is served as a download (octet-stream), so
+# the browser saves it and the jump is lost; GitHub Pages serves application/pdf inline. Its page
+# numbers must match the headings muntabot was built from, so refresh muntabot after this (below).
+# Cost: about 16 MB of git history in the website repo per changed compendium.
+for f in compendium/compendium.pdf compendium-en/compendium-en.pdf
+do
+  dest=$WEB_LOCAL_GITHUB/pgk/$(basename $f)
+  if [ -f "$f" ] && ! cmp -s $f $dest
+  then
+    echo "*** copy $f to $dest and commit"
+    cp $f $dest && \
+      (cd $WEB_LOCAL_GITHUB && git add pgk/$(basename $f) && git commit -m "update pgk/$(basename $f)" && git push)
   else
     echo "  no changes: $f"
   fi
