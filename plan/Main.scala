@@ -60,7 +60,7 @@ object modulePlan extends Plan with Table:
           println(s"Injecting html link patch in module: $m")
           def href(m: String): String = {
             val w = column("W").apply(i).toLowerCase
-            s"""<a href="https://fileadmin.cs.lth.se/pgk/lect-$w.pdf">$m</a>"""
+            s"""<a href="https://github.com/lunduniversity/introprog/releases/latest/download/lect-$w.pdf">$m</a>"""
           }
           htmlSoup = htmlSoup.replace(s"$m</td>",s"${href(m)}</td>")
 
