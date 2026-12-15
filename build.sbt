@@ -161,13 +161,16 @@ syncMuntabot := {
   val dest = hub / "bjornregnell" / "muntabot" / "src" / "main" / "scala"
   if (!dest.isDirectory)
     sys.error(s"no muntabot clone at $dest -- clone bjornregnell/muntabot beside lunduniversity/")
-  // THREE files: the Swedish headings table (page geometry for the links), the glossary concept map,
-  // and the sv -> en display
+  // FOUR files: the Swedish headings table (page geometry for the links), the English headings table
+  // (page geometry for compendium-en.pdf, see below), the glossary concept map, and the sv -> en display
   // map muntabot shows in English mode. The map used to be generated inside muntabot by a local
   // ollama run, which meant the same heading was translated twice by two systems that could
   // silently disagree -- at the switchover 85 of 157 shared headings DID disagree. Now introprog
   // is the single writer, and the text is what the English compendium actually prints.
-  // headings-En-GENERATED.scala (headingsEn) still stays in target/: nothing in muntabot reads it.
+  // headings-En-GENERATED.scala (headingsEn) ships too since 2026-12-15: in English mode muntabot
+  // links into compendium-en.pdf and takes the page numbers from it. It joins headingsEn to the
+  // Swedish table by ROW POSITION (both are the PDF bookmarks in document order), not by section
+  // number: the English section numbers have duplicates and glitches (968 of 977 rows agree).
   val targetDir = baseDirectory.value / "target"
   val required = targetDir / "headings-GENERATED.scala"
   if (!required.isFile) sys.error(s"no $required -- run `sbt gen` first")
@@ -180,7 +183,11 @@ syncMuntabot := {
   // that `gen` truly never touches another repository.
   val concepts = targetDir / "translations-GENERATED.scala"
   if (!concepts.isFile) sys.error(s"no $concepts -- run `sbt gen` first")
-  val srcs = Seq(required, concepts) ++ (if (optional.isFile) Seq(optional) else Seq.empty)
+  // Like the label map, the English headings table only exists once compendium-en.pdf is built.
+  // Without it muntabot keeps its committed copy; if the row counts then differ it falls back to
+  // linking the Swedish compendium in English mode.
+  val headingsEn = targetDir / "headings-En-GENERATED.scala"
+  val srcs = Seq(required, concepts) ++ Seq(optional, headingsEn).filter(_.isFile)
   srcs.foreach { src =>
     IO.copyFile(src, dest / src.getName)
     println(s"syncMuntabot: ${src.getName} -> $dest")
