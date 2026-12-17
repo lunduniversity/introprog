@@ -2106,9 +2106,9 @@ Digging tunnels and catching block worms give points.""",
     // lect-w07-register:60 code comment, was Swedish (no åäö, so no cache row)
     """eller: reg(i) += 1"""
       -> ("""or: reg(i) += 1"""),
-    // lect-w07-seq-while:15, KUTFSSR -> CUTFSSC (Hans 2026-12-10: Copying, Updating, Transformation, Filtering, Search, Sorting, Counting)
+    // lect-w07-seq-while:15, KUTFSSR -> CUTFSSC (Hans 2026-12-10: Copying, Updating, Transformation, Filtering, Search, Sorting, Counting); ~ keeps each number on the line of its first word (Hans 2026-12-17)
     """För problem av typen KUTFSSR ingår det i kursen att kunna 1) lösa dessa med färdiga samlingsmetoder, och 2) implementera egna lösningar med hjälp av sekvens, alternativ, repetition, abstraktion (\textbf{SARA})."""
-      -> ("""For problems of type CUTFSSC, the course includes being able to 1) solve them with ready-made collection methods, and 2) implement your own solutions using sequence, alternative, repetition, abstraction (\textbf{SARA})."""),
+      -> ("""For problems of type CUTFSSC, the course includes being able to 1)~solve them with ready-made collection methods, and 2)~implement your own solutions using sequence, alternative, repetition, abstraction (\textbf{SARA})."""),
     // lect-w07-seq-while:23, printed "Change on site in mutable sequence"
     """Ändra \Emph{på plats}  i \Alert{förändringsbar} sekvens""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """\vspace{1em}""" + "\n" + """Välja mellan att skapa ny sekvens eller ändra på plats?"""
       -> ("""Change \Emph{in place}  in a \Alert{mutable} sequence""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """\vspace{1em}""" + "\n" + """Should you create a new sequence or change it in place?"""),
@@ -2280,4 +2280,31 @@ Digging tunnels and catching block worms give points.""",
     // w07-sequences-lab:242, Figure 7.13 caption, printed "both straight and suit"
     """Färgstege : både stege och färg."""
       -> ("""Straight flush: both straight and flush."""),
+
+    // ── slides-todo week 7, second batch (2026-12-17) ──
+    // lect-w07-seq:475 and lect-w09-collections:61 (same unit), printed "Mapa pair of (key, value)": the cache row dropped the leading colon; plural to match "Seq: ordered in sequence", "Set: unique elements"
+    """: par av (nyckel, värde)"""
+      -> (""": pairs of (key, value)"""),
+    // lect-w07-seq:537-552, printed "a Array can become a ArrayBuffer"; the unit spans the Code block, so the value carries it, with the comment in English as before
+    """Genom att generalisera funktionshuvudena blir våra lösningar användbara för \Alert{alla} sekvenser av typen \code{Seq[T]}, där den obundna \Emph{typparametern} \code{T} vid anrop kan bindas till godtycklig typ. (Mer om typparametrar senare.)""" + "\n" + """\begin{Code}""" + "\n" + """def copy[T](xs: Seq[T]): Seq[T] = xs.map(x => x)""" + "\n" + """""" + "\n" + """def filter[T](xs: Seq[T], p: T => Boolean): Seq[T] = xs.filter(p)""" + "\n" + """""" + "\n" + """def findIndices[T](xs: Seq[T], p: T => Boolean): Seq[Int] =""" + "\n" + """  xs.indices.filter(i => p(xs(i))).toVector""" + "\n" + """""" + "\n" + """def sort[T: Ordering](xs: Seq[T]): Seq[T] = xs.sorted // mer om Ordering sen""" + "\n" + """""" + "\n" + """def freq[T](xs: Seq[T]): Seq[(T, Int)] =""" + "\n" + """  xs.distinct.map(x => x -> xs.count(_ == x))""" + "\n" + """\end{Code}""" + "\n" + """\pause""" + "\n" + """Standardbibliotekets metoder försöker ordna så att det blir samma konkreta typ in som ut, men ibland väljs annan lämplig konkret samling, t.ex. kan en \code{Array} bli en \code{ArrayBuffer}."""
+      -> ("""By generalizing the function headers, our solutions become useful for \Alert{all} sequences of type \code{Seq[T]}, where the unbound \Emph{type parameter} \code{T} can be bound to any type at the call. (More about type parameters later.)""" + "\n" + """\begin{Code}""" + "\n" + """def copy[T](xs: Seq[T]): Seq[T] = xs.map(x => x)""" + "\n" + """""" + "\n" + """def filter[T](xs: Seq[T], p: T => Boolean): Seq[T] = xs.filter(p)""" + "\n" + """""" + "\n" + """def findIndices[T](xs: Seq[T], p: T => Boolean): Seq[Int] =""" + "\n" + """  xs.indices.filter(i => p(xs(i))).toVector""" + "\n" + """""" + "\n" + """def sort[T: Ordering](xs: Seq[T]): Seq[T] = xs.sorted // more on Ordering later""" + "\n" + """""" + "\n" + """def freq[T](xs: Seq[T]): Seq[(T, Int)] =""" + "\n" + """  xs.distinct.map(x => x -> xs.count(_ == x))""" + "\n" + """\end{Code}""" + "\n" + """\pause""" + "\n" + """The standard library methods try to give the same concrete type out as in, but sometimes another suitable concrete collection is chosen; for example, an \code{Array} can become an \code{ArrayBuffer}."""),
+    // lect-w07-seq-seek-sort:186 and lect-w12-sort:16 (same unit), printed "a ordering relation"
+    """Vi har många element av godtycklig typ och en \Emph{ordningsrelation} som säger vad vi menar med att ett element är \emph{mindre än} eller \emph{större än eller lika med} ett annat element."""
+      -> ("""We have many elements of arbitrary type and an \Emph{ordering relation} that tells us what we mean by one element being \emph{less than} or \emph{greater than or equal to} another element."""),
+    // a/an slips elsewhere in the week 7 deck (Hans 2026-12-17)
+    // lect-w07-seq:16, printed "A sequence is a ordered list of elements"
+    """En sekvens är en \Emph{följd av element} som"""
+      -> ("""A sequence is an \Emph{ordered list of elements} that"""),
+    // lect-w07-seq:18, printed "has a ordering number"
+    """har \Alert{ordningsnummer} (t.ex. numrerade från noll)"""
+      -> ("""has an \Alert{ordering number} (e.g., numbered from zero)"""),
+    // lect-w07-seq:481, printed "a Seq that is a Iterable"
+    """Samlingen \Emph{\texttt{Vector}} är en \code{Seq} som är en \code{Iterable}."""
+      -> ("""The collection \Emph{\texttt{Vector}} is a \code{Seq} that is an \code{Iterable}."""),
+    // lect-w07-varargs:9-26, printed "are a ArraySeq"; the unit spans the Code and REPL blocks, so the value carries them
+    """Med en asterisk efter parametertypen kan antalet argument variera:""" + "\n" + """\begin{Code}[basicstyle=\fontsize{10}{12}\selectfont\ttfamily]""" + "\n" + """def sumSizes(xs: String*): Int = xs.map(_.length).sum""" + "\n" + """\end{Code}""" + "\n" + """\begin{REPLnonum}""" + "\n" + """scala> sumSizes("Zaphod")""" + "\n" + """res0: Int = 6""" + "\n" + """""" + "\n" + """scala> sumSizes("Zaphod","Beeblebrox")""" + "\n" + """res1: Int = 16""" + "\n" + """""" + "\n" + """scala> sumSizes("Zaphod","Beeblebrox","Ford","Prefect")""" + "\n" + """res3: Int = 27""" + "\n" + """""" + "\n" + """scala> sumSizes()""" + "\n" + """res4: Int = 0""" + "\n" + """\end{REPLnonum}""" + "\n" + """Repeterade parametrar  blir en sekvens av typen \code{Seq} och som mer specifikt är en"""
+      -> ("""With an asterisk after the parameter type, the number of arguments can vary:""" + "\n" + """\begin{Code}[basicstyle=\fontsize{10}{12}\selectfont\ttfamily]""" + "\n" + """def sumSizes(xs: String*): Int = xs.map(_.length).sum""" + "\n" + """\end{Code}""" + "\n" + """\begin{REPLnonum}""" + "\n" + """scala> sumSizes("Zaphod")""" + "\n" + """res0: Int = 6""" + "\n" + """""" + "\n" + """scala> sumSizes("Zaphod","Beeblebrox")""" + "\n" + """res1: Int = 16""" + "\n" + """""" + "\n" + """scala> sumSizes("Zaphod","Beeblebrox","Ford","Prefect")""" + "\n" + """res3: Int = 27""" + "\n" + """""" + "\n" + """scala> sumSizes()""" + "\n" + """res4: Int = 0""" + "\n" + """\end{REPLnonum}""" + "\n" + """Repeated parameters become a sequence of type \code{Seq}, more specifically an"""),
+    // lect-w07-enums:36, printed "A enum can have parameters"
+    """En \code{enum} kan ha parametrar."""
+      -> ("""An \code{enum} can have parameters."""),
   )
