@@ -2234,12 +2234,12 @@ Digging tunnels and catching block worms give points.""",
     // w06-patterns-exercise:1119, Task 12 solution; the Swedish has a bare ärÄtbar outside \ifswedish (w06-patterns-exercise:1119), so the English lost the name
     """En klass \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} skapas med parametrarna \ifswedish\code{vikt}\else\code{weight}\fi{} av typen \code{Int} och ärÄtbar av typen \code{Boolean}."""
       -> ("""A class \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} is created with the parameters \ifswedish\code{vikt}\else\code{weight}\fi{} of type \code{Int} and \code{isEdible} of type \code{Boolean}."""),
-    // w06-patterns-exercise:1123, Task 12 solution, printed "==The equals-method"
+    // w06-patterns-exercise:1123, Task 12 solution, printed "==The equals-method"; the source already prints \code{==} before the unit, so the value starts at (\code{equals})
     """(\code{equals})-metoden jämför g1 med g2 och returnerar \code{true}."""
-      -> ("""The \code{==} (\code{equals}) method compares g1 with g2 and returns \code{true}."""),
-    // w06-patterns-exercise:1124, Task 12 solution, printed "==The equals-method"
+      -> ("""(\code{equals}) method compares g1 with g2 and returns \code{true}."""),
+    // w06-patterns-exercise:1124, Task 12 solution, printed "==The equals-method"; the source already prints \code{==} before the unit, so the value starts at (\code{equals})
     """(\code{equals})-metoden jämför g1 med g3 och returnerar \code{false}."""
-      -> ("""The \code{==} (\code{equals}) method compares g1 with g3 and returns \code{false}."""),
+      -> ("""(\code{equals}) method compares g1 with g3 and returns \code{false}."""),
     // w06-patterns-exercise:1167, Task 12 solution, printed "g1 == g3 false gave structural equality despite content similarity"
     """I deluppgift a gav \code{g1 == g3 false} trots innehållslikhet."""
       -> ("""In subtask a, \code{g1 == g3} gave \code{false} despite equal content."""),
