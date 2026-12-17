@@ -30,7 +30,7 @@ class Snake (
 
   def isOccupyingBlockAt(p: Pos): Boolean = ??? // check if p is in the body
 
-  def isHeadCollision(other: Snake): Boolean = ??? // kolla om huvudena krockar
+  def isHeadCollision(other: Snake): Boolean = ??? // check whether the heads collide
 
   def isTailCollision(other: Snake): Boolean = ??? // my head in another's tail
 
@@ -42,7 +42,7 @@ class Snake (
     // grow and shrink according to rules
     // actions if eating fruit or being eaten by monsters
 
-  override def toString = // bra vid println-debugging
+  override def toString = // handy for println debugging
     body.map(p => (p.x, p.y)).mkString(">:)", "~", s" going $dir")
 
   def draw(): Unit = ???
