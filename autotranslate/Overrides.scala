@@ -2113,9 +2113,9 @@ Digging tunnels and catching block worms give points.""",
     // lect-w03-functions code comment, was Swedish (no åäö, so no cache row)
     """klamrar ${} vid evaluering av uttryck"""
       -> ("""braces ${} when an expression is evaluated"""),
-    // lect-w05-assignments:25, printed "The normal is counting 'started' in SAM"
+    // lect-w05-assignments:25, printed "The normal is counting 'started' in SAM"; SAM glossed for English readers (Hans 2026-12-17; the sources never expand the acronym)
     """Det normala är registrering ''påbörjad'' i SAM på \code{blockbattle0} under w05."""
-      -> ("""Normally, your status for \code{blockbattle0} in SAM is ''started'' during w05."""),
+      -> ("""Normally, \code{blockbattle0} is ''started'' in SAM (the online lab system) during w05."""),
     // lect-w09-inspections:15, identity cache row (Swedish)
     """Studera \Emph{beroenden}:"""
       -> ("""Study the \Emph{dependencies}:"""),
