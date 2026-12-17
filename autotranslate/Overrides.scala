@@ -2059,7 +2059,7 @@ Digging tunnels and catching block worms give points.""",
     // lect-w02-how-to-study:38, same (printed "functionsr")
     """Träna på att dela upp din kod i \Alert{många små funktioner"""
       -> ("""Practice breaking down your code into \Alert{many small functions"""),
-    // lect-w02-codestruct:1150, same (printed "coden"); an eighth unit, not listed in #1099
+    // lect-w02-codestruct:1140, same (printed "coden"); an eighth unit, not listed in #1099
     """får gärna vara \Alert{orimligt} irriterande om man \Alert{inte läser koden"""
       -> ("""can be \Alert{unreasonably} irritating if one \Alert{does not read the code"""),
     // lect-w07-seq:101, same (printed "right associativea", and "operators as ends with")
