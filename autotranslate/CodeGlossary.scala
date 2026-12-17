@@ -1148,6 +1148,12 @@ object CodeGlossary:
   // therefore half-translates every transcript that echoes the value — one vocabulary in, another out.
   // Scoping keeps a value English only in the file where the whole transcript has been dealt with.
   val perFileCodeStr: Map[String, Map[String, String]] = Map(
+    // w12-extra-exercise Task 10 (lines 918-928), the thread demos: `println("Gomorron!")` and the
+    // two greetings printed by competing threads. No REPL output echoes them, and the appendix L
+    // solution names the threads \code{Gurka}/\code{Tomat}, which the id map already renders
+    // Cucumber/Tomato. A marker probe finds the three literals only on lines 918, 919, 927, 928.
+    "w12-extra-exercise" -> Map(
+      "Gomorron!" -> "Good morning!", "Gurka " -> "Cucumber ", "Tomat " -> "Tomato "),
     // the one half of a NullPointerException that stayed Swedish. The REPL prints two lines about
     // the same call: `Cannot invoke "rs$line$1$Gurka4.vikt()"` and, directly under it, `at
     // rs$line$1$Gurka4.kompisVikt(rs$line$1:8)`. The second renamed itself -- it is bare text, so
