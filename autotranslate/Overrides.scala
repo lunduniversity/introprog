@@ -2294,4 +2294,18 @@ Digging tunnels and catching block worms give points.""",
     // w06-patterns-lab:155 code comment, printed "fills" (sudda = erase)
     """flyttar, ritar, suddar, etc."""
       -> ("""moves, draws, erases, etc."""),
+
+    // ── lect-w06-assignments:12-16, the week's exercise overview slide (Hans 2026-12-17) ──
+    // Printed "Upg. 1–7", "Exercises 8-10", "Furth. 11", "Deep Dive 12": four renderings of two
+    // Swedish abbreviations. Uppg. = task, Fördjupn. = the study guide's "Advanced tasks" level.
+    """Uppg. 1--7: Matchning, \code{Option}"""
+      -> ("""Tasks 1--7: Matching, \code{Option}"""),
+    """Uppg. 8--10: Undantag, \code{Try}"""
+      -> ("""Tasks 8--10: Exceptions, \code{Try}"""),
+    """Fördjupn. 11: Matchning eller dynamisk bindning?"""
+      -> ("""Advanced task 11: Matching or dynamic binding?"""),
+    """Fördjupn. 12: avgöra likhet med matchning, \code{equals} utan arv"""
+      -> ("""Advanced task 12: deciding equality with matching, \code{equals} without inheritance"""),
+    """Fördjupn. 13--23: diverse fördjupningsuppgifter om matchning, undantag, hash-koder, likhet vid arvshierarki"""
+      -> ("""Advanced tasks 13--23: various advanced tasks on matching, exceptions, hash codes, equality in inheritance hierarchies"""),
   )
