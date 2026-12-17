@@ -2097,9 +2097,9 @@ Digging tunnels and catching block worms give points.""",
     // version-control:26-27
     """Det finns många olika versionshanteringsverktyg\footnote{\href{https://en.wikipedia.org/wiki/List_of_version_control_software}{https://en.wikipedia.org/wiki/List\_of\_version\_control\_software}}""" + "\n" + """ som använder olika modeller för kodlagring; lokal, centraliserad, distribuerad eller kombinationer därav."""
       -> ("""There are many different version control tools\footnote{\href{https://en.wikipedia.org/wiki/List_of_version_control_software}{https://en.wikipedia.org/wiki/List\_of\_version\_control\_software}}""" + "\n" + """ that use various models for code storage: local, centralized, distributed, or combinations thereof."""),
-    // version-control:32-34, the footnote explains the Swedish term, so it keeps the Swedish word
+    // version-control:32-34: the footnote explains the Swedish word for commit, so the English drops it (Hans 2026-12-17)
     """Varje ny version av koden lagras som en avgränsad mängd ändringar sedan förra versionen, en s.k. \textbf{commit}%""" + "\n" + """\footnote{På svenska kan t.ex. ''inlämning'' användas, men låneordet commit är redan etablerat.}%""" + "\n" + """, och hanteras internt av Git i en lokal databas i katalogen \code{.git} som ligger överst i din projektkatalog."""
-      -> ("""Each new version of the code is stored as a discrete set of changes since the previous version, a so-called \textbf{commit}%""" + "\n" + """\footnote{In Swedish, ''inlämning'' (a submission) can be used, but the loanword commit is already established.}%""" + "\n" + """, and is managed internally by Git in a local database in the directory \code{.git} at the top of your project directory."""),
+      -> ("""Each new version of the code is stored as a discrete set of changes since the previous version, a so-called \textbf{commit}, and is managed internally by Git in a local database in the directory \code{.git} at the top of your project directory."""),
     // version-control:48
     """repo} (\textit{substantiv}: ett repositorium, \textit{eng. a repository}) En koddatabas med ändringshistorik."""
       -> ("""repo} (\textit{noun}: a repository) A code database with a change history."""),
