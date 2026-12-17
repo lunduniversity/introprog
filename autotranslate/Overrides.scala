@@ -2122,4 +2122,7 @@ Digging tunnels and catching block worms give points.""",
     // w12-assignment-photo:39, printed "MatrixIn the given" (the unit starts with the period) and "as well as for saving memory"
     """.""" + "\n" + """I den givna kodfilen \code{Matrix.scala} finns hjälp-funktioner för att skapa och uppdatera matriser med värden av typen \code{Short}, för att spara minne vid stora bilder."""
       -> (""".""" + "\n" + """In the given code file \code{Matrix.scala}, there are helper functions for creating and updating matrices with values of type \code{Short}, to save memory for large images."""),
+    // ── the lab sign-off sheet, progress-forms.tex:41-61 (Hans 2026-12-17) ──
+    // :50 printed "Name:" twice: the cache row rendered Namnteckning (signature) as "Name:".
+    "Namnteckning:" -> "Signature:",
   )
