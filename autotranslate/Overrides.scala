@@ -2122,4 +2122,13 @@ Digging tunnels and catching block worms give points.""",
     // lect-w10-override code comment (// produkt), was Swedish (no åäö, so no cache row); // summa already prints sum
     """produkt"""
       -> ("""product"""),
+    // lect-w02-codestruct:1144 (week 3 lab slide), printed "Focus on the you need to practice most."
+    // The model dropped "what" and kept only the \Alert word (Hans 2026-12-17). "practise" as in the
+    // sentence before it on the same slide.
+    """Fokusera på det \Alert{du} behöver träna mest på."""
+      -> ("""Focus on what \Alert{you} need to practise most."""),
+    // lect-w02-codestruct:1157, the sign-off of the "To do this week" slide, printed "Everyone codes loose!":
+    // "koda loss" = get going with coding (Hans 2026-12-17)
+    """Alla kodar loss!"""
+      -> ("""Everyone, start coding!"""),
   )
