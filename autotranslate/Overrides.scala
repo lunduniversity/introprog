@@ -2116,19 +2116,10 @@ Digging tunnels and catching block worms give points.""",
     // w10-inheritance-exercise-goals:11, same
     """Kunna deklarera och använda överskuggade medlemmar och nyckelordet \code{override}."""
       -> ("""Being able to declare and use overridden members and the keyword \code{override}."""),
-    // w06-patterns-exercise:1123, solution: printed "==The == (equals) method"
-    """(\code{equals})-metoden jämför g1 med g2 och returnerar \code{true}."""
-      -> ("""(\code{equals}) method compares g1 with g2 and returns \code{true}."""),
-    // w06-patterns-exercise:1124, same
-    """(\code{equals})-metoden jämför g1 med g3 och returnerar \code{false}."""
-      -> ("""(\code{equals}) method compares g1 with g3 and returns \code{false}."""),
     // w12-assignment-photo:11, printed "so-called filter"
     """Bilder kan manipuleras genom applicering av olika s.k. \emph{filter}, som förändrar bildens pixlar på ett intressanta sätt."""
       -> ("""Images can be manipulated by applying various so-called \emph{filters}, which change the pixels of the image in interesting ways."""),
     // w12-assignment-photo:39, printed "MatrixIn the given" (the unit starts with the period) and "as well as for saving memory"
     """.""" + "\n" + """I den givna kodfilen \code{Matrix.scala} finns hjälp-funktioner för att skapa och uppdatera matriser med värden av typen \code{Short}, för att spara minne vid stora bilder."""
       -> (""".""" + "\n" + """In the given code file \code{Matrix.scala}, there are helper functions for creating and updating matrices with values of type \code{Short}, to save memory for large images."""),
-    // version-control:32, drops the footnote about the Swedish word for commit (not relevant in English)
-    """Varje ny version av koden lagras som en avgränsad mängd ändringar sedan förra versionen, en s.k. \textbf{commit}%""" + "\n" + """\footnote{På svenska kan t.ex. ''inlämning'' användas, men låneordet commit är redan etablerat.}%""" + "\n" + """, och hanteras internt av Git i en lokal databas i katalogen \code{.git} som ligger överst i din projektkatalog."""
-      -> ("""Each new version of the code is stored as a discrete set of changes since the previous version, a so-called \textbf{commit}, and is managed internally by Git in a local database in the directory \code{.git} at the top of your project directory."""),
   )
