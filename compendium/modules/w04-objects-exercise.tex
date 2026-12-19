@@ -779,6 +779,11 @@ Kompilatorn fyller i \code{.apply} åt dig.
 \Subtask Undersök i REPL vad uttrycket \code{"päronisglass".split('i')} har för värde.
 
 \Subtask Vad skrivs ut om du med \code{Test()} anropar \code{apply}-metoden nedan?
+% The English edition hand-writes this program, the REPL session after it and the Test() output
+% in the solution (BR, #993, 2026-12-08). Translating the input strings alone left the printed
+% counts belonging to the Swedish strings, so a student running the English code got other
+% numbers than the study guide shows. The English counts were produced by running this program.
+\ifswedish
 \begin{CodeSmall}
 object stringUtils:
   object split:
@@ -808,10 +813,42 @@ object Test:
     statistics.printFreq(s2)
     statistics.printFreq()
 \end{CodeSmall}
+\else
+\begin{CodeSmall}
+object stringUtils:
+  object split:
+    def sentences(s: String): Array[String] = s.split('.')
+    def words(s: String): Array[String] = s.split(' ').filter(_.nonEmpty)
+
+  object count:
+    def letters(s: String):   Int = s.count(_.isLetter)
+    def words(s: String):     Int = split.words(s).size
+    def sentences(s: String): Int = split.sentences(s).size
+
+  object statistics:
+    var history = ""
+    def printFreq(s: String = history): Unit =
+      println(s"\n--- FREQUENCY ANALYSIS OF:\n\$s")
+      println(s"# letters  : ${count.letters(s)}")
+      println(s"# words    : ${count.words(s)}")
+      println(s"# sentences: ${count.sentences(s)}")
+      history = (s"$history $s").trim
+
+object Test:
+  import stringUtils.*
+  def apply(): Unit =
+    val s1 = "Five     ants are more than four elephants. Eat cucumber."
+    val s2 = "Holy moly. Tomatoes are tasty. Banana split."
+    statistics.printFreq(s1)
+    statistics.printFreq(s2)
+    statistics.printFreq()
+\end{CodeSmall}
+\fi
 
 \Subtask Vilket av objekten i modulen \code{stringUtils} har tillstånd? Är det förändringsbart?
 
 \Subtask Ändra metoderna i singelobjektet \code{count} så att de blir extensionsmetoder och kan anropas så här:
+\ifswedish
 \begin{REPLnonum}
 scala> import stringUtils.count
 
@@ -821,6 +858,17 @@ val s: String = Hejsan hoppsan. Gurka är gott.
 scala>  (s.nbrOfLetters, s.nbrOfWords, s.nbrOfSentences)
 val res0: (Int, Int, Int) = (24,5,2)
 \end{REPLnonum}
+\else
+\begin{REPLnonum}
+scala> import stringUtils.count
+
+scala>  val s = "Hi there. Cucumbers are tasty."
+val s: String = Hi there. Cucumbers are tasty.
+
+scala>  (s.nbrOfLetters, s.nbrOfWords, s.nbrOfSentences)
+val res0: (Int, Int, Int) = (24,5,2)
+\end{REPLnonum}
+\fi
 
 
 \SOLUTION
@@ -829,12 +877,20 @@ val res0: (Int, Int, Int) = (24,5,2)
 \TaskSolved \what
 
 \SubtaskSolved
+\ifswedish
 \begin{REPLnonum}
 scala> "päronisglass".split('i')
 val res0: Array[String] = Array(päron, sglass)
 \end{REPLnonum}
+\else
+\begin{REPLnonum}
+scala> "banana split".split('i')
+val res0: Array[String] = Array(banana spl, t)
+\end{REPLnonum}
+\fi
 
 \SubtaskSolved
+\ifswedish
 \begin{REPLnonum}
 scala> Test()
 --- FREKVENSANALYS AV:
@@ -856,6 +912,29 @@ Fem     myror är fler än fyra elefanter. Ät gurka. Galaxer i mina braxer. Tom
 # ord      : 17
 # meningar : 5
 \end{REPLnonum}
+\else
+\begin{REPLnonum}
+scala> Test()
+--- FREQUENCY ANALYSIS OF:
+Five     ants are more than four elephants. Eat cucumber.
+# letters  : 43
+# words    : 9
+# sentences: 2
+
+--- FREQUENCY ANALYSIS OF:
+Holy moly. Tomatoes are tasty. Banana split.
+# letters  : 35
+# words    : 7
+# sentences: 3
+
+--- FREQUENCY ANALYSIS OF:
+Five     ants are more than four elephants. Eat cucumber. Holy moly. Tomatoes
+are tasty. Banana split.
+# letters  : 78
+# words    : 16
+# sentences: 5
+\end{REPLnonum}
+\fi
 
 \SubtaskSolved  Objektet \code{statistics} har ett förändringsbart tillstånd i variabeln \code{history}. Tillståndet ändras vid anrop av \code{printFreq}.
 
