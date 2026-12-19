@@ -359,8 +359,8 @@ object Overrides:
       """If you want the REPL to wait before interpreting the line you typed and instead give you \Emph{another line}, first press the ESC key and then ENTER.""",
     """Scala-kompilatorn gör \href{https://en.wikipedia.org/wiki/Type_inference}{\Emph{typhärledning}}: man \Alert{slipper skriva typerna} om kompilatorn kan lista ut dem med hjälp av typerna hos deluttrycken.""" ->
       """The Scala compiler does \href{https://en.wikipedia.org/wiki/Type_inference}{\Emph{type inference}}: you \Alert{don't have to write the types} if the compiler can figure them out using the types of the subexpressions.""",
-    """En identifierare får \Alert{inte} vara ett \Emph{reserverat ord}, se \href{https://fileadmin.cs.lth.se/pgk/quickref.pdf}{snabbreferensen} för alla reserverade ord i Scala.""" ->
-      """An identifier may \Alert{not} be a \Emph{reserved word}, see \href{https://fileadmin.cs.lth.se/pgk/quickref.pdf}{the quick reference} for all reserved words in Scala.""",
+    """En identifierare får \Alert{inte} vara ett \Emph{reserverat ord}, se \href{https://github.com/lunduniversity/introprog/releases/latest/download/quickref.pdf}{snabbreferensen} för alla reserverade ord i Scala.""" ->
+      """An identifier may \Alert{not} be a \Emph{reserved word}, see \href{https://github.com/lunduniversity/introprog/releases/latest/download/quickref.pdf}{the quick reference} for all reserved words in Scala.""",
     """Genom de namn som definieras skapas \Emph{återanvändbara abstraktioner} som kapslar in det funktionen gör till ett ''byggblock''.""" ->
       """Through the names that are defined, \Emph{reusable abstractions} are created that encapsulate what the function does into a ''building block''.""",
     """Abstraktioner med \Emph{välgenomtänkta namn} är enklare att använda, jämfört med kryptiska eller missvisande namn.""" ->
@@ -2809,12 +2809,7 @@ Digging tunnels and catching block worms give points.""",
     // java-exercise:1048, Scala solution string "Oktal  : "
     """Oktal  :"""
       -> ("""Octal  :"""),
-    // vbox:29, "med" (no å/ä/ö)
-    """VS \texttt{code} version \VSCodeVersion~med Scala (Metals) version"""
-      -> ("""VS \texttt{code} version \VSCodeVersion~with Scala (Metals) version"""),
-    // vbox:39, left Swedish
-    """Även om det går lite segt är en virtuell maskin ett utmärkt sätt att prova på Linux och Ubuntu. Eftersom man lätt kan spara undan en hel maskin är det ett bra sätt att experimentera med olika inställningar och installationer utan att din normala miljö påverkas. Du kan lätt klona maskinen för att spara undan den i ett visst läge. Och kör du terminalfönster och en enkel editor brukar svag prestanda och lite minne inte vara ett stort problem. Om du tycker det går alltför segt kan du istället installera Linux direkt på din dator jämsides ditt andra operativsystem -- fråga någon som vet om hur man gör detta."""
-      -> ("""Even if it is a bit sluggish, a virtual machine is an excellent way to try out Linux and Ubuntu. Since you can easily save away a whole machine, it is a good way to experiment with different settings and installations without affecting your normal environment. You can easily clone the machine to save it in a certain state. And if you run terminal windows and a simple editor, weak performance and little memory are usually not a big problem. If you think it is too sluggish, you can instead install Linux directly on your computer alongside your other operating system -- ask someone who knows how to do this."""),
+    // (two vbox appendix entries removed 2026-12-19: the appendix moved to old/vbox.tex)
 
     // ── chapter 11 (w11), lines the Swedish gauge missed or the model garbled ──────────────────────
     // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script;

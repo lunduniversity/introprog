@@ -1,9 +1,9 @@
 # Instruktioner
 
 I denna kurs använder vi programmeringsspråket **Scala** med olika programmeringsverktyg.  
-Läs om hur du använder verktygen i **Appendix** i [kompendiet](https://fileadmin.cs.lth.se/pgk/compendium.pdf).  
+Läs om hur du använder verktygen i **Appendix** i [kompendiet](https://lunduniversity.github.io/pgk/compendium.pdf).  
 
-Verktygen finns förinstallerade på LTH:s [Linuxdatorer i E-huset](https://fileadmin.cs.lth.se/cs/Bilder/Salar/Datorsalar_E-huset.pdf), se även [Programmera på LTH:s datorer](#programmera-på-lths-datorer).
+Verktygen finns förinstallerade på LTH:s [Linuxdatorer i E-huset](https://lunduniversity.github.io/pgk/maps/Datorsalar_E-huset.pdf), se även [Programmera på LTH:s datorer](#programmera-på-lths-datorer).
 
 Tips om köp av egen dator finns under [Hårdvara](#hårdvara).
 
@@ -144,7 +144,7 @@ code --install-extension scalameta.metals --force
 Vi använder Kojo på första labben. Kojo är utvecklat speciellt för att hjälpa elever i grundskola och gymnasium att lära sig programmera.
 1. Skapa en mapp och öppna den i VS Code genom att följa `File -> Open Folder... -> Hitta och tryck på mappen ->  Open`
 > OBS! Öppna inte filen direkt eller en mapp som innehåller många filer (t.ex Downloads), skapa alltid en ny mapp först och använd den.
-2. Ladda ner filen till mappen: <https://fileadmin.cs.lth.se/kojo.scala>
+2. Ladda ner filen till mappen: <https://lunduniversity.github.io/pgk/data/kojo.scala>
 3. Öppna terminalen i VS Code genom att följa `Terminal -> New Terminal` och skriv i den
 
 ```bash
@@ -175,7 +175,7 @@ git --version
 
 ### 7) Ladda ner Workspace
 För att kunna uppföra labbarna i denna kurs behöver du en workspace med redan givna filer.
-1. Ladda ner och packa upp <https://fileadmin.cs.lth.se/pgk/workspace.zip>
+1. Ladda ner och packa upp <https://github.com/lunduniversity/introprog/releases/latest/download/workspace.zip>
 2. Öppna mappen i VS Code genom att följa `File -> Open Folder... -> Hitta och tryck på mappen ->  Open`
 3. Utför dina labbar i respektive mapp för varje labb.
 
@@ -354,7 +354,7 @@ code --install-extension scalameta.metals --force
 Vi använder Kojo på första labben. Kojo är utvecklat speciellt för att hjälpa elever i grundskola och gymnasium att lära sig programmera.
 1. Skapa en mapp och öppna den i VS Code genom att följa `File -> Open Folder... -> Hitta och tryck på mappen ->  Open`
 > OBS! Öppna inte Downloads eller Documents direkt, alltid skapa en ny mapp först och använd den.
-2. Ladda ner filen till mappen: <https://fileadmin.cs.lth.se/kojo.scala>
+2. Ladda ner filen till mappen: <https://lunduniversity.github.io/pgk/data/kojo.scala>
 3. Öppna terminalen i VS Code genom att följa `Terminal -> New Terminal` och skriv i den
 
 ```bash
@@ -398,7 +398,7 @@ git --version
 
 ### 8) Ladda ner Workspace
 För att kunna uppföra labbarna i denna kurs behöver du en workspace med redan givna filer.
-1. Ladda ner och packa upp <https://fileadmin.cs.lth.se/pgk/workspace.zip>
+1. Ladda ner och packa upp <https://github.com/lunduniversity/introprog/releases/latest/download/workspace.zip>
 2. Öppna mappen i VS Code genom att följa `File -> Open Folder... -> Hitta och tryck på mappen ->  Open`
 3. Utför dina labbar i respektive mapp för varje labb.
 ---
@@ -506,7 +506,7 @@ code --install-extension scalameta.metals --force
 Vi använder Kojo på första labben. Kojo är utvecklat speciellt för att hjälpa elever i grundskola och gymnasium att lära sig programmera.
 1. Skapa en mapp och öppna den i VS Code genom att följa `File -> Open Folder... -> Hitta och tryck på mappen ->  Open`
 > OBS! Öppna inte Downloads eller Documents direkt, alltid skapa en ny mapp först och använd den.
-2. Ladda ner filen till mappen: <https://fileadmin.cs.lth.se/kojo.scala>
+2. Ladda ner filen till mappen: <https://lunduniversity.github.io/pgk/data/kojo.scala>
 3. Öppna terminalen i VS Code genom att följa `Terminal -> New Terminal` och klistra i den
 
 ```bash
@@ -530,7 +530,7 @@ git --version
 
 ### 7) Ladda ner Workspace
 För att kunna uppföra labbarna i denna kurs behöver du en workspace med redan givna filer.
-1. Ladda ner och packa upp <https://fileadmin.cs.lth.se/pgk/workspace.zip>
+1. Ladda ner och packa upp <https://github.com/lunduniversity/introprog/releases/latest/download/workspace.zip>
 2. Öppna mappen i VS Code genom att följa `File -> Open Folder... -> Hitta och tryck på mappen -> Open`
 3. Utför dina labbar i respektive mapp för varje labb.
 
@@ -582,7 +582,7 @@ Svara `Y` om du får fråga om att sätta version som default.
 
 ## Programmera på LTH:s datorer
 
-På LTH:s [Linuxdatorer i E-huset](https://fileadmin.cs.lth.se/cs/Bilder/Salar/Datorsalar_E-huset.pdf) finns verktygen förinstallerade:
+På LTH:s [Linuxdatorer i E-huset](https://lunduniversity.github.io/pgk/maps/Datorsalar_E-huset.pdf) finns verktygen förinstallerade:
 
 - VS Code: `code .` (Metals förinstallerat)
 - Scala REPL: `scala repl .`
@@ -599,7 +599,7 @@ Om du kan inte logga in på LTHs datorer, du behöver återställa din lösenord
 Mer info:
 
 - [LTH datorsalar](https://www.lth.se/lthin/datorsalar/vaara-datorsalar/e-huset/)
-- [Linux-intro (PDF)](http://fileadmin.cs.lth.se/cs/Education/EDAA60/general/unix-x.pdf)
+- [Linux-intro (PDF)](https://github.com/lunduniversity/introprog-linux/releases/latest/download/unix-x.pdf)
 - [Bash cheat sheet](https://github.com/RehanSaeed/Bash-Cheat-Sheet)
 
 ---

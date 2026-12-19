@@ -1,7 +1,7 @@
 # Laboration blockmole
 
 Laboration `blockmole` utvecklar du helt från början med en kodeditor och kompilering i terminalen. Du hittar laborationsuppgifterna i kompendiet:
-https://fileadmin.cs.lth.se/pgk/compendium.pdf
+https://lunduniversity.github.io/pgk/compendium.pdf
 
 Om du försöker köra filen `hello-window.scala` med `scala run .` så får du följande felmeddelande:
 ```
@@ -24,9 +24,9 @@ Det beror på att paketet `introprog` saknas på classpath. Följ instruktionern
 
 Använd `hello-window.scala` och prova kompilering tillsammans med en egen-händigt nedladdad jar-fil på classpath med optionen `--jar` enligt nedan:
 
-* Ladda ner introprog-biblioteket härifrån: https://fileadmin.cs.lth.se/pgk/introprog_3-1.4.0.jar och kalla filen för `introprog.jar` du kan klicka på länken ovan, eller om du kör Linux skriva följande i terminalen:
+* Ladda ner introprog-biblioteket härifrån: https://repo1.maven.org/maven2/se/lth/cs/introprog_3/1.5.0/introprog_3-1.5.0.jar och kalla filen för `introprog.jar` du kan klicka på länken ovan, eller om du kör Linux skriva följande i terminalen:
 
-  wget -O introprog.jar https://fileadmin.cs.lth.se/pgk/introprog_3-1.4.0.jar
+  wget -O introprog.jar https://repo1.maven.org/maven2/se/lth/cs/introprog_3/1.5.0/introprog_3-1.5.0.jar
 
 * Kompilera filen `hello-window.scala` med detta kommando:
 
@@ -36,7 +36,7 @@ Kör med detta kommando:
 
     scala run . --jar introprog.jar
 
-Se dokumentationen för `introprog` här: http://fileadmin.cs.lth.se/pgk/api/
+Se dokumentationen för `introprog` här: https://lunduniversity.github.io/pgk/api/
 
 ## Använda externt beroende med automatisk nedladdning
 

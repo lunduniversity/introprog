@@ -1,7 +1,7 @@
 package nlp
 
 object Main:
-  val defaultUrl = "https://fileadmin.cs.lth.se/pgk/skattkammaron.txt"
+  val defaultUrl = "https://lunduniversity.github.io/pgk/data/skattkammaron.txt"
   val defaultN = 10
 
   def mostFrequentWords(n: Int, freqMap: Map[String, Int]): Vector[(String, Int)] = ???
