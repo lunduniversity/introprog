@@ -536,8 +536,9 @@ object Overrides:
       """If a collection contains objects of several different types, the compiler tries to infer the most specific type the objects have in common. What type does the value \code{grönsaker} above get?""",
     // Re-keyed 2026-12-10 to the current clean form: the source now clamps the three class names, so
     // the old key matched nothing (an orphan) and the page fell back to a cache row that printed
-    // "Tomatoinherits" -- the clamp's `\fi \textbf` swallows the space, in Swedish too.
-    """Du ska nu göra så att du kan komma åt vikten på alla grönsaker genom att ge gurkor och tomater en gemensam bastyp som de olika konkreta grönsakstyperna utvidgar med nyckelordet \code{extends}. Det heter att subtyperna \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} och \ifswedish\code{Tomat}\else\code{Tomato}\fi \textbf{ärver} egenskaperna hos supertypen \ifswedish\code{Grönsak}\else\code{Vegetable}\fi.""" ->
+    // "Tomatoinherits" -- the clamp's `\fi \textbf` swallowed the space, in Swedish too. Re-keyed
+    // 2026-12-19 after the source fix `\fi{} \textbf`.
+    """Du ska nu göra så att du kan komma åt vikten på alla grönsaker genom att ge gurkor och tomater en gemensam bastyp som de olika konkreta grönsakstyperna utvidgar med nyckelordet \code{extends}. Det heter att subtyperna \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} och \ifswedish\code{Tomat}\else\code{Tomato}\fi{} \textbf{ärver} egenskaperna hos supertypen \ifswedish\code{Grönsak}\else\code{Vegetable}\fi.""" ->
       """You will now make it possible to access the weight of all vegetables by giving cucumbers and tomatoes a common base type that the different concrete vegetable types extend with the keyword \code{extends}. We say that the subtypes \code{Cucumber} and \code{Tomato} \textbf{inherit} the properties of the supertype \code{Vegetable}.""",
     """Skapa en bastyp \code{Grönsak} med ett abstrakt attribut \code{vikt}. Låt sedan de konkreta grönsakerna ärva bastypen:""" ->
       """Create a base type \code{Grönsak} with an abstract attribute \code{vikt}. Then let the concrete vegetables inherit the base type:""",
@@ -940,9 +941,11 @@ object Overrides:
     // stored as the English -- so the English slide kept them in Swedish.
     """ny samling med de första n elementet""" -> """new collection with the first n elements""",
     """ny samling utan de första n elementet""" -> """new collection without the first n elements""",
-    // The Swedish says zipWithIndex "gives a Map"; it gives a collection of pairs (`.toMap` makes the
-    // Map, as slide 9.1.29 does). The English states what it does, worded like the zip row above it.
-    """ger en \code|Map| med par (x, index för x)""" -> """new collection with pairs (x, index of x)""",
+    // zipWithIndex gives a collection of pairs (`.toMap` makes the Map, as slide 9.1.29 does). The
+    // Swedish said "ger en Map" until 2026-12-19; now both are worded like the zip row above it.
+    """ny samling med par (x, index för x)""" -> """new collection with pairs (x, index of x)""",
+    // lect-w09-serialize.tex:19, the Swedish said "Universal Resource Locator" until 2026-12-19
+    """för läsning från URL (Uniform Resource Locator)""" -> """for reading from URL (Uniform Resource Locator)""",
     """Prova fler samlingsmetoder ur snabbreferensen.""" -> """Try more collection methods from the quick reference.""",
     // :195. ⚠ brace-unbalanced BY DESIGN: the unit opens inside \Emph{...} and ends inside \Alert{...}.
     // "Memory rule" -> "Mnemonic", as the other Minnesregel rows in the cache already render it.
@@ -2986,12 +2989,13 @@ Digging tunnels and catching block worms give points.""",
     // w11-context-exercise:739, comment (no å/ä/ö)
     """explicit ordning"""
       -> ("""explicit ordering"""),
-    // w11-context-exercise:614, string (no å/ä/ö); invented surname, the partner of Finkodare -> Finecoder (Hans's call)
+    // w11-context-exercise:614, string (no å/ä/ö); invented surname, the partner of Finkodare -> Finecoder;
+    // fulhack = a quick and dirty kludge (BR 2026-12-19)
     """Fulhackare"""
-      -> ("""Fullhacker"""),
-    // w11-context-exercise:637, string (no å/ä/ö); same, Hans's call
+      -> ("""Kludgehacker"""),
+    // w11-context-exercise:637, string (no å/ä/ö); same
     """Fulhack"""
-      -> ("""Fullhack"""),
+      -> ("""Kludgehack"""),
 
     // ── w09-setmap-exercise and the place names it shares with lect-w06-option ──────────────────
     // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script;
@@ -3351,9 +3355,14 @@ Digging tunnels and catching block worms give points.""",
     // w07 chaphead item, printed "BufferedArray"; identity
     """ArrayBuffer"""
       -> ("""ArrayBuffer"""),
-    // lect-w07-seq:267, printed "Counting categorize or count elements"; the last of the seven CUTFSSC problems
+    // lect-w07-seq:263-267, the seven CUTFSSR problems, all in the -ing form so the letters spell the
+    // mnemonic; CUTFSSR keeps the rhyme on "Back in the USSR" (BR 2026-12-19)
+    """Transformering}: applicera en \Alert{funktion} på \Emph{alla} element"""
+      -> ("""Transforming}: apply a \Alert{function} to \Emph{all} elements"""),
+    """Sökning} efter ett element som uppfyller ett \Alert{sökkriterium"""
+      -> ("""Searching} for an element that meets a \Alert{search criterion"""),
     """Registrering} kategorisera eller \Alert{räkna element} med vissa egenskaper"""
-      -> ("""Counting}: categorize or \Alert{count elements} with certain properties"""),
+      -> ("""Registering}: categorize or \Alert{count elements} with certain properties"""),
     // lect-w07-seq:427, printed "How implement these"
     """Övning: Hur implementera dessa med \code{map} och \code{filter} eller andra färdiga samlingsmetoder?"""
       -> ("""Exercise: How can these be implemented with \code{map} and \code{filter} or other ready-made collection methods?"""),
@@ -3384,9 +3393,9 @@ Digging tunnels and catching block worms give points.""",
     // lect-w07-register:60 code comment, was Swedish (no åäö, so no cache row)
     """eller: reg(i) += 1"""
       -> ("""or: reg(i) += 1"""),
-    // lect-w07-seq-while:15, KUTFSSR -> CUTFSSC (Hans 2026-12-10: Copying, Updating, Transformation, Filtering, Search, Sorting, Counting); ~ keeps each number on the line of its first word (Hans 2026-12-17)
+    // lect-w07-seq-while:15, KUTFSSR -> CUTFSSR (BR 2026-12-19: Copying, Updating, Transforming, Filtering, Searching, Sorting, Registering); ~ keeps each number on the line of its first word (Hans 2026-12-17)
     """För problem av typen KUTFSSR ingår det i kursen att kunna 1) lösa dessa med färdiga samlingsmetoder, och 2) implementera egna lösningar med hjälp av sekvens, alternativ, repetition, abstraktion (\textbf{SARA})."""
-      -> ("""For problems of type CUTFSSC, the course includes being able to 1)~solve them with ready-made collection methods, and 2)~implement your own solutions using sequence, alternative, repetition, abstraction (\textbf{SARA})."""),
+      -> ("""For problems of type CUTFSSR, the course includes being able to 1)~solve them with ready-made collection methods, and 2)~implement your own solutions using sequence, alternative, repetition, abstraction (\textbf{SARA})."""),
     // lect-w07-seq-while:23, printed "Change on site in mutable sequence"
     """Ändra \Emph{på plats}  i \Alert{förändringsbar} sekvens""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """\vspace{1em}""" + "\n" + """Välja mellan att skapa ny sekvens eller ändra på plats?"""
       -> ("""Change \Emph{in place}  in a \Alert{mutable} sequence""" + "\n" + """\end{itemize}""" + "\n" + """\pause""" + "\n" + """\vspace{1em}""" + "\n" + """Should you create a new sequence or change it in place?"""),
@@ -3473,7 +3482,7 @@ Digging tunnels and catching block worms give points.""",
       -> ("""Try shuffling different types of sequences with different types of elements repeatedly in the REPL."""),
     // w07-sequences-exercise:789, Task 12 title and its solution, printed "Boolean value registration. Singla slant."
     """Registrering av booleska värden. Singla slant."""
-      -> ("""Counting boolean values. Flipping a coin."""),
+      -> ("""Registering boolean values. Flipping a coin."""),
     // w07-sequences-exercise:795, Task 12, printed "registers many skittles"
     """Implementera en funktion som registrerar många slantsinglingar enligt nedan funktionshuvud."""
       -> ("""Implement a function that counts many coin flips according to the function header below."""),
