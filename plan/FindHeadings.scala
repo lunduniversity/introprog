@@ -38,12 +38,20 @@ object FindHeadings:
       .replaceAll("""\\hspace\s*\{[^{}]*\}""", " ")       // part spacing -> space
       .replaceAll("""\\[a-zA-Z]+\s*\{([^{}]*)\}""", "$1") // keep arg: \texttt {Map} -> Map
       .replaceAll("""\\[a-zA-Z]+\s*""", "")               // stray bare commands
+      .replaceAll("""(?<!\\)[{}]""", "")                  // leftover grouping braces: a heading's
+      // \Eng{x} lands in the .toc as `(eng. {\textit {x}})`; the line above keeps the outer `{x}`,
+      // so the title never matched its bookmark `(eng. x)` and the heading lost its number.
       .replace("---", "—")
       .removeStuff
 
   /** Section number + printed page per heading, parsed from compendium.toc.
     * .toc line: \contentsline {type}{[\numberline {NUM}]TITLE}{PRINTEDPAGE}{anchor} */
-  def tocInfo(tocText: String): Map[String, (String, Int)] =
+  def tocInfo(tocText: String): Map[String, (String, Int)] = tocEntries(tocText).toMap
+
+  /** The same entries in DOCUMENT ORDER, duplicates kept. Titles repeat (two `Kontravarians`
+    * sections, `Instructions` as a chapter and a section), and a Map keeps only the LAST one, so
+    * an earlier heading took a later heading's number. `numberedInOrder` consumes these in order. */
+  def tocEntries(tocText: String): Seq[(String, (String, Int))] =
     tocText.linesIterator.flatMap: line =>
       if !line.startsWith("\\contentsline") then None
       else
@@ -71,7 +79,23 @@ object FindHeadings:
               val printed = pageStr.trim.toIntOption.getOrElse(-1)
               if heading.nonEmpty then Some(heading -> (number, printed))
               else None
-    .toMap
+    .toSeq
+
+  /** Give each bookmark title (in document order) the NEXT unused .toc entry with that title.
+    * A title with more bookmark hits than .toc entries (pdftk yields two hits for some headings)
+    * reuses its last entry, which is what the old Map lookup gave every hit. Pure. */
+  def numberedInOrder(titles: Seq[String], entries: Seq[(String, (String, Int))]): Seq[Option[(String, Int)]] =
+    val byTitle: Map[String, Vector[(String, Int)]] =
+      entries.groupMap(_._1)(_._2).view.mapValues(_.toVector).toMap
+    titles
+      .foldLeft((Map.empty[String, Int], Vector.empty[Option[(String, Int)]])):
+        case ((used, acc), t) =>
+          byTitle.get(t) match
+            case None => (used, acc :+ None)
+            case Some(es) =>
+              val k = used.getOrElse(t, 0)
+              (used.updated(t, k + 1), acc :+ Some(es(math.min(k, es.size - 1))))
+      ._2
 
   def esc(x: String): String = x.replace("\\", "\\\\").replace("\"", "\\\"")
 
@@ -147,19 +171,18 @@ object FindHeadings:
             .sortBy(t => (t.page.toIntOption, t.level.toIntOption))
 
         // 2) .toc: heading -> (section number, printed page)
-        val toc: Map[String, (String, Int)] =
-          if os.exists(tocFile) then tocInfo(os.read(tocFile)) else Map.empty
-        println(s"Parsed ${toc.size} numbered headings from ${tocFile.last}")
+        val toc: Seq[(String, (String, Int))] =
+          if os.exists(tocFile) then tocEntries(os.read(tocFile)) else Seq.empty
+        println(s"Parsed ${toc.size} headings from ${tocFile.last}")
 
-        // 3) join: (heading, number, printedPage, physicalPage)
+        // 3) join: (heading, number, printedPage, physicalPage), matched in document order.
         //    number = "" and printedPage = physical when no .toc match.
+        val paged = titles.flatMap(t => t.page.toIntOption.map(p => (t.heading, p)))
         val infos: Seq[Info] =
-          titles.flatMap: t =>
-            t.page.toIntOption.map: physical =>
-              toc.get(t.heading) match
-                case Some((number, printed)) =>
-                  Info(t.heading, number, if printed >= 0 then printed else physical, physical)
-                case None => Info(t.heading, "", physical, physical)
+          paged.zip(numberedInOrder(paged.map(_._1), toc)).map:
+            case ((heading, physical), Some((number, printed))) =>
+              Info(heading, number, if printed >= 0 then printed else physical, physical)
+            case ((heading, physical), None) => Info(heading, "", physical, physical)
 
         // Pagination fingerprint. muntabot deep-links by PHYSICAL PAGE, so republishing the pdf
         // re-paginates it and every muntabot link silently lands on the wrong page -- the links
