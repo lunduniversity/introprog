@@ -688,6 +688,47 @@ object Overrides:
       -> """Create a rectangle procedure and the underground.} You will now write a procedure named \code{rectangle} that draws a rectangle using the procedure \code{block}. Then you will use \code{rectangle} in \code{Main.drawWorld} to draw the mole's underground world.""",
     """Mullvaden kan för tillfället gräva sig utanför fönstret."""
       -> """The mole can currently dig its way outside the window.""",
+    // 4.3.1 Task 5 (w04-objects-lab.tex:148). Missed by the sweep above: the model rendered
+    // `blockmullvadens` as "Block Mullvard's", a capitalized misspelling read as a name.
+    // "the mole's" rather than "the block mole's", which would read "block mole's block world".
+    """Det är dags att skapa koordinatsystemet i blockmullvadens blockvärld."""
+      -> """It's time to create the coordinate system in the mole's block world.""",
+    // w04-objects-lab.tex:267. The model wrote "Add a call TO Mole.dig", which tells the student to
+    // call dig; the Swedish `i` means the call goes INSIDE dig's loop, between waitForKey and the
+    // ifs (:248-254). Also "a bit tunnel" (calque of `en bit tunnel`) and the missing "the".
+    """Lägg till ett anrop i \code{Mole.dig} som ritar ut en bit tunnel på position $(x, y)$ efter anropet till \code{BlockWindow.waitForKey} men innan \code{if}-satserna."""
+      -> """Add a call in \code{Mole.dig} that draws a piece of tunnel at position $(x, y)$ after the call to \code{BlockWindow.waitForKey} but before the \code{if} statements.""",
+    // ── the rest of the lab's mole names, found by a census of the English build (2026-12-09) ──
+    // The model had also rendered `blockmullvad`/`mullvaden` as block maul, block robot, the wind,
+    // the mullet, the cow, block mule and plain "the block". Keys from unit-probe `clean:`.
+    // ⚠ brace-unbalanced BY DESIGN and spans a line break: the unit opens inside the task's \emph{...}.
+    "Skapa katalog och kodfil.}\nDu ska, steg för steg, skapa ett program som låter användaren interagera med en levande blockmullvad." ->
+      "Create directory and code file.}\nYou will, step by step, create a program that lets the user interact with a living block mole.",
+    // `underjorden` as "the underground", per the header of this section; `ritar ut` is just "draws".
+    """Lägg följande kod i \code{Main.drawWorld} så att programmet ritar ut underjorden (det vill säga en massa jord där blockmullvaden kan gräva sina tunnlar) och även lite gräs."""
+      -> """Put the following code in \code{Main.drawWorld} so that the program draws the underground (that is, a lot of soil where the block mole can dig its tunnels) and also some grass.""",
+    """Du ska använda de funktionerna för att styra en blockmullvad."""
+      -> """You will use those functions to control a block mole.""",
+    """Fyll i alla \code{???} så att \code{'w'} styr mullvaden ett steg uppåt, \code{'a'} ett steg åt vänster, \code{'s'} ett steg nedåt och \code{'d'} ett steg åt höger."""
+      -> """Fill in all \code{???} so that \code{'w'} moves the mole one step up, \code{'a'} one step left, \code{'s'} one step down and \code{'d'} one step right.""",
+    """Hur ändras mullvadens koordinater när den rör sig uppåt på skärmen?"""
+      -> """How do the mole's coordinates change when it moves upwards on the screen?""",
+    // Two source lines, one unit.
+    "Lägg till en himmelsfärg i objektet \\code{Color} och rita ut himmel ovanför gräset i \\code{Mole.drawWorld}.\nJustera också det du gjorde i föregående uppgift, så att mullvaden håller sig på marken." ->
+      "Add a sky color to the object \\code{Color} and draw the sky above the grass in \\code{Mole.drawWorld}.\nAlso adjust what you did in the previous task so that the mole stays on the ground.",
+    """Låt mullvaden fortsätta gräva även om man inte trycker ned någon tangent. Tangenttryckning ska ändra riktningen."""
+      -> """Let the mole keep digging even if no key is pressed. A key press should change the direction.""",
+    """Lägg till en ny metod \code{BlockWindow.delay} som ska göra det möjligt att hindra blockmullvaden från att springa alltför fort:"""
+      -> """Add a new method \code{BlockWindow.delay} that makes it possible to keep the block mole from running too fast:""",
+    """Fyll i de saknade delarna så att blockmullvaden rör sig ett steg i rätt riktning i varje looprunda."""
+      -> """Fill in the missing parts so that the block mole moves one step in the right direction in each loop iteration.""",
+    // w05-classes-exercise.tex:300, the lab prep for the two-player block mole game: "their wheeled
+    // robot" for `sin mullvad`, and "make sure the case class is clear" for `Gör klart` (= finish).
+    """Under laborationen är det smidigt att kunna representera vilka tangenter som motsvarar de olika riktningar som en användare kan styra sin mullvad i. Gör klart case-klassen \code{KeyControl} enligt nedan så att den fungerar enligt efterföljande REPL-tester."""
+      -> """During the lab, it is convenient to be able to represent which keys correspond to the different directions in which a user can steer their mole. Finish the case class \code{KeyControl} below so that it works according to the REPL tests that follow.""",
+    // slides/body/lect-w05-assignments.tex:21-22 -- rendered "A arcade game" and "Now with TWO block heaters!"
+    """Ett arkadspel för TVÅ spelare.""" -> """An arcade game for TWO players.""",
+    """Nu med TVÅ blockmullvader!""" -> """Now with TWO block moles!""",
     """Mullvadar är inte så intresserade av livet ovanför jord, men det kan vara trevligt att se hur långt ner mullvaden grävt sig."""
       -> """Moles are not very interested in life above ground, but it can be nice to see how far down the mole has dug.""",
     """Fånga blockmasken.""" -> """Catch the block worm.""",
