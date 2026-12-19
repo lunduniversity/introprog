@@ -751,11 +751,11 @@ object explain:
     )
     val Registration = Concept(
       sv = "registrering",
-      en = "counting",
+      en = "registering",
       svShortExplanation = "algoritm som räknar element med vissa egenskaper",
-      enShortExplanation = "algorithm that counts elements with certain properties",
+      enShortExplanation = "algorithm that records and counts elements with certain properties",
       svLongExplanation = "Registrering är ett algoritmiskt mönster som räknar hur många element i en samling som uppfyller ett visst kriterium; det implementeras t.ex. med samlingsmetoden 'count' eller med en räknarvariabel som ökas i en loop.",
-      enLongExplanation = "Registration (counting) is an algorithmic pattern that counts how many elements in a collection satisfy a certain criterion; it is implemented e.g. with the collection method 'count' or with a counter variable incremented in a loop.",
+      enLongExplanation = "Registering (counting) is an algorithmic pattern that counts how many elements in a collection satisfy a certain criterion; it is implemented e.g. with the collection method 'count' or with a counter variable incremented in a loop.",
     )
     val RowVector = Concept(
       sv = "radvektor",

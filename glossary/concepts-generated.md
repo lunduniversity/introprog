@@ -85,7 +85,7 @@
 | Range               | Range                   | en samling som representerar ett intervall av heltal |
 | referenslikhet      | reference equality      | instanser anses olika även om tillstånden är lika |
 | referenstyp         | reference type          | har supertypen AnyRef, allokeras i heapen via referens |
-| registrering        | counting                | algoritm som räknar element med vissa egenskaper |
+| registrering        | registering             | algoritm som räknar element med vissa egenskaper |
 | rekursiv funktion   | recursive function      | en funktion som anropar sig själv |
 | samling             | collection              | datastruktur med element av samma typ |
 | samlingsbibliotek   | collection library      | många färdiga samlingar med olika egenskaper |

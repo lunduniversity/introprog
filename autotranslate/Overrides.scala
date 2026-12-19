@@ -3007,9 +3007,6 @@ Digging tunnels and catching block worms give points.""",
     // w09-setmap-exercise:315 (solution), printed "No key-value pairs are stored in any specific order", and linked the Swedish Wikipedia
     """Nej nyckel-värde-paren lagras i någon speciell ordning som bestäms av en intern, smart lagringsprincip enligt en s.k. hashfunktion\footnote{\url{https://sv.wikipedia.org/wiki/Hashfunktion}}, för att åstadkomma snabba uppslagningar av värden från nycklar och vilket normalt inte sammanfaller med ordningen i den sekvens som de skapades ur."""
       -> ("""No, the key-value pairs are stored in a particular order determined by an internal, smart storage principle based on a so-called hash function\footnote{\url{https://en.wikipedia.org/wiki/Hash_function}}, to achieve fast lookups of values from keys, and that order normally does not coincide with the order of the sequence they were created from."""),
-    // w09-setmap-exercise:568 task title, printed "Registration with groupBy" (task 9's title already reads "Counting")
-    """Registrering med \code{groupBy}."""
-      -> ("""Counting with \code{groupBy}."""),
     // w09-setmap-exercise:572, printed "a real list trick" (listigt = clever)
     """Vi ska nu utnyttja ett riktigt listigt trick för att via en enda kodrad implementera registrering med hjälp av samlingsmetoderna \code{groupBy} och \code{map}."""
       -> ("""We will now use a really clever trick to implement counting in a single line of code with the collection methods \code{groupBy} and \code{map}."""),
@@ -3363,6 +3360,36 @@ Digging tunnels and catching block worms give points.""",
       -> ("""Searching} for an element that meets a \Alert{search criterion"""),
     """Registrering} kategorisera eller \Alert{räkna element} med vissa egenskaper"""
       -> ("""Registering}: categorize or \Alert{count elements} with certain properties"""),
+    // registrering = "registering" everywhere it names the algorithm pattern (glossary concept
+    // Registration, BR 2026-12-19); plain prose about counting occurrences stays "counting".
+    // lect-w07-register:6, :8 (section and slide title)
+    """Registrering"""
+      -> ("""Registering"""),
+    // lect-w07-register:10
+    """Registrering} innefattar algoritmer för att kategorisera eller räkna antalet förekomster av element med vissa specifika egenskaper."""
+      -> ("""Registering} includes algorithms for categorizing or counting the number of occurrences of elements with certain specific properties."""),
+    // lect-w07-register:27, :50 (slide titles)
+    """Registrering av tärningskast i"""
+      -> ("""Registering dice rolls in"""),
+    // lect-w12-algorithms:9
+    """Exempel: SWAP, MIN, Registrering, Sökning, Sortering"""
+      -> ("""Example: SWAP, MIN, registering, searching, sorting"""),
+    // the bare concept word in the generated w07 chapter head and concept quiz rows
+    """registrering"""
+      -> ("""registering"""),
+    // w07-sequences-exercise-goals
+    """Kunna implementera heltalsregistrering i en heltalsarray."""
+      -> ("""Be able to implement registering of integers in an integer array."""),
+    // w07-sequences-exercise:575, :579
+    """Labbförberedelse: Implementera heltalsregistrering i Array."""
+      -> ("""Lab preparation: Implement registering of integers in Array."""),
+    """Registrering innebär att man räknar antalet förekomster av olika värden."""
+      -> ("""Registering means that you count the number of occurrences of different values."""),
+    // w09-setmap-exercise:349, :568 (task titles)
+    """Registrering i förändringsbar nyckel-värde-tabell."""
+      -> ("""Registering in a mutable key-value table."""),
+    """Registrering med \code{groupBy}."""
+      -> ("""Registering with \code{groupBy}."""),
     // lect-w07-seq:427, printed "How implement these"
     """Övning: Hur implementera dessa med \code{map} och \code{filter} eller andra färdiga samlingsmetoder?"""
       -> ("""Exercise: How can these be implemented with \code{map} and \code{filter} or other ready-made collection methods?"""),
