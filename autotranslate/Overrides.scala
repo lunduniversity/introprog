@@ -1634,6 +1634,19 @@ Compile and run the program repeatedly with different input until all branches i
 \footnote{If you are curious, you can study the implementation of the \code{Synth} module here:""",
     "Grund" -> "Basic",
     "Namn:" -> "Name:",
+    // info-week00.tex:175, the Swish message line. Before the #1099 fix this unit printed
+    // "YourLastNamen" (the stray-letter bug); with the fix the model drops the placeholders and the
+    // unit falls back to Swedish. The key ends inside `\textbf{`, the splitter's cut.
+    """*** Ange meddelande: \textbf{pgk DittFörnamn DittEfternamn""" ->
+      """*** Enter message: \textbf{pgk YourFirstName YourLastName""",
+    // The fourth project checkbox (progress-forms.tex:77), next to bank, music and photo: a project of
+    // the student's OWN choosing. The cache rendered `egendefinerad` as "defined", which says nothing.
+    // "custom" matches the label beside it, `Om egendef., ge kort beskrivning här:` = "If custom, ...".
+    // The key ends inside `\textit{` (the splitter cuts before the closing brace), as in #1099.
+    """[0.5em] %\addlinespace
+{\Large$\square$}\texttt{~~~}\textit{egendefinerad""" ->
+      """[0.5em] %\addlinespace
+{\Large$\square$}\texttt{~~~}\textit{custom""",
     // The LAB SIGN-OFF ROW of the same form (progress-forms.tex:60-61), which #1042 did not reach.
     // Two separate defects on one line.
     //

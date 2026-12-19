@@ -100,17 +100,22 @@ object Latex:
     var p = k
     while p < s.length && s(p).isWhitespace do p += 1
     if p >= s.length || s(p) != '{' then k
-    else
-      var depth = 0; var j = p
-      var done = false
-      while j < s.length && !done do
-        s(j) match
-          case '\\' => j += 1 // skip escaped next char
-          case '{'  => depth += 1
-          case '}'  => depth -= 1; if depth == 0 then done = true
-          case _    =>
-        j += 1
-      j
+    else scanGroup(s, p)._1
+
+  /** s(p) must be '{'. Returns (index after the matching '}', true), or (end of `s`, false) when the
+    * group is never closed in `s`: a unit that ends INSIDE \Emph{…} (issue #1099). The last char
+    * cannot tell the two apart, since an unclosed group can end in a nested `}`. */
+  def scanGroup(s: String, p: Int): (Int, Boolean) =
+    var depth = 0; var j = p
+    var done = false
+    while j < s.length && !done do
+      s(j) match
+        case '\\' => j += 1 // skip escaped next char
+        case '{'  => depth += 1
+        case '}'  => depth -= 1; if depth == 0 then done = true
+        case _    =>
+      j += 1
+    (j, done)
 
   /** if s(k)=='[' (optionally after whitespace) return index after the matching ']'; else k. */
   private def skipOptional(s: String, k: Int): Int =
@@ -456,8 +461,9 @@ object Latex:
         while open < span.length && span(open).isWhitespace do open += 1
         if open >= span.length || span(open) != '{' then span
         else
-          val end = skipGroup(span, open) // index after the matching '}'
-          span.substring(0, open + 1) + tr(span.substring(open + 1, end - 1)) + span.substring(end - 1)
+          val (end, closed) = scanGroup(span, open) // index after the matching '}'
+          if closed then span.substring(0, open + 1) + tr(span.substring(open + 1, end - 1)) + span.substring(end - 1)
+          else span.substring(0, open + 1) + tr(span.substring(open + 1)) // unclosed: whole rest is the arg (#1099)
 
   /** Split masked text into segments on blank lines AND before each `\item` marker, keeping the
     * separators for EXACT rejoin (blocks ++ seps interleaved == s). Splitting per-item keeps
