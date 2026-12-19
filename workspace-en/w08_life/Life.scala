@@ -36,5 +36,5 @@ object Life:
   /** Creates a universe with random life. */
   def random(dim: (Int, Int)): Life = ???
 
-  /** Implementerar reglerna enligt Conways Game of Life. */
+  /** Implements the rules of Conway's Game of Life. */
   def defaultRule(row: Int, col: Int, current: Life): Boolean = ???
