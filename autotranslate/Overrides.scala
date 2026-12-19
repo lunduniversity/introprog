@@ -567,8 +567,11 @@ object Overrides:
       """Packages can be \Emph{nested}: there are often packages within packages within packages.""",
     """Mål: skapa \Emph{eget} program med \Emph{många små funktioner} och träna på de \Emph{begrepp} vi använt hittills.""" ->
       """Goal: create your \Emph{own} program with \Emph{many small functions} and practise the \Emph{concepts} we have used so far.""",
-    """Om ni inte redan gjort det: \\Visa \href{https://github.com/bjornregnell/lth-eda016-2015/tree/master/assignments}{samarbetskontrakt} för handledare på resurstid.""" ->
-      """If you haven't already done so: \\Show the \href{https://github.com/bjornregnell/lth-eda016-2015/tree/master/assignments}{collaboration contract} to an assistant during a tutorial.""",
+    // Re-keyed 2026-12-14: the old key was the whole line, but the splitter breaks the unit at the
+    // `\\`, so it never matched (one of the counted orphans) and the slide printed "samarbetskontrakt
+    // to the handler". The first half, "Om ni inte redan gjort det:", is translated by the cache.
+    """Visa \href{https://github.com/bjornregnell/lth-eda016-2015/tree/master/assignments}{samarbetskontrakt} för handledare på resurstid.""" ->
+      """Show the \href{https://github.com/bjornregnell/lth-eda016-2015/tree/master/assignments}{collaboration contract} to a teaching assistant at a help session.""",
 
     // ── lect-w10-override: clean slide prose (Färg/Röd/Svart/namn/ålder are example identifiers) ──
     // ⚠ RE-POINTED: the bullet at lect-w10-override:56 gained a trailing exception clause (de811d35,
@@ -1510,9 +1513,10 @@ Compile and run the program repeatedly with different input until all branches i
       -> """Run muntabot \Alert{after} you have done the \Emph{basic exercises} for weeks 1 \& 2""",
     """Muntabot ska \Alert{inte} ersätta övningsuppgifterna; använd muntabot som stickprov för verifiering av dina kunskaper."""
       -> """Muntabot is \Alert{not} meant to replace the exercises; use muntabot as a spot check to verify your knowledge.""",
-    // the button label stays Swedish + a gloss: it is what the student actually sees in the tool
+    // the button label is the one the student sees in the tool: muntabot's English texts call it
+    // "Write code" (muntabot src/main/scala/texts.scala, codeTitle), the Swedish ones "Skriv kod"
     """När du har koll på begreppen: Skriv kod \Alert{självständigt} på \Emph{papper} genom att trycka på den röda ''Skriv kod''-knappen i muntabot"""
-      -> """When you have a grasp of the concepts: write code \Alert{independently} on \Emph{paper} by pressing the red ''Skriv kod'' (write code) button in muntabot""",
+      -> """When you have a grasp of the concepts: write code \Alert{independently} on \Emph{paper} by pressing the red ''Write code'' button in muntabot""",
 
     // FALSE FRIENDS AND LOST MEANING — each of these changed what the sentence tells a student to do
     "Alla dagar kl 12-13 läsvecka 1--2 i E:2116."
@@ -3588,4 +3592,81 @@ Digging tunnels and catching block worms give points.""",
     // lect-w07-enums:36, printed "A enum can have parameters"
     """En \code{enum} kan ha parametrar."""
       -> ("""An \code{enum} can have parameters."""),
+    // ── slides-only units (\ifkompendium\else) and slide titles, weeks 1-10 ──
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // lect-w01-about:672, samarbetskontrakt was left Swedish (the English file in study-groups/ is collaboration-contract)
+    """Gör ett skriftligt \href{https://github.com/lunduniversity/introprog/tree/master/study-groups}{\Emph{samarbetskontrakt}} gärna med dessa och ev. andra punkter som ni också tycker bör ingå:"""
+      -> ("""Write a \href{https://github.com/lunduniversity/introprog/tree/master/study-groups}{\Emph{collaboration contract}}, preferably including these and any other points you think should be in it:"""),
+    // lect-w01-about:682, printed "before everyone starts writing" (skriver på = signs)
+    """Diskutera hur ni ska uppfylla dessa innan alla skriver på."""
+      -> ("""Discuss how you will meet these before everyone signs."""),
+    // lect-w01-about:682, printed half Swedish: "Var och en tar med en egen print ... all written on och visar"
+    """Var och en tar med en egen \Emph{pappersutskrift} av samarbetskontraktet där \Alert{alla skrivit på} och visar för handledare på första labben."""
+      -> ("""Each of you brings your own \Emph{printed copy} of the contract that \Alert{everyone has signed} and shows it to a teaching assistant at the first lab."""),
+    // lect-w01-about:724, identity cache row (Swedish); the unit ends inside the footnote, so the value does too
+    """Du ska stänga av AI-tillägg (Copilot etc.) i VS Code  när du arbetar med denna kurs -- fråga handledare hur.\footnote{Disable AI/Copilot:"""
+      -> ("""You must turn off AI extensions (Copilot etc.) in VS Code when you work on this course -- ask a teaching assistant how.\footnote{Disable AI/Copilot:"""),
+    // lect-w01-about:756, identity cache row (Swedish)
+    """Det finns ofta många olika sätt att åstadkomma samma sak, och din lösningsvariant kan vara lika bra som den i facit -- använd REPL för att verifiera att din lösning fungerar."""
+      -> ("""There are often many different ways to achieve the same thing, and your solution may be just as good as the one in the solutions -- use the REPL to verify that your solution works."""),
+    // lect-w01-about:769, printed "Anmäl det as soon as possible till ... eller"
+    """Anmäl det \Alert{snarast} till \url{bjorn.regnell@cs.lth.se} (prog) eller \url{mattias.nordahl@cs.lth.se} (dod),"""
+      -> ("""Report it \Alert{as soon as possible} to \url{bjorn.regnell@cs.lth.se} (prog) or \url{mattias.nordahl@cs.lth.se} (dod),"""),
+    // lect-w01-about:271, printed "Adjunct" (universitetsadjunkt = lecturer); the address is kept as in the Swedish
+    """Adjunkt Mattias Nordahl, mattias.nordal@cs.lth.se, E:21??"""
+      -> ("""Lecturer Mattias Nordahl, mattias.nordal@cs.lth.se, E:21??"""),
+    // lect-w01-about:272, printed "engineers employed as so-called manuscripts" (teknologer = students, amanuenser = teaching assistants)
+    """teknologer} anställda som s.k. \Alert{amanuenser}, %""" + "\n" + """% I kaptenalloc sbt console: """ + "\n" + """%scala> Tutor.personGrid.mapRows(rm => rm("förnamn") + " " + rm("efternamn")).size""" + "\n" + """%scala> Tutor.personGrid.mapRows(rm => rm("förnamn") + " " + rm("efternamn")).mkString(", ")""" + "\n" + """2026 (28 st)"""
+      -> ("""students} employed as \Alert{teaching assistants}, %""" + "\n" + """% I kaptenalloc sbt console: """ + "\n" + """%scala> Tutor.personGrid.mapRows(rm => rm("förnamn") + " " + rm("efternamn")).size""" + "\n" + """%scala> Tutor.personGrid.mapRows(rm => rm("förnamn") + " " + rm("efternamn")).mkString(", ")""" + "\n" + """2026 (28)"""),
+    // lect-w01-about:771, printed "Make sure the handler notes that 'completes', and continue on tutorial and any
+    // additional collection times" (handledare = teaching assistant, uppsamlingstider = catch-up sessions)
+    """Se till att handledaren noterar \Alert{''kompletteras''}, och fortsätt på resurstid och ev. uppsamlingstider."""
+      -> ("""Make sure the teaching assistant records \Alert{''to be completed''}, and continue at help sessions and any catch-up sessions."""),
+    // lect-w04-objects:15 and lect-w08-reboot-camp:164 (same unit, Swedish typo "Kotakta" kept in the key),
+    // printed "Contact handlers who choose code assignments"
+    """Kotakta handledare som väljer koduppgift"""
+      -> ("""Contact a teaching assistant, who chooses a coding task"""),
+    // lect-w11-project-assignment:293, printed "... to all handlers who have worked hard"
+    """... till alla \Emph{handledare} som jobbat hårt för att ni ska lära er så mycket som möjligt!"""
+      -> ("""... to all the \Emph{teaching assistants} who have worked hard so that you can learn as much as possible!"""),
+    // lect-w01-intro:739, printed "s.k. booelsk algebra after"
+    """s.k. \href{https://en.wikipedia.org/wiki/Boolean_algebra}{booelsk algebra} efter"""
+      -> ("""so-called \href{https://en.wikipedia.org/wiki/Boolean_algebra}{Boolean algebra} after"""),
+    // lect-w01-intro:1197, slide title; identity cache row (Swedish)
+    """Frågestunder vid behov utöver resurstid/labbar"""
+      -> ("""Question sessions when needed, in addition to help sessions and labs"""),
+    // lect-w02-how-to-study:59, subsection title; identity cache row (no åäö, the gauge missed it)
+    """Studieteknik"""
+      -> ("""Study skills"""),
+    // lect-w02-how-to-study:91, printed "Gör basic exercises before du börjar med labben"
+    """Gör \Emph{grundövningarna} \Alert{innan} du börjar med labben."""
+      -> ("""Do the \Emph{basic exercises} \Alert{before} you start the lab."""),
+    // lect-w02-codestruct:27, printed "The game rules: Signal slant." (singla slant = flip a coin); the rest of
+    // the line is master's "Om du får krona har du vunnit." entry, the code below is clamped
+    """Spelets regler:} Singla slant."""
+      -> ("""The rules of the game:} Flip a coin."""),
+    // lect-w02-codestruct:680, highscore pseudocode, printed 'Grattis!'; now matches the Scala version's "CONGRATULATIONS!"
+    """Skriv ''Grattis!''""" + "\n" + """\end{enumerate}""" + "\n" + """\end{enumerate}""" + "\n" + """\pause""" + "\n" + """\scriptsize \Alert{Hittar du buggen?"""
+      -> ("""Write ''CONGRATULATIONS!''""" + "\n" + """\end{enumerate}""" + "\n" + """\end{enumerate}""" + "\n" + """\pause""" + "\n" + """\scriptsize \Alert{Can you find the bug?"""),
+    // lect-w03-functions code comment, was Swedish (no åäö, so no cache row)
+    """klamrar ${} vid evaluering av uttryck"""
+      -> ("""braces ${} when an expression is evaluated"""),
+    // lect-w05-assignments:25, printed "The normal is counting 'started' in SAM"; SAM glossed for English readers (Hans 2026-12-17; the sources never expand the acronym)
+    """Det normala är registrering ''påbörjad'' i SAM på \code{blockbattle0} under w05."""
+      -> ("""Normally, \code{blockbattle0} is ''started'' in SAM (the online lab system) during w05."""),
+    // lect-w09-inspections:15, identity cache row (Swedish)
+    """Studera \Emph{beroenden}:"""
+      -> ("""Study the \Emph{dependencies}:"""),
+    // lect-w10-override code comment (// produkt), was Swedish (no åäö, so no cache row); // summa already prints sum
+    """produkt"""
+      -> ("""product"""),
+    // lect-w02-codestruct:1144 (week 3 lab slide), printed "Focus on the you need to practice most."
+    // The model dropped "what" and kept only the \Alert word (Hans 2026-12-17). "practise" as in the
+    // sentence before it on the same slide.
+    """Fokusera på det \Alert{du} behöver träna mest på."""
+      -> ("""Focus on what \Alert{you} need to practise most."""),
+    // lect-w02-codestruct:1157, the sign-off of the "To do this week" slide, printed "Everyone codes loose!":
+    // "koda loss" = get going with coding (Hans 2026-12-17)
+    """Alla kodar loss!"""
+      -> ("""Everyone, start coding!"""),
   )
