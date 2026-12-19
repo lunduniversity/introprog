@@ -27,9 +27,9 @@ abstract class SnakeGame(settings: Settings) extends introprog.BlockGame(
 
   def enterStartingState(): Unit = ??? //press space to start
 
-  def enterPlayingState(): Unit = ??? //sudden, for each entity: reset & draw
+  def enterPlayingState(): Unit = ??? //clear, for each entity: reset & draw
 
-  def enterGameOverState(): Unit = ??? // meddela "game over"
+  def enterGameOverState(): Unit = ??? // show "game over"
 
   def enterQuittingState(): Unit = 
     println("Goodbye!")

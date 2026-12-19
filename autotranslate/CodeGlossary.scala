@@ -1152,6 +1152,10 @@ object CodeGlossary:
     // is a syntax-template placeholder elsewhere. The renamer only touches code regions, so the
     // concept names "nyckel" and "nyckel-värde-tabell" in the same table stay with the prose pipeline.
     "quiz-w09-concepts" -> Map("nyckel" -> "key", "värde" -> "value"),
+    // w09-setmap-lab-dod: the GitHub account-name placeholder in the prose (Task 1 line 17, and the
+    // Override for the git config instruction at line 368). The git config and clone Code blocks
+    // are clamped, so renderCodeIds leaves them alone. Placeholders match appendix version-control (#1090).
+    "w09-setmap-lab-dod" -> Map("fornamnefternamn" -> "firstnamelastname"),
     // ANIMAL cluster — scoped here (NOT global) so `Djur` doesn't bleed into files whose subclasses aren't
     // glossary'd and would render mixed code (lect-w11-context has its own entry below; lect-w06-equals still
     // has unclamped case class Hund/Katt and is deliberately left uniformly Swedish).
@@ -1339,7 +1343,7 @@ object CodeGlossary:
     "lect-w11-context" -> Map(
       // s-interpolated: only the prose between the $refs differs
       "$this har behandlat $x" -> "$this has treated $x",
-      "syrlig" -> "tart",   // Tomat's taste in the intersection-type demo
+      "syrlig" -> "tangy", // Tomat's taste in the intersection-type demo
       // the given-value literal names its own object, so the clamped name has to appear inside the string
       // too: without this the mirror read `given aGivenString: String = "a given value in EnNamnrymd"` —
       // English prose, Swedish object name — even though the object above it had become ANamespace.

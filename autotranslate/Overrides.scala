@@ -3669,4 +3669,79 @@ Digging tunnels and catching block worms give points.""",
     // "koda loss" = get going with coding (Hans 2026-12-17)
     """Alla kodar loss!"""
       -> ("""Everyone, start coding!"""),
+
+    // ── fixes2: compendium_todo2 (ch9-12, appendices), slides-todo weeks 6-8, #1099 stopgap ──
+    // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
+    // lect-w02-how-to-study:37, issue #1099 stopgap: the unit ends inside an unclosed group, the retry translated a stump and re-appended its last letter (printed "programsm")
+    """Börja skriva dina \Emph{egna program"""
+      -> ("""Start writing your own \Emph{programs"""),
+    // lect-w02-how-to-study:38, same (printed "functionsr")
+    """Träna på att dela upp din kod i \Alert{många små funktioner"""
+      -> ("""Practice breaking down your code into \Alert{many small functions"""),
+    // lect-w02-codestruct:1140, same (printed "coden"); an eighth unit, not listed in #1099
+    """får gärna vara \Alert{orimligt} irriterande om man \Alert{inte läser koden"""
+      -> ("""can be \Alert{unreasonably} irritating if one \Alert{does not read the code"""),
+    // lect-w07-seq:101, same (printed "right associativea", and "operators as ends with")
+    """Semantik: operatornotation med operatorer som \Emph{slutar med kolon} är \Alert{högerassociativa"""
+      -> ("""Semantics: operator notation with operators that \Emph{end with a colon} is \Alert{right associative"""),
+    // lect-w08-matrices:17, same (printed "lives furthere")
+    """Fortlevnad}: en levande cell med 2 eller 3 grannar \Emph{lever vidare"""
+      -> ("""Survival}: a living cell with 2 or 3 neighbors \Emph{lives on"""),
+    // lect-w08-matrices:18, same (printed "Dead: ... dier")
+    """Död}: en levande cell med färre än 2 eller fler än 3 grannar \Alert{dör"""
+      -> ("""Death}: a living cell with fewer than 2 or more than 3 neighbors \Alert{dies"""),
+    // lect-w11-project-assignment:218, same (printed "valuee")
+    """Evaluera uttryck} där du ska \Alert{ange typ och värde"""
+      -> ("""Evaluate expressions} where you should \Alert{enter type and value"""),
+    // lect-wjava-body:151, same (printed "programmingg")
+    """Omfattande stöd för \Emph{funktionsprogrammering"""
+      -> ("""Comprehensive support for \Emph{functional programming"""),
+    // lect-wjava-body:136, printed "Support for function programming", next to the Scala column's "functional"
+    """Visst stöd för \Emph{funktionsprogrammering"""
+      -> ("""Some support for \Emph{functional programming"""),
+    // lect-w02-codestruct:401, printed "With the method indices on you can get" (a stray "på" in the Swedish)
+    """Du kan skapa en \code{Range} med \code{until} efter ett heltal:""" + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> 1 until 7""" + "\n" + """val res1: Range =""" + "\n" + """  Range(1, 2, 3, 4, 5, 6)""" + "\n" + """""" + "\n" + """scala> for i <- 1 until 7 do print(s" tomat $i")""" + "\n" + """ tomat 1 tomat 2 tomat 3 tomat 4 tomat 5 tomat 6""" + "\n" + """""" + "\n" + """\end{REPLsmall}""" + "\n" + """Med metoden \code{indices} på kan du få en \code{Range} med alla index:"""
+      -> ("""You can create a \code{Range} with \code{until} after an integer:""" + "\n" + """\begin{REPLsmall}""" + "\n" + """scala> 1 until 7""" + "\n" + """val res1: Range =""" + "\n" + """  Range(1, 2, 3, 4, 5, 6)""" + "\n" + """""" + "\n" + """scala> for i <- 1 until 7 do print(s" tomato $i")""" + "\n" + """ tomato 1 tomato 2 tomato 3 tomato 4 tomato 5 tomato 6""" + "\n" + """""" + "\n" + """\end{REPLsmall}""" + "\n" + """With the method \code{indices} you can get a \code{Range} of all indices:"""),
+    // lect-w08-reboot-camp:182, lp1 = läsperiod 1, unknown to English readers
+    """Identifiera övningar från lp1 om det du behöver träna på."""
+      -> ("""Identify exercises from study period 1 on what you need to practice."""),
+    // lect-w10-override:258, printed "Color" one line below \code{enum Colour}
+    """Färg kan vara antingen Röd \Emph{ELLER} Svart."""
+      -> ("""Colour can be either Red \Emph{OR} Black."""),
+    // lect-w10-override:259, printed "OR en Tomato"
+    """En \ifswedish\code{Grönsak}\else\code{Vegetable}\fi{} är antingen en \ifswedish\code{Gurka}\else\code{Cucumber}\fi{} \Emph{ELLER} en"""
+      -> ("""A \code{Vegetable} is either a \code{Cucumber} \Emph{OR} a"""),
+    // lect-w06-option.tex:150,179 string literal; Sthlm is unknown to English readers
+    """Sthlm"""
+      -> ("""Stockholm"""),
+    // lect-w06-equals.tex:96 comment, ran off the slide ("...perform the equality tes")
+    """men kompilatorn låter dig göra likhetstestet"""
+      -> ("""but the compiler allows it"""),
+    // lect-w03-functions.tex:1026 comment, was Swedish (no åäö, so no cache row)
+    """true i 80% av fallen"""
+      -> ("""true in 80% of cases"""),
+    // w09-setmap-lab:34, the bigrams were still the Swedish sentence's words; the unit ends inside the footnote, so the value does too
+    """Exempel på några 2-gram (kallas även \emph{bigram}) som finns i föregående mening: (för, att), (att, kunna), (kunna, svara), (svara, på), (på, sådana), och så vidare.\footnote{Du kan undersöka olika n-gram i en stor mängd böcker med hjälp av Googles n-gram-viewer:"""
+      -> ("""Examples of some 2-grams (also called \emph{bigrams}) that occur in the previous sentence: (to, be), (be, able), (able, to), (to, answer), (answer, such), (such, questions), and so on.\footnote{You can explore different n-grams in a large collection of books using Google's n-gram viewer:"""),
+    // w09-setmap-lab-dod:185, printed "OBS!"; the unit ends inside the \emph group
+    """Prova att kompilera och testköra programmet för att verifiera att det fungerar (\emph{OBS!"""
+      -> ("""Try to compile and run the program to verify that it works (\emph{NOTE!"""),
+    // w09-setmap-lab-dod:368, matches the clamped Code block below; \code{fornamnefternamn} is renamed by the file's perFileId entry
+    """Byt ut \code{fornamnefternamn} och \code{mejladr@plats.se} nedan mot ditt GitHub användarnamn eller ditt namn (''Förnamn Efternamn''). Om du föredrar att använda en annan texteditor än \code{nano} byter du även ut \code{nano} mot namnet på den editor du vill använda, t.ex."""
+      -> ("""Replace \code{fornamnefternamn} and \code{name@example.com} below with your GitHub username or your name (''Firstname Lastname''). If you prefer a text editor other than \code{nano}, also replace \code{nano} with the name of the editor you want to use, e.g."""),
+    // w10-inheritance-exercise-goals:5, printed "Can you declare" in a list of "Being able to" goals
+    """Kunna deklarera och använda en arvshierarki i flera nivåer med nyckelordet \code{extends}."""
+      -> ("""Being able to declare and use a multi-level inheritance hierarchy with the keyword \code{extends}."""),
+    // w10-inheritance-exercise-goals:11, same
+    """Kunna deklarera och använda överskuggade medlemmar och nyckelordet \code{override}."""
+      -> ("""Being able to declare and use overridden members and the keyword \code{override}."""),
+    // w12-assignment-photo:11, printed "so-called filter"
+    """Bilder kan manipuleras genom applicering av olika s.k. \emph{filter}, som förändrar bildens pixlar på ett intressanta sätt."""
+      -> ("""Images can be manipulated by applying various so-called \emph{filters}, which change the pixels of the image in interesting ways."""),
+    // w12-assignment-photo:39, printed "MatrixIn the given" (the unit starts with the period) and "as well as for saving memory"
+    """.""" + "\n" + """I den givna kodfilen \code{Matrix.scala} finns hjälp-funktioner för att skapa och uppdatera matriser med värden av typen \code{Short}, för att spara minne vid stora bilder."""
+      -> (""".""" + "\n" + """In the given code file \code{Matrix.scala}, there are helper functions for creating and updating matrices with values of type \code{Short}, to save memory for large images."""),
+    // ── the lab sign-off sheet, progress-forms.tex:41-61 (Hans 2026-12-17) ──
+    // :50 printed "Name:" twice: the cache row rendered Namnteckning (signature) as "Name:".
+    "Namnteckning:" -> "Signature:",
   )
