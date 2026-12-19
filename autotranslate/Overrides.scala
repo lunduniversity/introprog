@@ -2160,12 +2160,42 @@ Digging tunnels and catching block worms give points.""",
     // lect-wjava-body:324, the code after it is clamped (def name_=)
     """Egna setters med"""
       -> ("""Custom setters with"""),
-    // lect-wjava-body:1063, printed "(men there just aren't …"
+    // lect-wjava-body:1051, printed "(men there just aren't …"; shortened, the slide overflowed (Hans)
     """(men det finns ju inte namngivna parametrar och default-argument så denna blir osmidig)"""
-      -> ("""(but there are no named parameters or default arguments, so this one becomes awkward)"""),
-    // lect-wjava-body:1064, printed "(men there is no pattern matching …"
+      -> ("""(but clumsy without named and default arguments)"""),
+    // lect-wjava-body:1052, printed "(men there is no pattern matching …"; shortened, the slide overflowed (Hans)
     """(men det finns ju inte mönstermatchning så denna struntar man nog i)"""
-      -> ("""(but there is no pattern matching, so you can probably skip this one)"""),
+      -> ("""(but there is no pattern matching, so skip it)"""),
+    // lect-wjava-body:1022-1049, the case-class slide overflowed both columns (Hans)
+    """En oföränderlig datatyp implementeras i \Emph{Scala} helst som en \pause\code{case}-klass:"""
+      -> ("""In \Emph{Scala}, an immutable data type is best implemented as a \pause\code{case} class:"""),
+    """I java finns numera records som liknar case-klasser:"""
+      -> ("""Java now has records, similar to case classes:"""),
+    """Konstruktor, getters och equals + hashcode genereras."""
+      -> ("""Constructor, getters, equals and hashcode are generated."""),
+    """(förklaras i forts.kurs)"""
+      -> ("""(see the follow-up course)"""),
+    """(men man kallar nog den \code{create} el. likn.; namnet måste ju skrivas)"""
+      -> ("""(but probably named \code{create} or similar)"""),
+    // lect-wjava-body:149, printed "AnyValInstances"; the unit starts after \code{AnyVal} and ends inside \Emph{ (brace-unbalanced like the key)
+    """-instanser är äkta objekt men representeras ändå effektivt, normalt \Emph{utan boxning"""
+      -> ("""~instances are real objects, yet represented efficiently, normally \Emph{without boxing"""),
+    // lect-wjava-body:639-659, the title wrapped and pushed the exercise bullet off the slide (Hans)
+    """Implementation av SEQ-COPY i Java med \texttt{for}-sats"""
+      -> ("""SEQ-COPY in Java with a \texttt{for} statement"""),
+    // lect-wjava-body:655, printed "Method name must is followed by parentheses"; \code{()} follows the unit
+    """Metodnamn \Alert{måste} följas av parenteser; om inga parametrar finns används"""
+      -> ("""Method names \Alert{must} be followed by parentheses; with no parameters, use"""),
+    // lect-wjava-body:834, link label before the JComplex.java URL; the cache row says "Scala:"
+    """Java:"""
+      -> ("""Java:"""),
+    // lect-wjava-body:813-815, the exercise overlapped "Learn this pattern" in the right column (Hans)
+    """namnet ska ges vid konstruktion,"""
+      -> ("""name given at construction,"""),
+    """åldern ska initieras till 0 vid konstr.,"""
+      -> ("""age initialized to 0 at constr.,"""),
+    """åldern ska aldrig kunna bli negativ."""
+      -> ("""age can never be negative."""),
     // lect-wjava-body:1541-1542, link text Javaspecifikationen
     """(Om du är nyfiken på alla intrikata detaljer, se""" + "\n" + """\href{https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html}{Java tutorial} och   \href{https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.7}{Javaspecifikationen}.)"""
       -> ("""(If you are curious about all the intricate details, see""" + "\n" + """\href{https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html}{Java tutorial} and   \href{https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.1.7}{the Java specification}.)"""),
