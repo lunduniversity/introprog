@@ -2132,6 +2132,23 @@ Digging tunnels and catching block worms give points.""",
     // lect-w11-context:303, comment, printed "change place"
     """ändra på plats"""
       -> ("""change in place"""),
+    // lect-w11-context:112 and :245 section titles, printed "Variants" (varians = variance)
+    """Varians: flexibla typparametrar"""
+      -> ("""Variance: flexible type parameters"""),
+    """Varians: fallgropar och specialfall"""
+      -> ("""Variance: pitfalls and special cases"""),
+    // lect-w11-context:587, comment, printed "then the default argument is used" and ran off the slide
+    """då används default-argumentet"""
+      -> ("""the default argument is used"""),
+    // lect-w11-context:670, comment, ran off the code box (Hans: three characters shorter)
+    """kontextparametrar märks med using"""
+      -> ("""context parameters marked with using"""),
+    // lect-w11-context:662, the sentence ran off the bottom of the slide
+    """Givna värden med \code{given} härleds istället vid \Emph{kompileringstid} ur en speciell \Emph{implicit namnrymd}  enligt speciella regler."""
+      -> ("""\code{given} values are instead resolved at \Emph{compile time} from an \Emph{implicit scope}."""),
+    // lect-w11-context:660, printed "use \Alert{one} a globally mutable value"
+    """Denna lösning kan \Alert{inte} erbjuda \Alert{olika} kontextberoende default-värden; alla funktionsanrop använder \Alert{ett} globalt föränderliga värde."""
+      -> ("""This solution can\Alert{not} offer \Alert{different} context-dependent default values; all function calls share \Alert{one} global mutable value."""),
     // w11-context-exercise:35, printed "an given"
     """Skapa även en \code{given}-deklaration som erbjuder det givna heltalsvärdet noll:"""
       -> ("""Also create a \code{given} declaration that offers the given integer value zero:"""),
