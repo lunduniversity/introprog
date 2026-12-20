@@ -1537,7 +1537,7 @@ Compile and run the program repeatedly with different input until all branches i
     "pluggkvällar" -> "study evenings",
     "Kom till studierådets pluggkväll!" -> "Come to the study council's study evening!",
     "få hjälp på resurstid och redovisa helst på resurstid (eller labbtid, om handledaren har tid över)"
-      -> "get help during help sessions (resurstid) and preferably present during help sessions (or lab time, if the lab assistant has time to spare)",
+      -> "get help during help sessions (resurstid) and preferably present during help sessions (or lab time, if the teaching assistant has time to spare)",
     "Du får individuell hjälp på resurtider och labbar. Du ska gå på all schemalagd undervisning för att klara kursen och lära till max!"
       -> "You get individual help at help sessions and labs. You should attend all scheduled teaching in order to pass the course and learn as much as possible!",
     "Övningsuppgifterna i kompendiet är mer helteckande, med utförligare uppgiftsbeskrivningar och förklaringar i facit etc. Plugga i kompendiet!"
@@ -1548,7 +1548,7 @@ Compile and run the program repeatedly with different input until all branches i
     // The three units below now all say ORAL PRACTICE — it is the training for the muntliga provet,
     // so the word has to survive as the same term wherever a student meets it.
     """Gör \Emph{muntaträning} med veckans begrepp och kodskrivningsuppgifter i dialog med handledare."""
-      -> """Do \Emph{oral practice} with this week's concepts and code-writing tasks in dialogue with a lab assistant.""", // was "console practice"
+      -> """Do \Emph{oral practice} with this week's concepts and code-writing tasks in dialogue with a teaching assistant.""", // was "console practice"
     // NB the DANGLING closing brace: the unit starts INSIDE \Emph{...}, so the key begins after the
     // opening brace and carries the closing one — confirmed with scratch/unit-probe.scala rather than
     // guessed. My first attempt keyed it as \Emph{Kontinuerlig Muntaträning}: ... and silently missed.
@@ -1662,7 +1662,7 @@ Compile and run the program repeatedly with different input until all branches i
     // and a clarification, where the Swedish asks the supervisor to sign and print their name.
     // Fluent English, wrong instruction, and no gate can see it: both rows are cache HITS.
     "kompl+datum,gk+datum" -> "compl+date,ap+date",
-    "Handl. underskr. + namnförtydl." -> "Supervisor signature + printed name",
+    "Handl. underskr. + namnförtydl." -> "Teaching assistant signature + printed name",
     // The bank-statement forms in w12-assignment-bank carry the same label, but NOT the same unit:
     // each one opens inside \textbf, so the key is `Namn: \textbf{<name>` with an unbalanced brace
     // and the name inside it. The bare `Namn:` entry above does not reach them -- checked, rather
@@ -1714,7 +1714,7 @@ Compile and run the program repeatedly with different input until all branches i
     """Träffas} regelbundet i \Emph{samarbetsgruppen} och hjälp varandra att förstå mer och fördjupa lärandet, förslagsvis på återkommande tider varje vecka då alla i gruppen kan."""
       -> """Meet} regularly in the \Emph{working group} and help each other understand more and deepen your learning, ideally at recurring times each week when everyone in the group can.""",
     """Diskutera gärna olika lösningsvarianter med dina kursare och handledare -- att prova många olika sätt att lösa en uppgift fördjupar ditt lärande avsevärt!"""
-      -> """Feel free to discuss different solution approaches with your fellow students and supervisors -- trying out many different ways to solve a task deepens your learning considerably!""",
+      -> """Feel free to discuss different solution approaches with your fellow students and teaching assistants -- trying out many different ways to solve a task deepens your learning considerably!""",
     """När jag fixat problemet gjorde jag \texttt{git add} på filen och sedan"""
       -> """Once I had fixed the problem I ran \texttt{git add} on the file and then""",
     // the slide title and its body are one unit here; `Kommandotolken` is the command interpreter,
@@ -2055,7 +2055,7 @@ The same applies between all primitive types and their wrapper classes:""",
     """W14: Munta \hfill På schematider endast ons-tors."""
       -> """W14: Oral exam \hfill At scheduled times, Wed--Thu only.""",
     "Du ber handledare att få göra muntligt prov på samma sätt som du tidigare bett om att få redovisa labbar. Munta sker på plats i datorsal."
-      -> "You ask a lab assistant to take the oral exam, in the same way as you previously asked to present labs. The oral exam takes place on site in the computer lab.",
+      -> "You ask a teaching assistant to take the oral exam, in the same way as you previously asked to present labs. The oral exam takes place on site in the computer lab.",
     "Gör den valfria tentan!" -> "Take the optional written exam!",
     """Alla} som kan \& vill uppmuntras göra den valfria tentan!"""
       -> """Everyone} who can \& wants to is encouraged to take the optional written exam!""",
@@ -2085,9 +2085,9 @@ The same applies between all primitive types and their wrapper classes:""",
     "Denna symbol visar att uppgiften är allmänbildande, men överkurs och kommer ej på tentamen."
       -> "This symbol shows that the exercise is good general knowledge, but beyond the course, and will not be on the exam.",
     "I muntaträningen för varje vecka ingår att i dialog med handledare visa att du självständigt med papper och penna kan skriva kod, t.ex. med en funktion eller algoritm, som illustrerar veckans grundläggande koncept. Om det år något du tycker är speciellt svårt så får du hjälp på resurtid att göra en plan för vilka övningar du behöver träna mer på."
-      -> "In the oral practice each week you show a lab assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts. If there is something you find particularly hard, you get help at a help session to make a plan for which exercises you need to practise more.",
+      -> "In the oral practice each week you show a teaching assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts. If there is something you find particularly hard, you get help at a help session to make a plan for which exercises you need to practise more.",
     """I \textbf{muntaträningen} för varje vecka ingår att i dialog med handledare visa att du självständigt med papper och penna kan skriva kod, t.ex. med en funktion eller algoritm, som illustrerar veckans grundläggande koncept."""
-      -> """In the \textbf{oral practice} each week you show a lab assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts.""",
+      -> """In the \textbf{oral practice} each week you show a teaching assistant, in dialogue, that you can independently write code with pen and paper, e.g. a function or an algorithm, that illustrates the week's basic concepts.""",
 
     // ── överskugga by context: member OVERRIDING vs name SHADOWING (2026-11-29) ────────────────
     // BR uses överskugga for both. The model mostly got overriding right, but rendered it as
@@ -4372,4 +4372,177 @@ Digging tunnels and catching block worms give points.""",
       -> ("""Advanced task 12: deciding equality with matching, \code{equals} without inheritance"""),
     """Fördjupn. 13--23: diverse fördjupningsuppgifter om matchning, undantag, hash-koder, likhet vid arvshierarki"""
       -> ("""Advanced tasks 13--23: various advanced tasks on matching, exceptions, hash codes, equality in inheritance hierarchies"""),
+
+    // ── handledare / amanuens = "teaching assistant" (BR on #993, 2026-12-19) ───────────────────────
+    // The English edition rendered handledare as mentor, instructor, supervisor, lab assistant,
+    // lab instructor, tutor, advisor and handler. Keys from the pipeline's own splitter; values are the
+    // English the build printed, with only the rendering changed unless the comment says "also".
+    // old-classes-lab:244, printed "mentor"
+    """När det finns en handledare ledig, redovisa vad du åstadkommit. Vid väntetid, fortsätt med efterföljande uppgifter."""
+      -> ("""When there is a teaching assistant available, demonstrate what you have accomplished. During waiting time, continue with follow-up tasks."""),
+    // w03-functions-lab:24, printed "instructor"
+    """Under redovisningen av laborationen ska du redogöra för vilka programmeringskoncept du tränat på under utvecklingen av ditt textspel. Du ska också för handledaren beskriva hur du har förbättrat din kod genom den återkoppling du fått från någon som spelat ditt spel och läst koden."""
+      -> ("""In the report of the lab, you should explain which programming concepts you have practiced during the development of your text game. You should also describe to the teaching assistant how you have improved your code through feedback received from someone who has played your game and read the code."""),
+    // w08-matrices-lab-dod:74, printed "lab instructor"
+    """Om du kör fast, fråga labbhandledaren om hjälp."""
+      -> ("""If you get stuck, ask the lab teaching assistant for help."""),
+    // w09-setmap-lab:256, printed "mentor"
+    """Para ihop dig med en annan student och planera hur ni tillsammans kan med hjälp av \url{https://lunduniversity.github.io/pgk/muntabot/} kan träna inför det muntliga provet där ni ömsesidigt agerar ''låtsasexaminator''. Gör en plan för när ni ska testa varandra på vilka veckor. Visa er plan för handledare och diskutera vad det innebär att vara en bra ''låtsasexaminator''."""
+      -> ("""Pair up with another student and plan how you can together, using \url{https://lunduniversity.github.io/pgk/muntabot/}, practice for the oral exam where you will take turns acting as 'mock examiner'. Make a schedule for when you will test each other in which weeks. Show your plan to the teaching assistant and discuss what it means to be a good 'mock examiner'."""),
+    // w11-context-exercise:869, printed "mentor"
+    """Diskutera med handledare eller kursare skillnader och likheter mellan gränssnitt och typklasser, med ledning av denna och föregående uppgifter."""
+      -> ("""Discuss the differences and similarities between interfaces and type classes with your teaching assistant or fellow students, guided by this and previous assignments."""),
+    // kojo:10, printed "mentors"
+    """Kojo används i LTH:s Science Center Vattenhallen för utbildning av grundskolelärare i programmering och vid skolbesök och annan besöksverksamhet, i vilken lärare och studenter vid LTH arbetar som handledare."""
+      -> ("""Kojo is used in LTH's Science Center Vattenhallen for training primary school teachers in programming and during school visits and other outreach activities, where teachers and students from LTH work as teaching assistants."""),
+    // oral-test:1, printed "tutor"; also "the last week of December in the previous semester"
+    """På schemalagd tid senast sista läsveckan i december ska du avlägga ett obligatoriskt muntligt prov för handledare eller kursansvarig. Du måste vara godkänt på alla laborationer för att få göra det muntliga provet. Syftet med provet är att kontrollera att du har godkänd förståelse för de begrepp som ingår i kursen. Du rekommenderas att förbereda dig noga inför provet, t.ex. genom att gå igenom grundläggande begrepp för varje kursmodul och repetera grundövningar och laborationer."""
+      -> ("""At a scheduled time no later than the last study week in December, you will take a mandatory oral exam for a teaching assistant or the course coordinator. You must have passed all laboratory sessions to be allowed to take the oral exam. The purpose of the exam is to ensure that you have a good understanding of the concepts included in the course. It is recommended that you prepare thoroughly for the exam, for example, by reviewing fundamental concepts for each course module and practicing basic exercises and laboratory work."""),
+    // oral-test:3, printed "instructor"
+    """Provet sker som ett stickprov ur kursens innehåll. Handledare (eller kursansvarig) börjar med att ge dig några slumpvis valda frågor där du ombeds förklara några av de begrepp som ingår i kursen. Du får även uppdrag att skriva kod som liknar kursens övningar och förklara hur koden fungerar. Vid osäkerheter eller kunskapsluckor kan handledare/kursansvarig ställa utvalda följdfrågor för att identifiera områden som kräver att du tränar mer."""
+      -> ("""The exam is a sampling from the course content. The teaching assistant (or the course coordinator) starts by giving you some randomly selected questions where you are asked to explain some of the concepts included in the course. You will also be given assignments to write code similar to the exercises in the course and explain how the code works. In case of uncertainties or knowledge gaps, the teaching assistant/course coordinator may pose selected follow-up questions to identify areas that require more practice."""),
+    // progress-forms:12, printed "mentor"; also "Submit which exercises" (Kryssa för = tick)
+    """Kryssa för nedan vilka övningar du har gjort, så blir det lättare för din handledare att anpassa dialogen till de kunskaper du förvärvat hittills."""
+      -> ("""Tick below which exercises you have done, so that it is easier for your teaching assistant to adapt the dialogue to the knowledge you have acquired so far."""),
+    // progress-forms:44, printed "supervisor"
+    """För att bli godkänd på laborationsuppgifterna och projektuppgiften måste du lösa deluppgifterna och diskutera dina lösningar med en handledare. Denna diskussion är din möjlighet att få feedback på dina lösningar. Ta vara på den!""" + "\n" + """Se till att handledaren noterar nedan när du har blivit godkänd på respektive obligatoriska moment. Spara detta blad tills du fått slutbetyg i kursen."""
+      -> ("""To be approved on the laboratory tasks and project task, you must solve the subtasks and discuss your solutions with a teaching assistant. This discussion is your opportunity to get feedback on your solutions. Take advantage of it!""" + "\n" + """Make sure the teaching assistant notes down below when you have been approved on each respective mandatory milestone. Save this sheet until you have received your final grade in the course."""),
+    // team-lab-prep-items:16, printed "mentor"
+    """Vid första redovisningen ska du redogöra för handledaren hur ni delat upp koden och vem som är huvudansvarig för vad och vad ditt ansvar omfattar, samt hur ni jobbar praktiskt med att synkronisera er utveckling."""
+      -> ("""At the first submission, you should explain to the teaching assistant how you have divided the code and who is responsible for what, and what your responsibilities entail, as well as how you practically synchronize your development."""),
+    // lect-w02-codestruct:73, printed "instructor"
+    """Diskutera med handledare vad du tycker är knepigt och be om pluggråd"""
+      -> ("""Discuss with your teaching assistant what you find tricky and ask for study tips"""),
+    // lect-w02-how-to-study:18, printed "lab instructor's"
+    """Glöm inte} att du ska få labbhandledarens \Alert{underskrift} i protokollet i början av kompendiet när du är \Emph{närvarande} (godkänd eller kompletteras)."""
+      -> ("""Don't forget} to get the lab teaching assistant's \Alert{signature} in the protocol at the beginning of the compendium when you are \Emph{current} (approved or completed)."""),
+    // lect-w10-assignments:136, printed "mentor"
+    """Prata med handledare: slå ihop två små grupper till en med max 6 st."""
+      -> ("""Talk to your teaching assistant: combine two small groups into one with a maximum of 6 people."""),
+    // lect-w10-assignments:157, printed "mentor"
+    """Jobba vidare med \code{snake} och få hjälp av handledare om du kör fast."""
+      -> ("""Work further with \code{snake} and get help from your teaching assistant if you run into trouble."""),
+    // lect-w11-context:986, printed "tutor"
+    """Prata med handledare om din pluggplan."""
+      -> ("""Discuss your study plan with your teaching assistant."""),
+    // w01-intro-lab-dod:51, printed "instructor"
+    """Kom ihåg att laborationen är ett inlärningsmoment. Ta hjälp av materialet och labbledaren, och anteckna gärna frågor som du vill diskutera med handledaren under din redovisning."""
+      -> ("""Remember that the lab is a learning moment. Use the material and the lab assistant, and feel free to note down questions you want to discuss with the teaching assistant during your submission."""),
+    // w01-intro-lab:432, printed "instructor"
+    """Gör automatisk formatering av koden med hjälp av lämpligt kortkommando. Notera skillnaderna. Vilka autoformateringar gör programmet lättare att läsa? Vilka manuella formateringar tycker du bör göras för att öka läsbarheten? Ge funktionen \code{gurka} ett bättre namn.  Diskutera läsbarheten med en handledare."""
+      -> ("""Perform automatic code formatting using appropriate shortcuts. Note the differences. What autoformatting features make the program easier to read? What manual formatting changes do you think should be made to improve readability? Give function \code{gurka} a better name. Discuss readability with a teaching assistant."""),
+    // w01-intro-lab:506, printed "mentor"
+    """Diskutera gärna svaret med en handledare."""
+      -> ("""Discuss your answer with a teaching assistant."""),
+    // w01-intro-lab:541, printed "mentor"
+    """Om du vill jobba med att hjälpa skolbarn att lära sig programmera med Kojo, kontakta \url{http://www.vattenhallen.lth.se} och anmäl ditt intresse att vara handledare."""
+      -> ("""If you want to work on helping schoolchildren learn programming with Kojo, contact \url{http://www.vattenhallen.lth.se} and express your interest in being a teaching assistant."""),
+    // w02-programs-lab-dod:171, printed "instructor"
+    """Nedanstående uppgifter krävs inte för att bli godkänd på laborationen, utan finns för dig som vill ha en extra utmaning. Kika gärna på dem och se om någon verkar intressant! I annat fall är du klar med laborationen och kan redovisa den för handledaren."""
+      -> ("""The following exercises are not required to pass the lab, but are provided for those who want an extra challenge. Please feel free to take a look at them and see if any seem interesting! Otherwise, you are done with the lab and can present it to the teaching assistant."""),
+    // w03-functions-exercise:209, printed "instructor"
+    """I ett tredje fönster har jag en terminal med kompilering i \textit{watch mode}, se appendix \ref{appendix:build-scala-cli-watch-mode}. Fråga en handledare om hur du kan arbeta effektivt med stegvisa experimentering i REPL för att bygga upp ett allt större program i små steg."""
+      -> ("""In a third window, I have a terminal with compilation in \textit{watch mode}, see appendix \ref{appendix:build-scala-cli-watch-mode}. Ask a teaching assistant about how you can work effectively with step-by-step experimentation in REPL to build up a larger program in small steps."""),
+    // w03-functions-exercise:395, printed "mentor"
+    """Diskutera med handledare hur du kan ha nytta av en stack trace när du felsöker."""
+      -> ("""Discuss with your teaching assistant how you can benefit from a stack trace when debugging."""),
+    // w07-sequences-lab:154, printed "mentor"
+    """Diskutera med handledare vid redovisningen vilka fördelarna med att använda specifika uppräknade värden med \code{enum} i stället för allmänna heltal och strängar."""
+      -> ("""Discuss with your teaching assistant during the presentation the advantages of using specific enumerated values with \code{enum} instead of general integers and strings."""),
+    // w07-sequences-lab:156, printed "mentor"
+    """Diskutera med handledare vid redovisningen fördelar och nackdelar med att använda \code{lazy val} i stället för \code{val} eller \code{def} i en oföränderlig klass."""
+      -> ("""Discuss with your teaching assistant during the presentation the advantages and disadvantages of using \code{lazy val} instead of \code{val} or \code{def} in an immutable class."""),
+    // w09-setmap-lab-dod:159, printed "mentor"
+    """När alla stegen är gjorda på hemsidan ska det vara fritt fram att börja använda git och arbeta mot GitHub utan att behöva uppge användarnamn och lösenord. Var inte rädd att fråga din handledare om du fastnar vid något av stegen."""
+      -> ("""When all the steps on the website are completed, it should be free to start using git and working against GitHub without having to provide usernames and passwords. Don't hesitate to ask your teaching assistant if you get stuck at any of the steps."""),
+    // course-instructions:28, printed "mentor"
+    """Ni ska upprätta ett samarbetskontrakt redan under första veckan och visa för en handledare. Alla gruppmedlemmarna ska skriva under kontraktet. Handledaren ska också skriva under som bekräftelse på att ni visat kontraktet."""
+      -> ("""You should establish a cooperation agreement during the first week and show it to a teaching assistant. All group members should sign the contract. The teaching assistant should also sign as confirmation that you have shown the agreement."""),
+    // course-instructions:107, printed "handler"
+    """Under varje läsperiodsvecka finns ett flertal resurstider i schemat. Det finns minst en tid som passar din schemagrupp, men du får gärna gå på andra och/eller flera tider i mån av plats. Resurstiderna är schemalagda i datorsal med Linuxdatorer och i varje sal finns en handledare som är redo att svara på dina frågor."""
+      -> ("""During each reading period week, there are several tutorials in the schedule. There is at least one time that fits your schedule group, but you may attend other and/or multiple times as space allows. The tutorials are scheduled in computer rooms with Linux computers, and a teaching assistant is present in each room ready to answer your questions."""),
+    // course-instructions:112, printed "advisor"
+    """Syfte}. Resurstiderna är primärt till för att hjälpa dig vidare om du kör fast med övningarna eller laborationsförberedelserna, men du får fråga om vad som helst som rör kursen i den mån handledaren kan svara och hinner med."""
+      -> ("""Purpose}. The tutorials are primarily intended to help you if you get stuck with the exercises or lab preparations, but you may ask about anything related to the course as long as the teaching assistant can answer and has time."""),
+    // course-instructions:119, printed "instructor"; also "on a make-up day" (resurstid)
+    """Men om du varit sjuk eller ej blivit godkänd på någon enstaka laboration kan du, om handledaren så hinner, be att få redovisa din restlaboration på en resurstid."""
+      -> ("""But if you have been sick or not passed any single lab, you can, if the teaching assistant has time, ask to present your remaining lab at a tutorial."""),
+    // course-instructions:121, printed "instructor"
+    """Håll detta uppdaterat allteftersom du genomför övningarna och visa protokollet när du frågar om hjälp av handledare."""
+      -> ("""Keep this updated as you perform the exercises and show the log when asking for help from the teaching assistant."""),
+    // course-instructions:121, printed "instructor"
+    """Då blir det lättare för handledaren att se vilka kunskaper du förvärvat hittills och anpassa dialogen därefter."""
+      -> ("""It becomes easier for the teaching assistant to see what skills you have acquired so far and adapt the dialogue thereafter."""),
+    // course-instructions:139, printed "handler's"; also "for the handler's request" (på begäran = on request)
+    """Under redovisningen ska du för handledare på begäran ingående förklara din individuella lösning och de begrepp som ingår i lärandemålen."""
+      -> ("""During the presentation, you must, at the teaching assistant's request, explain in detail your individual solution and the concepts that are part of the learning objectives."""),
+    // course-instructions:142, printed "mentor"
+    """Du ska därför stänga av tillägget Copilot i VS Code \footnote{\url{https://stackoverflow.com/questions/75377406}} -- fråga gärna en handledare om hjälp om hur detta går till."""
+      -> ("""You should therefore turn off the Copilot extension in VS Code \footnote{\url{https://stackoverflow.com/questions/75377406}} -- feel free to ask a teaching assistant for help with how this is done."""),
+    // course-instructions:147, printed "mentor"
+    """Ta hjälp av en kamrat eller en handledare under resurstiderna om det dyker upp några frågor under ditt förberedelsearbete."""
+      -> ("""Seek help from a peer or teaching assistant during office hours if you encounter any questions during your preparation work."""),
+    // course-instructions:158, printed "mentor"
+    """Om du behöver hjälp att komma ikapp efter sjukdom, kom till en eller flera resurstider och prata med en handledare."""
+      -> ("""If you need help to keep up after illness, come to one or more tutorials and talk with a teaching assistant."""),
+    // course-instructions:160, printed "lab instructor"
+    """Denna symbol indikerar att du ska skriva ner och spara ett resultat som du behöver senare, och/eller som du ska visa upp för labbhandledaren vid en efterföljande kontrollpunkt eller vid den avslutande redovisningen."""
+      -> ("""This symbol indicates that you should write down and save a result that you will need later, and/or that you should show to the lab teaching assistant at a subsequent checkpoint or during the final presentation."""),
+    // course-instructions:162, printed "supervisor"
+    """Detta innebär att du nått en kontrollpunkt där du ska diskutera dina resultat med en handledare."""
+      -> ("""This means that you have reached a checkpoint where you should discuss your results with a teaching assistant."""),
+    // course-instructions:162, printed "supervisor"
+    """Om det är lång väntan innan  handledaren kan komma så är det ok att ändå gå vidare, men glöm inte att senare diskutera med handledaren så att ni gemensamt säkerställer att du förstått alla delresultat."""
+      -> ("""If there is a long wait before the teaching assistant can come, it's okay to proceed for now, but don't forget to later discuss with the teaching assistant so that you and they collectively ensure you have understood all the partial results."""),
+    // course-instructions:162, printed "mentor"
+    """Dialogen med din handledare är en viktig chans till återkoppling på din kod -- ta vara på den!"""
+      -> ("""The dialogue with your teaching assistant is an important chance for feedback on your code -- seize it!"""),
+    // course-instructions:172, printed "supervisor"
+    """Du kan också i samråd med en handledare definiera en egen projektuppgift, men innan du börjar på en egendefinierad projektuppgift ska en skriftlig beskrivning av uppgiften godkännas av handledare i god tid innan redovisningstillfället."""
+      -> ("""You can also, in consultation with a teaching assistant, define your own project task, but before you start on a self-defined project task, a written description of the task should be approved by the teaching assistant well in advance of the submission deadline."""),
+    // course-instructions:175, printed "advisor"
+    """Anvisningarna 1 och 2 för laborationer (se avsnitt \ref{section:labs}) gäller också för projektuppgiften: den är \textbf{obligatorisk} och arbetet ska ske \textbf{individuellt}.""" + "\n" + """Du får diskutera din projektuppgift på ett övergripande plan med andra och du kan be om hjälp av handledare på resurstid med enskilda detaljer om du kör fast, men lösningen ska vara \emph{din} och du ska ha skrivit hela programmet själv."""
+      -> ("""Instructions 1 and 2 for labs (see section \ref{section:labs}) also apply to the project assignment: it is \textbf{obligatory} and the work should be done \textbf{individually}.""" + "\n" + """You may discuss your project assignment on a general level with others, and you can ask for help from a teaching assistant during tutorial with individual details if you are stuck, but the solution should be \emph{your own} and you should have written the entire program yourself."""),
+    // course-instructions:180, printed "mentor"
+    """Det är viktigt att du tänker igenom omfattningen noga, i förhållande till ditt val av projektuppgift, gärna utifrån din självinsikt om vad du behöver träna på. Diskutera gärna med en handledare hur du använder projektuppgiften på bästa sätt för ditt lärande."""
+      -> ("""Discuss how you can best utilize the project assignment for your learning with a teaching assistant."""),
+    // course-instructions:186, printed "mentor"; also "Reduction" (redovisning = presentation)
+    """Redovisning}.""" + "\n" + """Vid redovisningen använder du tiden med handledaren till att gå igenom din lösning, redogöra för hur din kod fungerar samt diskutera för- och nackdelar med ditt angreppssätt."""
+      -> ("""Presentation}.""" + "\n" + """At the presentation, use the time with the teaching assistant to go through your solution, explain how your code works, and discuss the pros and cons of your approach."""),
+    // lect-w01-about:513, printed "instructors"
+    """Laborationer}: \Alert{obligatoriska}, sätta samman teorins delar i ett större program; lösningar redovisas för handledare; gk på alla för att få munta."""
+      -> ("""Laboratory Sessions}: \Alert{mandatory}, combining the parts of the theory into a larger program; solutions are presented to teaching assistants; gk (grade) on all to pass."""),
+    // lect-w01-about:515, printed "instructor"
+    """Resurstider}: få hjälp med övningar och laborationsförberedelser av handledare, fråga vad du vill."""
+      -> ("""Resource Hours}: get help with exercises and lab preparations from a teaching assistant, ask what you want."""),
+    // lect-w01-about:522, printed "supervisor"
+    """Individuell projektuppgift}: \Alert{obligatorisk}, du visar att du kan skapa ett större program självständigt; redovisas för handledare."""
+      -> ("""Individual project assignment}: \Alert{mandatory}, you demonstrate your ability to create a larger program independently; report to the teaching assistant."""),
+    // lect-w01-about:739, printed "instructors"
+    """Kom till \Emph{resurstiderna} och få hjälp och tips av handledare och kurskamrater på \Alert{onsdag--torsdag}."""
+      -> ("""Come to \Emph{tutorials} and get help and tips from teaching assistants and coursemates at \Alert{Wednesday--Thursday}."""),
+    // lect-w01-about:756, printed "instructor"
+    """Lärare (föreläsare, handledare) och kursmaterialet är bästa källan."""
+      -> ("""The teacher (lecturer, teaching assistant) and the course materials are the best source."""),
+    // lect-w01-about:767, printed "instructor"
+    """Dina labbförberedelser kontrolleras av handledare under labben."""
+      -> ("""Your lab preparations are checked by the teaching assistant during the lab."""),
+    // lect-w01-about:774, printed "supervisor"
+    """Håll ditt \Emph{framstegsprotokoll} uppdaterat på \Alert{papper} med handledarunsderskrifter."""
+      -> ("""Keep your \Emph{progress log} updated on \Alert{paper} with teaching assistant signatures."""),
+    // lect-w01-intro:377, printed "instructor"; also "about tutorial"
+    """Fråga handledare på resurstid."""
+      -> ("""Ask a teaching assistant at a help session."""),
+    // lect-w11-project-assignment:74, printed "instructor", "mentor", "mentors"
+    """Diskutera med en handledare och dokumentera egna uppgiften och dess omfattning och relation till lärandemålen i kursen så att andra handledare och kursansvarig kan förstå varför projektet passar i kursen."""
+      -> ("""Discuss your task with a teaching assistant and document the task, its scope, and its relationship to the learning objectives of the course so that other teaching assistants and the course coordinator can understand why the project fits in the course."""),
+    // lect-w11-project-assignment:75, printed "supervisor"
+    """Du måste få OK från en handledare innan du startar egendefinierat projekt."""
+      -> ("""You must get an OK from a teaching assistant before you start self-defined project."""),
+    // lect-w11-project-assignment:159, printed "supervisor"
+    """Det muntliga provet tar mellan 10 och 30 min beroende på hur många frågor handledare behöver ställa för att kunna kan avgöra om du har tillräcklig förståelse. Vid osäkerheter tar kursansvarig över."""
+      -> ("""The oral exam takes between 10 and 30 minutes depending on how many questions the teaching assistant needs to ask to be able to determine if you have sufficient understanding. In case of uncertainty, the course coordinator takes over."""),
+    // lect-w11-project-assignment:160, printed "instructor"
+    """Enda tillåtna hjälpmedel: snabbref, och på anmodan av handledare även REPL. Medtag papper och penna!"""
+      -> ("""Allowed aids: cheat sheet, and upon request from the teaching assistant also REPL. Bring paper and pen!"""),
   )
