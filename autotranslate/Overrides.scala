@@ -4377,9 +4377,6 @@ Digging tunnels and catching block worms give points.""",
     // The English edition rendered handledare as mentor, instructor, supervisor, lab assistant,
     // lab instructor, tutor, advisor and handler. Keys from the pipeline's own splitter; values are the
     // English the build printed, with only the rendering changed unless the comment says "also".
-    // old-classes-lab:244, printed "mentor"
-    """När det finns en handledare ledig, redovisa vad du åstadkommit. Vid väntetid, fortsätt med efterföljande uppgifter."""
-      -> ("""When there is a teaching assistant available, demonstrate what you have accomplished. During waiting time, continue with follow-up tasks."""),
     // w03-functions-lab:24, printed "instructor"
     """Under redovisningen av laborationen ska du redogöra för vilka programmeringskoncept du tränat på under utvecklingen av ditt textspel. Du ska också för handledaren beskriva hur du har förbättrat din kod genom den återkoppling du fått från någon som spelat ditt spel och läst koden."""
       -> ("""In the report of the lab, you should explain which programming concepts you have practiced during the development of your text game. You should also describe to the teaching assistant how you have improved your code through feedback received from someone who has played your game and read the code."""),
