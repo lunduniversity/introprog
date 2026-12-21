@@ -135,7 +135,33 @@ object Overrides:
     "Variansproblem -- tack kompilatorn!"     -> "Variance problem -- thanks to the compiler!", // varians = variance, not "variation"
     "Exempel: PolygonArray, ändring på plats" -> "Example: PolygonArray, in-place modification", // på plats = in place
     "Redovisning på schemalagd labbtid"   -> "Presentation at scheduled lab time",
-    "Alla obl. labbar ska vara gk innan munta." -> "All mandatory labs must be passed before the oral exam.", // gk = godkänd = passed, munta = oral exam, not "meeting"
+    "Alla obl. labbar ska vara gk innan munta." -> "Pass all mandatory labs before oral exam.", // gk = godkänd = passed, munta = oral exam, not "meeting"; shortened 2026-12-21 so the lect-w09-assigments overview slide fits (with "the oral exam" the line ended at the edge and TeX added an empty line; dropping "the" is enough)
+    // ── lect-w09-assigments overview slide (:9-38) ran ~3 lines off the bottom in English. It fits, as
+    // in Swedish, with the shorter sentence above, these two one-line lecture items, and the
+    // "Attend several help sessions if needed!" entry from the help-session PR (#1103); checked
+    // with all three ("info about the mandatory project" wrapped by one word, hence "mandatory project info").
+    // lect-w09-assigments:21, printed "Lecture Monday+Tuesday:" (wrapped to two lines)
+    """Förel. mån+tis: Arv och komposition, info om obligatoriska projektet."""
+      -> ("""Lecture Mon+Tue: Inheritance and composition, mandatory project info."""),
+    // lect-w09-assigments:28, printed "Lecture Monday+Tuesday:" (wrapped to two lines)
+    """Förel. mån+tis: Varians \& kontextparametrar, info om valfria tentan."""
+      -> ("""Lecture Mon+Tue: Variance \& context parameters, optional exam info."""),
+    // lect-w09-assigments:14, printed "Exercise lookup" (the "Prog:" was dropped)
+    """Prog: Övning \texttt{lookup}."""
+      -> ("""Prog: Exercise \texttt{lookup}."""),
+    // lect-w09-assigments:23 and :30: the unit starts inside \Emph{...}; both stayed Swedish
+    """Valfri} Lab \texttt{snake0} går över två veckor."""
+      -> ("""Optional} Lab \texttt{snake0} runs over two weeks."""),
+    """Valfri} Lab \texttt{snake1}  ."""
+      -> ("""Optional} Lab \texttt{snake1}  ."""),
+    // lect-w09-collections:397 and :409, code comments cut off at the slide edge
+    // ("the number of even n", "with toSeq it becomes what we wa")
+    "antalet jämna tal" -> "even numbers",
+    "med toSeq blir det som vi ville" -> "with toSeq, as we wanted",
+    // team-lab-prep-items:17 (in course-instructions, w10-inheritance-lab and the lect-w10 slides),
+    // printed "a \textbf{extra large assignment}"
+    """Grupplaborationen är en \textbf{extra stor uppgift} och grupparbetet behöver ledtid för att ni ska hinna koordinera er sinsemellan."""
+      -> ("""The group project is an \textbf{extra large assignment} and teamwork needs time for you to coordinate with each other."""),
 
     // ── kojo-commands: paddan = Kojo's TURTLE (the model gave pad / paddle / padd / paddan, and twitch / Lage);
     //    keys from unit-probe, one unit per table row; "the turtle" as in the w01 overrides further down ──
