@@ -1537,7 +1537,7 @@ Compile and run the program repeatedly with different input until all branches i
     "pluggkvällar" -> "study evenings",
     "Kom till studierådets pluggkväll!" -> "Come to the study council's study evening!",
     "få hjälp på resurstid och redovisa helst på resurstid (eller labbtid, om handledaren har tid över)"
-      -> "get help during help sessions (resurstid) and preferably present during help sessions (or lab time, if the teaching assistant has time to spare)",
+      -> "get help during help sessions and preferably present during help sessions (or lab time, if the teaching assistant has time to spare)",
     "Du får individuell hjälp på resurtider och labbar. Du ska gå på all schemalagd undervisning för att klara kursen och lära till max!"
       -> "You get individual help at help sessions and labs. You should attend all scheduled teaching in order to pass the course and learn as much as possible!",
     "Övningsuppgifterna i kompendiet är mer helteckande, med utförligare uppgiftsbeskrivningar och förklaringar i facit etc. Plugga i kompendiet!"
@@ -4457,13 +4457,13 @@ Digging tunnels and catching block worms give points.""",
       -> ("""You should establish a cooperation agreement during the first week and show it to a teaching assistant. All group members should sign the contract. The teaching assistant should also sign as confirmation that you have shown the agreement."""),
     // course-instructions:107, printed "handler"
     """Under varje läsperiodsvecka finns ett flertal resurstider i schemat. Det finns minst en tid som passar din schemagrupp, men du får gärna gå på andra och/eller flera tider i mån av plats. Resurstiderna är schemalagda i datorsal med Linuxdatorer och i varje sal finns en handledare som är redo att svara på dina frågor."""
-      -> ("""During each reading period week, there are several tutorials in the schedule. There is at least one time that fits your schedule group, but you may attend other and/or multiple times as space allows. The tutorials are scheduled in computer rooms with Linux computers, and a teaching assistant is present in each room ready to answer your questions."""),
+      -> ("""During each reading period week, there are several help sessions in the schedule. There is at least one time that fits your schedule group, but you may attend other and/or multiple times as space allows. The help sessions are scheduled in computer rooms with Linux computers, and a teaching assistant is present in each room ready to answer your questions."""),
     // course-instructions:112, printed "advisor"
     """Syfte}. Resurstiderna är primärt till för att hjälpa dig vidare om du kör fast med övningarna eller laborationsförberedelserna, men du får fråga om vad som helst som rör kursen i den mån handledaren kan svara och hinner med."""
-      -> ("""Purpose}. The tutorials are primarily intended to help you if you get stuck with the exercises or lab preparations, but you may ask about anything related to the course as long as the teaching assistant can answer and has time."""),
+      -> ("""Purpose}. The help sessions are primarily intended to help you if you get stuck with the exercises or lab preparations, but you may ask about anything related to the course as long as the teaching assistant can answer and has time."""),
     // course-instructions:119, printed "instructor"; also "on a make-up day" (resurstid)
     """Men om du varit sjuk eller ej blivit godkänd på någon enstaka laboration kan du, om handledaren så hinner, be att få redovisa din restlaboration på en resurstid."""
-      -> ("""But if you have been sick or not passed any single lab, you can, if the teaching assistant has time, ask to present your remaining lab at a tutorial."""),
+      -> ("""But if you have been sick or not passed any single lab, you can, if the teaching assistant has time, ask to present your remaining lab at a help session."""),
     // course-instructions:121, printed "instructor"
     """Håll detta uppdaterat allteftersom du genomför övningarna och visa protokollet när du frågar om hjälp av handledare."""
       -> ("""Keep this updated as you perform the exercises and show the log when asking for help from the teaching assistant."""),
@@ -4478,10 +4478,10 @@ Digging tunnels and catching block worms give points.""",
       -> ("""You should therefore turn off the Copilot extension in VS Code \footnote{\url{https://stackoverflow.com/questions/75377406}} -- feel free to ask a teaching assistant for help with how this is done."""),
     // course-instructions:147, printed "mentor"
     """Ta hjälp av en kamrat eller en handledare under resurstiderna om det dyker upp några frågor under ditt förberedelsearbete."""
-      -> ("""Seek help from a peer or teaching assistant during office hours if you encounter any questions during your preparation work."""),
+      -> ("""Seek help from a peer or teaching assistant during the help sessions if you encounter any questions during your preparation work."""),
     // course-instructions:158, printed "mentor"
     """Om du behöver hjälp att komma ikapp efter sjukdom, kom till en eller flera resurstider och prata med en handledare."""
-      -> ("""If you need help to keep up after illness, come to one or more tutorials and talk with a teaching assistant."""),
+      -> ("""If you need help to keep up after illness, come to one or more help sessions and talk with a teaching assistant."""),
     // course-instructions:160, printed "lab instructor"
     """Denna symbol indikerar att du ska skriva ner och spara ett resultat som du behöver senare, och/eller som du ska visa upp för labbhandledaren vid en efterföljande kontrollpunkt eller vid den avslutande redovisningen."""
       -> ("""This symbol indicates that you should write down and save a result that you will need later, and/or that you should show to the lab teaching assistant at a subsequent checkpoint or during the final presentation."""),
@@ -4499,7 +4499,7 @@ Digging tunnels and catching block worms give points.""",
       -> ("""You can also, in consultation with a teaching assistant, define your own project task, but before you start on a self-defined project task, a written description of the task should be approved by the teaching assistant well in advance of the submission deadline."""),
     // course-instructions:175, printed "advisor"
     """Anvisningarna 1 och 2 för laborationer (se avsnitt \ref{section:labs}) gäller också för projektuppgiften: den är \textbf{obligatorisk} och arbetet ska ske \textbf{individuellt}.""" + "\n" + """Du får diskutera din projektuppgift på ett övergripande plan med andra och du kan be om hjälp av handledare på resurstid med enskilda detaljer om du kör fast, men lösningen ska vara \emph{din} och du ska ha skrivit hela programmet själv."""
-      -> ("""Instructions 1 and 2 for labs (see section \ref{section:labs}) also apply to the project assignment: it is \textbf{obligatory} and the work should be done \textbf{individually}.""" + "\n" + """You may discuss your project assignment on a general level with others, and you can ask for help from a teaching assistant during tutorial with individual details if you are stuck, but the solution should be \emph{your own} and you should have written the entire program yourself."""),
+      -> ("""Instructions 1 and 2 for labs (see section \ref{section:labs}) also apply to the project assignment: it is \textbf{obligatory} and the work should be done \textbf{individually}.""" + "\n" + """You may discuss your project assignment on a general level with others, and you can ask for help from a teaching assistant at a help session with individual details if you are stuck, but the solution should be \emph{your own} and you should have written the entire program yourself."""),
     // course-instructions:180, printed "mentor"
     """Det är viktigt att du tänker igenom omfattningen noga, i förhållande till ditt val av projektuppgift, gärna utifrån din självinsikt om vad du behöver träna på. Diskutera gärna med en handledare hur du använder projektuppgiften på bästa sätt för ditt lärande."""
       -> ("""Discuss how you can best utilize the project assignment for your learning with a teaching assistant."""),
@@ -4511,13 +4511,13 @@ Digging tunnels and catching block worms give points.""",
       -> ("""Laboratory Sessions}: \Alert{mandatory}, combining the parts of the theory into a larger program; solutions are presented to teaching assistants; gk (grade) on all to pass."""),
     // lect-w01-about:515, printed "instructor"
     """Resurstider}: få hjälp med övningar och laborationsförberedelser av handledare, fråga vad du vill."""
-      -> ("""Resource Hours}: get help with exercises and lab preparations from a teaching assistant, ask what you want."""),
+      -> ("""Help Sessions}: get help with exercises and lab preparations from a teaching assistant, ask what you want."""),
     // lect-w01-about:522, printed "supervisor"
     """Individuell projektuppgift}: \Alert{obligatorisk}, du visar att du kan skapa ett större program självständigt; redovisas för handledare."""
       -> ("""Individual project assignment}: \Alert{mandatory}, you demonstrate your ability to create a larger program independently; report to the teaching assistant."""),
     // lect-w01-about:739, printed "instructors"
     """Kom till \Emph{resurstiderna} och få hjälp och tips av handledare och kurskamrater på \Alert{onsdag--torsdag}."""
-      -> ("""Come to \Emph{tutorials} and get help and tips from teaching assistants and coursemates at \Alert{Wednesday--Thursday}."""),
+      -> ("""Come to the \Emph{help sessions} and get help and tips from teaching assistants and coursemates at \Alert{Wednesday--Thursday}."""),
     // lect-w01-about:756, printed "instructor"
     """Lärare (föreläsare, handledare) och kursmaterialet är bästa källan."""
       -> ("""The teacher (lecturer, teaching assistant) and the course materials are the best source."""),
@@ -4542,4 +4542,60 @@ Digging tunnels and catching block worms give points.""",
     // lect-w11-project-assignment:160, printed "instructor"
     """Enda tillåtna hjälpmedel: snabbref, och på anmodan av handledare även REPL. Medtag papper och penna!"""
       -> ("""Allowed aids: cheat sheet, and upon request from the teaching assistant also REPL. Bring paper and pen!"""),
+
+    // ── resurstid = "help session(s)", kursansvarig = "course coordinator" (BR on #1102, 2026-12-20) ──
+    // Most resurstid units are fixed by the "resource time" term rule in Main.scala (enChrome); these
+    // are the units the model rendered some other way, or where the rule's output reads badly.
+    // w10-inheritance-lab:70 (table caption), printed "course responsible"
+    """Om du har särskilda skäl kan du efter godkännande från kursansvarig göra labben enskilt."""
+      -> ("""If you have special reasons, you can do the lab individually after approval from the course coordinator."""),
+    // oral-test:5, printed "course responsible"
+    """Om det visar sig oklart huruvida du uppnått godkänd förståelse kan du behöva komplettera ditt muntliga prov. Kontakta kursansvarig för information om omprov."""
+      -> ("""If it is unclear whether you have achieved satisfactory understanding, you may need to complete your oral exam. Contact the course coordinator for information about retakes."""),
+    // lect-w01-dod-os:101, printed "Get help and present on tutorial"
+    """Få hjälp och redovisa på resurstid"""
+      -> ("""Get help and present at a help session"""),
+    // lect-w02-codestruct:1196 (starts inside \Alert{...}), printed "Code on tutorials}"
+    """Koda på resurstiderna} och få hjälp och tips!"""
+      -> ("""Code at the help sessions} and get help and tips!"""),
+    // lect-w02-how-to-study:14-16 (the unit spans the \end{itemize}), printed "continue on your own and with extra time"
+    """Komma in i kursens arbetsgång: förel. -> övn. -> labb""" + "\n" + """\end{itemize}""" + "\n" + """Om du inte hann klart labben, fortsätt på egen hand och på resurstid."""
+      -> ("""Get into the course workflow: lect. -> exer. -> lab""" + "\n" + """\end{itemize}""" + "\n" + """If you didn't finish the lab, continue on your own and at the help sessions."""),
+    // lect-w02-how-to-study:21, slide title, printed "Question on tutorials and labs"
+    """Fråga på resurstider och labbar"""
+      -> ("""Ask at help sessions and labs"""),
+    // lect-w02-how-to-study:81, printed "during office hours"
+    """Är det något i föreläsningsbilderna du inte förstår: ta upp det i samarbetsgrupperna eller på resurstiderna."""
+      -> ("""Is there something in the lecture slides you don't understand? Bring it up in the collaboration groups or at the help sessions."""),
+    // lect-w03-course-ombudsmen:14, slide title, printed "Course Advisor" (kursombud = course representatives)
+    """Kursombud"""
+      -> ("""Course Representatives"""),
+    // lect-w03-course-ombudsmen:17, printed "survey about course representative" (singular, no article)
+    """Om du är intresserad: fyll i \Alert{enkät} om \Emph{kursombud} i Canvas."""
+      -> ("""If you are interested: fill in the \Alert{survey} about \Emph{course representatives} on Canvas."""),
+    // lect-w03-course-ombudsmen:18, printed "course responsible person" (twice); plural, since line 20
+    // asks for at least four and they "chat with each other"
+    """Kursombud träffar vid behov kursansvarig på rast mellan föreläsningar eller chattar med varandra och kursansvarig på Discord \Emph{under kursens gång}."""
+      -> ("""Course representatives meet the course coordinator during breaks between lectures when needed, or chat with each other and the course coordinator on Discord \Emph{during the course}."""),
+    // lect-w03-course-ombudsmen:19, printed "course responsible"
+    """Kursombud träffar kursansvarig och programledning \Emph{efter kursen} och diskuterar \Alert{kursutvärderingen} CEQ."""
+      -> ("""Course representatives meet the course coordinator and programme management \Emph{after the course} and discuss \Alert{the course evaluation} CEQ."""),
+    // lect-w09-assigments:9, printed "\Emph{Tutorials}" (capitalised mid-sentence)
+    """Gå på \emph{flera} \Emph{resurstider} i veckan vid behov!"""
+      -> ("""Attend \emph{several} \Emph{help sessions} a week if needed!"""),
+    // lect-w13-on-demand:59 and lect-w14-final:99 (same unit), printed "Only tutorials scheduled for last week"
+    """Endast resurstider schemalagda sista veckan, se schema i TimeEdit."""
+      -> ("""Only help sessions are scheduled in the last week, see the schedule in TimeEdit."""),
+    // course-instructions:158, printed "\emph{course responsible person}"
+    """Sjukanmälan}. Om du är sjuk vid något laborationstillfälle måste du anmäla detta till \emph{kursansvarig} via mejl \emph{före} laborationen."""
+      -> ("""Reporting sick}. If you are sick for a lab session, you must report this to the \emph{course coordinator} by email \emph{before} the lab."""),
+    // course-instructions:158, printed "during office hours"
+    """Om du varit sjuk ska du försöka göra uppgiften på egen hand och sedan redovisa den vid nästa labbtillfälle eller resurstid."""
+      -> ("""If you have been sick, try to do the task on your own and then present it at the next lab session or help session."""),
+    // course-instructions:158, printed "the course responsible may decide"
+    """Om du uteblir utan att ha anmält sjukdom kan kursansvarig besluta att du får vänta till nästa läsår med redovisningen, och då får du inte något slutbetyg i kursen under innevarande läsår."""
+      -> ("""If you are absent without having reported sick, the course coordinator may decide that you have to wait until the next academic year to present, and then you will not get a final grade in the course during the current academic year."""),
+    // lect-w01-about:686 (starts inside \Alert{...}), printed "email the course responsible"
+    """Om arbetet i samarbetsgruppen inte fungerar ska ni mejla kursansvarig och boka mötestid för konsultation!"""
+      -> ("""If the work in the collaboration group is not working, email the course coordinator and book a time for a consultation!"""),
   )

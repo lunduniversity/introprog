@@ -195,11 +195,13 @@ object Main:
     "{Övn}"                                      -> "{Exc}",
     // "resurstid" is the course-admin term for scheduled, TA-staffed sessions in booked computer rooms
     // (parallel to "Labs"). The model rendered it literally as "Resource Time(s)" — wrong/cryptic in
-    // English. Deterministic term fix to "Tutorial(s)" everywhere (plural handled by the trailing 's';
-    // verified all "resource time" occurrences are this term, none legitimate). See \label{section:tutorials}.
-    "Resource Time"                              -> "Tutorial",
-    "Resource time"                              -> "Tutorial",
-    "resource time"                              -> "tutorial",
+    // English. Deterministic term fix to "Help Session(s)" everywhere (BR on #1102, 2026-12-20; it was
+    // "Tutorial(s)" before). One pair per capitalisation, since .replace is case-sensitive: Title Case
+    // (headings), sentence start, mid-sentence. Plurals ride on the trailing 's'. Verified all
+    // "resource time" occurrences are this term. The label stays \label{section:tutorials}.
+    "Resource Time"                              -> "Help Session",
+    "Resource time"                              -> "Help session",
+    "resource time"                              -> "help session",
     // inline hint labels `\emph{Ledtråd.}` / `\emph{Ledtråd:}` in exercise modules — the model leaves the
     // short label Swedish. Brace-delimited so we don't touch lowercase prose "ledtråd" (= a clue). (The
     // bold `\hint` macro label is clamped in compendium.cls instead.)
