@@ -4580,9 +4580,10 @@ Digging tunnels and catching block worms give points.""",
     // lect-w03-course-ombudsmen:19, printed "course responsible"
     """Kursombud träffar kursansvarig och programledning \Emph{efter kursen} och diskuterar \Alert{kursutvärderingen} CEQ."""
       -> ("""Course representatives meet the course coordinator and programme management \Emph{after the course} and discuss \Alert{the course evaluation} CEQ."""),
-    // lect-w09-assigments:9, printed "\Emph{Tutorials}" (capitalised mid-sentence)
+    // lect-w09-assigments:9, printed "\Emph{Tutorials}" (capitalised mid-sentence); "i veckan" is left
+    // out so the overview slide's second line fits (help sessions are weekly anyway)
     """Gå på \emph{flera} \Emph{resurstider} i veckan vid behov!"""
-      -> ("""Attend \emph{several} \Emph{help sessions} a week if needed!"""),
+      -> ("""Attend \emph{several} \Emph{help sessions} if needed!"""),
     // lect-w13-on-demand:59 and lect-w14-final:99 (same unit), printed "Only tutorials scheduled for last week"
     """Endast resurstider schemalagda sista veckan, se schema i TimeEdit."""
       -> ("""Only help sessions are scheduled in the last week, see the schedule in TimeEdit."""),
