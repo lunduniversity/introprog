@@ -1003,6 +1003,22 @@ object Overrides:
     // now, so nothing here forces a translation of the key name any more.
     """Där används tecknet \texttt{\^{}} (den lilla \enquote{hatten} vid sidan om \commandchar{Enter}) för att betyda Ctrl-knappen.""" ->
       """There, the symbol \texttt{\^{}} (the small \enquote{hat} next to \commandchar{Enter}) is used to mean the Ctrl button.""",
+    // ── lect-w01-dod-os: the first dod lecture ──
+    // :99, printed "Tell me (dead)": dod is the course part's abbreviation, not död; "Tell me" is
+    // parallel with the next line's "Tell Björn (prog)", as the two "Meddela" lines are in Swedish
+    "Meddela mig (dod)" -> "Tell me (dod)",
+    // :187, printed "Elbow measurement or handspan": handuppräckning = a show of hands
+    "Mentimeter eller handuppräckning" -> "Mentimeter or a show of hands",
+    // :306, printed "Top-level directory (checkpoint)": `..` is the parent directory, punktpunkt = dotdot
+    "Överordnad katalog (punktpunkt)" -> "Parent directory (dotdot)",
+    // ── w02-programs-lab-dod: the c3pu machine-code lab ──
+    // :81-82, printed "Notation in the documentation" / "In the tutorial": handledningen = these lab instructions
+    "Notation i handledningen" -> "Notation in these instructions",
+    "I handledningen behöver vi ibland kunna referera till register och minnesplatser." ->
+      "In these instructions, we sometimes need to refer to registers and memory locations.",
+    // :82, stayed Swedish (the cache row is an identity row)
+    """Registerna i \CPUprogname{} har index 0--7, men refereras typiskt till med sina namn:""" ->
+      """The registers in \CPUprogname{} have indices 0--7, but are typically referred to by their names:""",
     // ── w09-setmap-lab-dod: the rest of the Git/SSH lab (the nano entry above is in the same file) ──
     // `Retur` is the Swedish key name; the English edition says Enter.
     """Om du råkat öppna texteditorn \code{vim} (t.ex. genom att göra en git commit utan att ha ställt in en annan editor) kan du stänga den genom att skriva \code{:q} (kolon följt av \code{q}) och sedan trycka \code{Retur}. Om du redan provat annat kan du ha kommit in i något av Vims olika lägen.""" ->
