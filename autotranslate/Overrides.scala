@@ -933,6 +933,14 @@ object Overrides:
       """A \Emph{key-value table} is a kind of generalised vector where you can ''index'' with an arbitrary type.""",
     // Slide title at lect-w09-collections.tex:748, rendered "methods zipWithIndex, groupBy" (lowercase).
     """Metoderna zipWithIndex, groupBy""" -> """The methods zipWithIndex and groupBy""",
+    // "Method sliding" -> "The method sliding", like its neighbours 9.1.2 and 9.1.29. The slide title
+    // (lect-w09-collections.tex:727, `Metoden \texttt{sliding}`) splits into the bare unit `Metoden`;
+    // unit-probe over every .tex under slides/ and compendium/ finds no other unit that is exactly
+    // this word. The two \WHAT task titles (and their appendix-L solution headings) are
+    // w09-setmap-exercise.tex:390 and w06-patterns-exercise.tex:1050.
+    "Metoden" -> "The method",
+    """Metoden \code{sliding}.""" -> """The method \code{sliding}.""",
+    """Metoden \code{equals}.""" -> """The method \code{equals}.""",
     // lect-w09-serialize.tex:10. The \Alert argument is translated as a unit of its own, so the model
     // capitalized it mid-sentence: "…from a file, and Recreate objects in memory".
     """återskapa objekt""" -> """recreate objects""",
