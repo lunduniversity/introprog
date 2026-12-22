@@ -1527,6 +1527,17 @@ Compile and run the program repeatedly with different input until all branches i
       -> "Pay by Swish on collection, per the instructions in Canvas.", // Swish is a payment app; the model dropped paying entirely
     "UTHÄMTNING av beställda men ej uthämtade bokpaket sker på CS expedition 2:a vån E:2179 (ovanför E:B) på föreläsningsraster."
       -> "COLLECTION of ordered but uncollected book packages takes place at the CS office, 2nd floor E:2179 (above E:B), during lecture breaks.", // raster = breaks, not "hours"
+    // lect-w03-course-ombudsmen.tex:5, slide title, printed "Fetch ordered book packages, quick delivery!":
+    // snabbref is the quick reference card that comes with the study guide, not a delivery
+    "Hämta beställda bokpaket, snabbref!"
+      -> "Pick up your ordered book package and quick reference!",
+    // lect-w03-course-ombudsmen.tex:7, printed "your ordered print": trycksak = printed matter
+    """Du som \Alert{ännu inte} hämtat beställd trycksak:"""
+      -> """You who have \Alert{not yet} picked up your ordered printed matter:""",
+    // lect-w03-course-ombudsmen.tex:9, printed "Retrieved from Birger at the Computer Science expedition ...
+    // in the E-house": expedition = the department office; E-building as elsewhere in Overrides
+    """Hämtas hos Birger vid Datavetenskaps \Emph{expedition} på andra våningen i E-huset trapphus A"""
+      -> """Pick up from Birger at the Computer Science \Emph{department office} on the second floor of the E-building, stairwell A""",
     "Studievägledare finns också till er hjälp, alla ska delta i schemalagd ''Workshop'' med Tobias Björklund och Joakim Cao, se anslag i Canvas."
       -> "Study advisors are also there to help you; everyone should attend the scheduled ''Workshop'' with Tobias Björklund and Joakim Cao, see the notice in Canvas.", // studievägledare are advisors, not "tutors"
     "När: Tisdagar lunchtid 12:15-12:45" -> "When: Tuesdays at lunchtime 12:15-12:45", // the model dropped "När:"
