@@ -838,9 +838,8 @@ object CodeGlossary:
     // SCOPED, because `är`, `än`, `fler` and `fem` are ordinary Swedish words: elsewhere in code
     // regions they sit in pseudocode prose (`\Output{... om $xs$ är tom}`), in program output
     // (`Summan av de 1000 första talen är: 500500`) and in w07's `val fem = new Mutant(5)`.
-    // The ants-and-elephants twin of this sentence in lect-w09-collections needs the same pair
-    // of entries, but that file's perFileId entry is opened by #1032, so it waits for that PR
-    // rather than opening a second entry for the same file here.
+    // The ants-and-elephants twin of this sentence is in the lect-w09-collections entry below;
+    // there only the echo half is needed, because that literal is one string the cache translates.
     "w09-setmap-exercise" -> Map(
       "fem" -> "five", "gurkor" -> "cucumbers", "är" -> "are", "fler" -> "more",
       "än" -> "than", "fyra" -> "four", "tomater" -> "tomatoes",
@@ -1170,7 +1169,45 @@ object CodeGlossary:
     // already renders `hi`. Scoped and not global, because other files mix in compound literals
     // (`"hej 42"`, `"hej hej hemskt mycket hej"`, `"hej w!"`, `"hejsan"`) that a bare-token entry
     // cannot reach -- renaming the echo there would CREATE the desync instead of closing it.
-    "lect-w09-collections" -> Map("hej" -> "hi"),
+    // The sliding slide's "fem myror är fler än fyra elefanter" (lect-w09-collections.tex:747): the
+    // literal is already English via the cache ("five ants are more than four elephants"), but the
+    // echo and both sliding results printed the Swedish words. Marker probe via renderCodeIds: the
+    // seven words touch exactly :748 and :752-759 in this file, all of them this one demo.
+    // The colour-map slide (:553-569) printed `Map(cucumber -> grön, tomato -> red, aubergine -> lila)`
+    // under a literal reading "green", and the reversed values were the Swedish words backwards. The
+    // values are the ECHO half of the perFileCodeStr entry below; nörg/dör/alil become the reversed
+    // English words. Identifiers (Hans, 2026-12-22; open on #993 since 2026-12-09): färg -> colour,
+    // baklängesFärg -> backwardsColour (ratified baklänges -> backwards), ärGrönSak -> isGreen --
+    // not isVegetable, which would print a tomato and an aubergine as not vegetables. Marker probe:
+    // all eight touch only :553-569.
+    "lect-w09-collections" -> Map("hej" -> "hi",
+      "fem" -> "five", "myror" -> "ants", "är" -> "are", "fler" -> "more",
+      "än" -> "than", "fyra" -> "four", "elefanter" -> "elephants",
+      "färg" -> "colour", "baklängesFärg" -> "backwardsColour", "ärGrönSak" -> "isGreen",
+      "grön" -> "green", "lila" -> "purple", "nörg" -> "neerg", "dör" -> "der", "alil" -> "elprup",
+      // The zipWithIndex/groupBy slide (:770-791): the literal read "Knekt", "Dam", "Kung", "Ace" (only
+      // Äss had å/ä/ö for the cache) and the echo printed Äss. Names as proposed on #993 (second batch,
+      // 2026-12-09), decided by Hans 2026-12-22. `diceRolls`, plural: it is a Vector of rolls, unlike
+      // w03-functions-exercise's single `diceRoll`. Marker probe: all ten touch only :770-791.
+      "kort" -> "cards", "kortIndex" -> "cardIndex", "tärningskast" -> "diceRolls",
+      "grupperaStörreÄnFyra" -> "groupGreaterThanFour", "grupperaLika" -> "groupEqual",
+      "frekvens" -> "frequency",
+      "Knekt" -> "Jack", "Dam" -> "Queen", "Kung" -> "King", "Äss" -> "Ace",
+      // The letter-counting slide (:800-812), names decided by Hans 2026-12-22 (#993 second batch,
+      // except `ord`): `ord` -> `words`, the Swedish plural sense, and its split -> `splitWords`;
+      // `antal2` completes the pair with the global antal -> count; `sortedByCount`, because plain
+      // `sorted` would shadow the method on a slide about collection methods. Marker probe: all
+      // touch only :800-812.
+      "ord" -> "words", "uppdelad" -> "splitWords", "ordlängd" -> "wordLengths",
+      "ordlängdMap" -> "wordLengthMap", "grupperaEfterFörstaBokstav" -> "groupByFirstLetter",
+      "bokstäver" -> "letters", "antalX" -> "countX", "grupperade" -> "grouped",
+      "antal2" -> "count2", "sorterat" -> "sortedByCount", "vanligast" -> "mostCommon"),
+    // The file/web reading helpers (lect-w09-serialize.tex:23-36), names as proposed on #993 (second
+    // batch), decided by Hans 2026-12-22. fileName/encoding as in w09-setmap-exercise above. Marker
+    // probe: all six touch only :23-36.
+    "lect-w09-serialize" -> Map("läsFil" -> "readFile", "läsRaderFrånFil" -> "readLinesFromFile",
+      "läsWebbsida" -> "readWebPage", "läsRaderWebbsida" -> "readLinesFromWebPage",
+      "filnamn" -> "fileName", "kodning" -> "encoding"),
     // `kasta` (Task 8b's dice helper, `def kasta(n: Int)`, and its two calls in the solution REPL) -> roll,
     // approved by Hans 2026-12-10. Marker probe via renderCodeIds: in this file it touches exactly
     // :575 (inline), :577, :597, :600.
@@ -1291,6 +1328,15 @@ object CodeGlossary:
     "w04-objects-exercise" -> Map("Tre nyanser av brunt" -> "Three shades of brown",
       "Vad heter du?" -> "What is your name?",
       "lastKey == \\$w.lastKey" -> "lastKey == ${w.lastKey}"),
+    // The LITERAL half of the colour-map slide (lect-w09-collections:553, :563) whose echo is in
+    // perFileId above. `lila` has no å/ä/ö, so the cache never translated it. The four cards
+    // (:770, :775) are the literal half of the zipWithIndex slide.
+    "lect-w09-collections" -> Map("grön" -> "green", "lila" -> "purple",
+      "Knekt" -> "Jack", "Dam" -> "Queen", "Kung" -> "King", "Äss" -> "Ace",
+      // The letter-counting slide's tongue twister (:800). The cache gave "six cats in a cat nap
+      // seven sailors": not a tongue twister, and one `x` for the `countX` the slide computes. This
+      // one has two x's and repeated first letters for groupByFirstLetter (proposed on #993).
+      "sex laxar i en laxask sju sjösjuka sjömän" -> "the sixth sick sheikh's sixth sheep's sick"),
     // the LITERAL half of the sliding-window sentence whose echo is in perFileId above, entered
     // as a pair so the Vector being built and the Vector printed back cannot drift apart again.
     // `är` and `än` are already English here via the global cache, which is precisely what made

@@ -1040,6 +1040,10 @@ object Overrides:
     """Läsa}: avgöra medlemskap""" -> """Read}: determine membership""",
     """Kallas även \href{https://sv.wikipedia.org/wiki/Hashtabell}{\Emph{hashtabell}} , \Emph{lexikon}  eller \Emph{mapp}  (det blir lätt sammanblandning med metoden \code{map}).""" ->
       """Also called \href{https://en.wikipedia.org/wiki/Hash_table}{\Emph{hash table}}, \Emph{dictionary} or \Emph{map} (easily confused with the method \code{map}).""",
+    // Code comment at lect-w09-collections.tex:809, printed "parameter unpacking": keep the Scala 3
+    // feature name the Swedish uses (the slide links dotty's parameter-untupling page).
+    """samma som ovan men utnyttjar "parameter untupling":""" ->
+      """the same as above but uses "parameter untupling":""",
 
     // ── lect-w09-dod-git: version control with Git ──
     // The slide's `block` titles are not units; they are clamped in the .tex instead.
