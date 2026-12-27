@@ -155,6 +155,7 @@ object Main:
     "Arv och komposition, info om projektet"         -> "Inheritance and composition, project information",
     "Sekvenser och enumerationer, typsättning"       -> "Sequences and enumerations, typesetting",
     "MUNTLIGT PROV"                                  -> "ORAL EXAM",
+    "VALFRI TENTAMEN"                                -> "OPTIONAL WRITTEN EXAM", // as the "Optional written exam" section
     "REPETITION"                                     -> "REVIEW",
     "PROJEKT"                                        -> "PROJECT",
     // ── older names, still used by the slide decks' \veckotema titles (slides/lect-wNN.tex):
