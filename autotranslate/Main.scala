@@ -102,6 +102,7 @@ object Main:
     * `{compendium/examples/X}` -> `compendium/examples-en/X`. */
   def redirectExampleLinks(tex: String): String =
     tex.replace("europa.txt", "europe.txt") // w09: same data with English names, hosted beside europa.txt
+      .replace("skattkammaron.txt", "treasureisland.txt") // w09 lab: the original book, hosted beside it
       .replace("/master/compendium/examples/", "/master/compendium/examples-en/")
       .replace("{compendium/examples/", "{compendium/examples-en/")
 

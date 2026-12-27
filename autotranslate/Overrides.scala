@@ -1120,6 +1120,20 @@ object Overrides:
       """A \emph{commit} is a \emph{snapshot} of the project at a specific point in time.""",
 
     // ── w09-setmap-exercise and w09-setmap-lab ──
+    // w09-setmap-lab, wrong in the cache: "Inför" read as "before", and the isLetter condition was reversed
+    """Testa noga så att din \code{FreqMapBuilder} fungerar korrekt.""" ->
+      """Test thoroughly to make sure that your \code{FreqMapBuilder} works correctly.""",
+    """byta ut alla tecken i \code{source} för vilka \code{isLetter} är falskt mot""" ->
+      """replace all characters in \code{source} for which \code{isLetter} is false with""",
+    "Näst vanligast?" -> "Second most common?",
+    """Inför värdet \code{lazy val wordFreq2}. Den ska ge samma resultat som \code{wordFreq} men men implementeras med hjälp av \code{groupBy} och \code{map} i stället för \code{FreqMapBuilder}.""" ->
+      """Introduce the value \code{lazy val wordFreq2}. It should give the same result as \code{wordFreq} but be implemented using \code{groupBy} and \code{map} instead of \code{FreqMapBuilder}.""",
+    """Inför värdet \code{lazy val followsFreq2}. Den ska ge samma resultat som \code{followsFreq} men implementeras med hjälp av \code{groupBy} och \code{map} i stället för \code{FreqMapBuilder}.
+Denna uppgift är ganska knepig.""" ->
+      """Introduce the value \code{lazy val followsFreq2}. It should give the same result as \code{followsFreq} but be implemented using \code{groupBy} and \code{map} instead of \code{FreqMapBuilder}.
+This task is quite tricky.""",
+    """Inför en typparameter \code{A} inom hakparenteser efter klassnamnet och använd sedan \code{A} i stället för \code{String} i alla metoder.""" ->
+      """Introduce a type parameter \code{A} in square brackets after the class name, and then use \code{A} instead of \code{String} in all methods.""",
     """I Scala heter nyckelvärdetabeller \code{Map} med stort M och är praktiska att använda i många olika sammanhang.""" ->
       """In Scala, key-value tables are called \code{Map}, with a capital M, and they are practical to use in many different contexts.""",
     """Det går med metoder på formen \code{toXXX} lätt att omvandla mellan en \code{Map} och en sekvens av par av typen \code{XXX[(Nyckeltyp, Värdetyp)]}.""" ->

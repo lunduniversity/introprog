@@ -169,6 +169,7 @@ res4: Set[String] = Set(but, not)
 
 \Task Du ska nu skapa ordfrekvenstabellen \code{wordFreq} genom att registrera ordförekomster med hjälp av \code{FreqMapBuilder}. Tabellen \code{wordFreq} ska bestå av nyckelvärdepar \code{w -> f} där \code{f} är antalet gånger ordet \code{w} förekommer i \code{words}. Testa \code{wordFreq} genom att ladda ner boken ''Skattkammarön'' skriven av Robert Louis Stevenson\footnote{Copyright för denna bok har gått ut, så du gör dig inte skyldig till piratkopiering (i juridisk mening).} och undersök frekvensen för olika vanliga ord. Vilket ord är vanligast? Näst vanligast?
 
+\ifswedish
 \begin{REPL}[basicstyle=\color{white}\ttfamily\fontsize{9}{11}\selectfont]
 scala> val piratbok = Text.fromURL("https://lunduniversity.github.io/pgk/data/skattkammaron.txt")
 val piratbok: nlp.Text = Text(Herr Trelawney, doktor Livesey och de övriga herrarna har bett mig att skriva ner alla omständigheter kring Skattkammarön, ...
@@ -179,6 +180,19 @@ val res0: Int = 69438
 scala> piratbok.wordFreq("pirat")
 val res1: Int = 7
 \end{REPL}
+\else % the English outputs in this lab are from real runs on treasureisland.txt
+\begin{REPL}[basicstyle=\color{white}\ttfamily\fontsize{9}{11}\selectfont]
+scala> val pirateBook = Text.fromURL("https://lunduniversity.github.io/pgk/data/treasureisland.txt")
+val pirateBook: nlp.Text = Text(Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having
+asked me to write down the whole particulars about Treasure Island, from ...
+
+scala> pirateBook.words.size
+val res0: Int = 70094
+
+scala> pirateBook.wordFreq("pirate")
+val res1: Int = 6
+\end{REPL}
+\fi
 Länkar till böcker i UTF-8-format som du kan använda i dina tester:
 \begin{itemize}%[nolistsep,noitemsep]
 \item ''Skattkammarön'' av R. L. Stevenson: \\\url{https://lunduniversity.github.io/pgk/data/skattkammaron.txt}
@@ -193,6 +207,7 @@ Länkar till böcker i UTF-8-format som du kan använda i dina tester:
 
 
 \Task Implementera metoden \code{ngrams} som ger en sekvens med alla ordföljder i $n$ steg. \emph{Tips:} På veckans övning ingick att undersöka hur metoden \code{sliding} fungerar, med vilken du kan skapa $n$-gram. Gör \code{toVector} på resultatet från \code{sliding}. Testa noga så att \code{ngrams} och \code{bigrams} fungerar korrekt innan du går vidare.
+\ifswedish
 \begin{REPL}
 scala> piratbok.ngrams(3).take(2)
 val res1: Vector[Vector[String]] =
@@ -202,6 +217,17 @@ scala> piratbok.bigrams.take(2)
 val res2: Vector[(String, String)] =
   Vector((herr,trelawney), (trelawney,doktor))
 \end{REPL}
+\else
+\begin{REPL}
+scala> pirateBook.ngrams(3).take(2)
+val res1: Vector[Vector[String]] =
+  Vector(Vector(squire, trelawney, dr), Vector(trelawney, dr, livesey))
+
+scala> pirateBook.bigrams.take(2)
+val res2: Vector[(String, String)] =
+  Vector((squire,trelawney), (trelawney,dr))
+\end{REPL}
+\fi
 
 \Task Implementera \code{followFreq}, som ska innehålla en nyckel-värde-tabell där värdet i sin tur är en frekvenstabell över de ord som kommer efter nyckeln. \label{task-follow-freq}
 
@@ -228,6 +254,7 @@ Gör utskrifter för att ta reda på följande frågor. Skriv ner svaren och var
 
 
 \Task Skapa ett huvudprogram som rapporterar valfria, intressanta mått om orden i en text. Programmet ska ta textens källa som argument, givet som en URL eller ett filnamn. Skriv huvudprogrammet i filen \code{Main.scala} i ett singelobjekt med namnet \code{Main}. Exempel på en rapport som ditt huvudprogram kan generera finns nedan. Här ges även ett heltal som argument som styr topplistornas längd.
+\ifswedish
 \begin{REPL}
 > scala run . -- https://lunduniversity.github.io/pgk/data/skattkammaron.txt 13
 
@@ -249,6 +276,29 @@ Källa: https://lunduniversity.github.io/pgk/data/skattkammaron.txt
 (parlamentärsflaggan,19), (bregravningsplatsen,19),
 (tidvattenströmmarna,19)
 \end{REPL}
+\else
+\begin{REPL}
+> scala run . -- https://lunduniversity.github.io/pgk/data/treasureisland.txt 13
+
+Source: https://lunduniversity.github.io/pgk/data/treasureisland.txt
+
+*** Number of words: 70094
+
+*** The 13 most common words and their frequency:
+(the,4362), (and,2874), (i,1966), (a,1755), (of,1674),
+(to,1520), (was,1135), (you,973), (in,968), (he,936),
+(that,920), (it,775), (had,739)
+
+*** The 13 longest words and their lengths:
+(incomprehensible,16), (bloodthirstiest,15),
+(miscalculations,15), (unintelligible,14),
+(recommendation,14), (superintending,14),
+(simultaneously,14), (disappointment,14),
+(accomplishment,14), (apologetically,14),
+(phosphorescent,14), (reverberations,14),
+(contemptuously,14)
+\end{REPL}
+\fi
 
 \noindent Exempel på huvudprogram som kan skapa ovan utskrift:
 \scalainputlisting[numbers=left,basicstyle=\ttfamily\fontsize{10.4}{12.5}\selectfont]{../workspace/w09_words/Main.scala}
