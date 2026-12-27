@@ -21,7 +21,7 @@ public class JComplex { // man kan ej deklarera klassparametrar i Java
     }
 
     public double getFi(){ 
-        return Math.atan2(re, im);
+        return Math.atan2(im, re);
     }
     
 // Javametodnamn får ej ha operatortecken t.ex. +, därav namnet add     
