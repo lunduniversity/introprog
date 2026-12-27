@@ -1201,7 +1201,11 @@ object CodeGlossary:
       "ord" -> "words", "uppdelad" -> "splitWords", "ordlängd" -> "wordLengths",
       "ordlängdMap" -> "wordLengthMap", "grupperaEfterFörstaBokstav" -> "groupByFirstLetter",
       "bokstäver" -> "letters", "antalX" -> "countX", "grupperade" -> "grouped",
-      "antal2" -> "count2", "sorterat" -> "sortedByCount", "vanligast" -> "mostCommon"),
+      "antal2" -> "count2", "sorterat" -> "sortedByCount", "vanligast" -> "mostCommon",
+      // The last names from #993, decided by Björn 2026-12-19 and 2026-12-27. `mängd` -> `numbers`, not
+      // `set`, which is easy to misread beside `Set.empty` on a slide about Scala's Set.
+      "mängd" -> "numbers", "födelse" -> "birthYear", "sidor" -> "sides",
+      "grupperaEfterNamn" -> "groupByName", "grupperaEfterÅlder" -> "groupByAge"),
     // The file/web reading helpers (lect-w09-serialize.tex:23-36), names as proposed on #993 (second
     // batch), decided by Hans 2026-12-22. fileName/encoding as in w09-setmap-exercise above. Marker
     // probe: all six touch only :23-36.

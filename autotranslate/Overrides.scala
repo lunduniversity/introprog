@@ -1126,6 +1126,14 @@ object Overrides:
     """byta ut alla tecken i \code{source} för vilka \code{isLetter} är falskt mot""" ->
       """replace all characters in \code{source} for which \code{isLetter} is false with""",
     "Näst vanligast?" -> "Second most common?",
+    // the lab's words are all lowercase, so "He" and "She" (in the cache) would not be found
+    """Vilka ord brukar följa efter \emph{han} respektive \emph{hon} i Stevensons ''Skattkammarön''?""" ->
+      """What words usually follow \emph{he} and \emph{she} in Stevenson's ``Treasure Island''?""",
+    """Vilka ord brukar följa efter \emph{he} respektive \emph{she} i Austens ''Pride and Prejudice''?""" ->
+      """What words usually follow \emph{he} and \emph{she} in Austen's ``Pride and Prejudice''?""",
+    // inferno.txt is the Swedish original, so "he" and "she" cannot be looked up in it
+    """Vilka ord brukar följa efter \emph{han} respektive \emph{hon} i Strindbergs ''Inferno''?""" ->
+      """What words usually follow \emph{han} (he) and \emph{hon} (she) in Strindberg's ``Inferno'', which is in Swedish?""",
     """Inför värdet \code{lazy val wordFreq2}. Den ska ge samma resultat som \code{wordFreq} men men implementeras med hjälp av \code{groupBy} och \code{map} i stället för \code{FreqMapBuilder}.""" ->
       """Introduce the value \code{lazy val wordFreq2}. It should give the same result as \code{wordFreq} but be implemented using \code{groupBy} and \code{map} instead of \code{FreqMapBuilder}.""",
     """Inför värdet \code{lazy val followsFreq2}. Den ska ge samma resultat som \code{followsFreq} men implementeras med hjälp av \code{groupBy} och \code{map} i stället för \code{FreqMapBuilder}.
@@ -1140,6 +1148,8 @@ This task is quite tricky.""",
       """With methods of the form \code{toXXX} it is easy to convert between a \code{Map} and a sequence of pairs of type \code{XXX[(KeyType, ValueType)]}.""",
     // no å/ä/ö, so only this key reaches the comment (w09-setmap-exercise.tex:134)
     "operatornotation med ->" -> "operator notation with ->",
+    // comment in lect-w09-collections.tex:426, follows `mängd` -> `numbers` in CodeGlossary
+    "samma som mängd(-1) eller mängd.apply(-1)" -> "the same as numbers(-1) or numbers.apply(-1)",
     """Hämta och läs given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/w09_words}{kursen github-plats}.""" ->
       """Fetch and read the given code via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/w09_words}{the course's GitHub site}.""",
 
