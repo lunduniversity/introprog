@@ -718,6 +718,9 @@ object Overrides:
       """You can achieve \Emph{immutable} data structures where the attribute references don't change after allocation if the class does \Alert{not} offer a \Alert{setter} for private attributes.""",
 
     // ── lect-w10-extends: inheritance / traits / composition ──
+    // :573, wording decided by Björn 2026-12-27 (#993): explain the word in English
+    // (the unit opens inside \Alert{, see scratch/unit-probe.scala)
+    """Trait} betyder \Emph{egenskap}.""" -> """Trait} means \Emph{characteristic} or \Emph{property}.""",
     """Som alternativ till att klassen X ärver klassen Y kan man i stället använda \Emph{komposition} , som innebär att klassen X \Alert{har ett attribut} som \Emph{refererar} till klassen Y.""" ->
       """As an alternative to class X inheriting class Y, you can instead use \Emph{composition}, which means that class X \Alert{has an attribute} that \Emph{refers} to class Y.""",
     """det \emph{inte} finns en tydlig \Emph{X-är-en-Y}-relation""" -> """there is \emph{no} clear \Emph{X-is-a-Y} relationship""",
