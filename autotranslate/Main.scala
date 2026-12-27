@@ -183,6 +183,9 @@ object Main:
   /** Fixed slide boilerplate chrome (title-page / running header-footer / overview-table headers). */
   val chromePhrases: Seq[(String, String)] = Seq(
     "Introduktion till programmering med Scala" -> "Introduction to Programming with Scala",
+    // the dod decks' footer (lect-preamble-dod.tex:5); without it the course-name rule below fired
+    // alone and left "Föreläsning i" on every page
+    "Föreläsning i ''Programmering, grundkurs: dod''" -> "Lecture in ''Introduction to programming: dod''",
     "Föreläsning i ''Programmering, grundkurs''" -> "Lecture in ''Introduction to programming''",
     "Programmering, grundkurs"                   -> "Introduction to programming", // official course name (\subtitle, after footer phrase)
     "senast uppdaterad:"                         -> "last updated:",
