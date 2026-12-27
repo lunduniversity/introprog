@@ -101,7 +101,8 @@ object Main:
     * URL and a link text that shows the path: `…/master/compendium/examples/X` and
     * `{compendium/examples/X}` -> `compendium/examples-en/X`. */
   def redirectExampleLinks(tex: String): String =
-    tex.replace("/master/compendium/examples/", "/master/compendium/examples-en/")
+    tex.replace("europa.txt", "europe.txt") // w09: same data with English names, hosted beside europa.txt
+      .replace("/master/compendium/examples/", "/master/compendium/examples-en/")
       .replace("{compendium/examples/", "{compendium/examples-en/")
 
   /** Copy the generated English example programs to the COMMITTED compendium/examples-en/, so the links in
