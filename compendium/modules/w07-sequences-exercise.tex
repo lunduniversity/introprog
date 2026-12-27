@@ -205,6 +205,7 @@ def deepCopy(xs: Array[Mutant]): Array[Mutant] = ???
 \end{Code}
 Använd denna algoritm:
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
 \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
@@ -218,6 +219,21 @@ skapa en kopia av elementet $xs(i)$ och lägg kopian i $result$ på platsen $i$ 
 }
 $result$
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+\SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+\Input{ ~A mutant array $xs$}
+\Output{ ~A deep copy of $xs$}
+$result \leftarrow$ a new mutant array with room for as many elements as in $xs$\\
+$i \leftarrow 0$  \\
+\While{$i$ is less than the number of elements}{
+create a copy of the element $xs(i)$ and put the copy in $result$ at position $i$ \\
+increase $i$ by 1
+}
+$result$
+\end{algorithm}
+\fi
 
 \Subtask Testa att din funktion och kolla så att inga läskiga muteringar genom delade referenser går att göra, så som med \code|xs| och \code|ys| i första deluppgiften.
 
@@ -880,11 +896,12 @@ Antalet krona och klave blir ungefär lika (cirka 500 vardera); det exakta utfal
 \Task \what~
 Skapa funktionen \code{copyAppend} som implementerar nedan algoritm, \emph{efter} att du rättat de \textbf{\color{red}{två buggarna}} nedan:
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
  \Input{Heltalsarray $xs$ och heltalet $x$}
- \Output{En ny heltalsarray som som är en kopia av $xs$ men med $x$ tillagt på slutet som extra element.}
+ \Output{En ny heltalsarray som är en kopia av $xs$ men med $x$ tillagt på slutet som extra element.}
  $ys \leftarrow$ en ny array med plats för ett element mer än i $xs$\\
  $i \leftarrow 0$  \\
  \While{$i \leq xs.length$}{
@@ -893,6 +910,21 @@ Skapa funktionen \code{copyAppend} som implementerar nedan algoritm, \emph{efter
 lägg $x$ på sista platsen i $ys$ \\
 $ys$
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{Integer array $xs$ and the integer $x$}
+ \Output{A new integer array that is a copy of $xs$ but with $x$ added at the end as an extra element.}
+ $ys \leftarrow$ a new array with room for one more element than in $xs$\\
+ $i \leftarrow 0$  \\
+ \While{$i \leq xs.length$}{
+  $ys(i) \leftarrow xs(i)$
+ }
+put $x$ at the last position in $ys$ \\
+$ys$
+\end{algorithm}
+\fi
 
 \noindent Granska din kod enligt checklistan i tidigare tipsruta. Testa din funktion för de olika fallen: tom sekvens, sekvens med exakt ett element, sekvens med många element.
 
@@ -949,6 +981,7 @@ De två buggarna i algoritmen finns (1) i villkoret som ska vara strikt mindre �
 
 \Task  \what~  Implementera \code{seqReverseCopy} enligt:
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
@@ -963,6 +996,22 @@ De två buggarna i algoritmen finns (1) i villkoret som ska vara strikt mindre �
  }
  $ys$
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{Integer array $xs$}
+ \Output{A new integer array with the elements of $xs$ in reverse order.}
+ $n \leftarrow$ the number of elements in $xs$ \\
+ $ys \leftarrow$ a new integer array with room for $n$ elements\\
+ $i \leftarrow 0$  \\
+ \While{$i < n$}{
+  $ys(n - i - 1) \leftarrow xs(i)$ \\
+  $i \leftarrow i + 1$
+ }
+ $ys$
+\end{algorithm}
+\fi
 
 \Subtask Använd en \code{while}-sats på samma sätt som i algoritmen. Prova din implementation i REPL och kolla så att den fungerar i olika fall.
 
@@ -1013,22 +1062,39 @@ def removeCopy(xs: Array[Int], pos: Int): Array[Int]
 
 \TaskSolved \what
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
  \Input{En sekvens $xs$ av typen \texttt{Array[Int]} och $pos$}
  \Output{En ny sekvens av typen \texttt{Array[Int]} som är en kopia av $xs$ fast med elementet på plats $pos$ borttaget}
- $n \leftarrow$ antalet element $xs$\\
+ $n \leftarrow$ antalet element i $xs$\\
  $ys \leftarrow$ en ny \texttt{Array[Int]} med plats för $n-1$ element \\
  \For{$i \leftarrow 0$ \KwTo $pos - 1$}{
   $ys(i) \leftarrow xs(i)$
  }
- $ys(pos) \leftarrow x$ \\
  \For{$i \leftarrow pos+1$ \KwTo $n - 1$}{
   $ys(i - 1) \leftarrow xs(i)$
  }
  $ys$
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{A sequence $xs$ of type \texttt{Array[Int]} and $pos$}
+ \Output{A new sequence of type \texttt{Array[Int]} that is a copy of $xs$ but with the element at position $pos$ removed}
+ $n \leftarrow$ the number of elements in $xs$\\
+ $ys \leftarrow$ a new \texttt{Array[Int]} with room for $n-1$ elements \\
+ \For{$i \leftarrow 0$ \KwTo $pos - 1$}{
+  $ys(i) \leftarrow xs(i)$
+ }
+ \For{$i \leftarrow pos+1$ \KwTo $n - 1$}{
+  $ys(i - 1) \leftarrow xs(i)$
+ }
+ $ys$
+\end{algorithm}
+\fi
 
 \begin{Code}
 def removeCopy(xs: Array[Int], pos: Int): Array[Int] =
@@ -1060,17 +1126,31 @@ def removeAndPad(xs: Array[Int], pos: Int, pad: Int = 0): Unit
 
 \TaskSolved \what
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
  \Input{En sekvens $xs$ av typen \texttt{Array[Int]}, en position $pos$ och ett utfyllnadsvärde $pad$}
- \Output{En uppdaterad sekvens av $xs$ där elementet på plats $pos$ tagits bort och efterföljande element flyttas ett steg mot lägre index med ett sista elementet som tilldelats värdet av $pad$}
- $n \leftarrow$ antalet element $xs$\\
+ \Output{En uppdaterad sekvens av $xs$ där elementet på plats $pos$ tagits bort och efterföljande element flyttas ett steg mot lägre index med ett sista element som tilldelats värdet av $pad$}
+ $n \leftarrow$ antalet element i $xs$\\
  \For{$i \leftarrow pos+1$ \KwTo $n - 1$}{
   $xs(i - 1) \leftarrow xs(i)$
  }
  $xs(n - 1) \leftarrow pad$ \\
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{A sequence $xs$ of type \texttt{Array[Int]}, a position $pos$ and a padding value $pad$}
+ \Output{The sequence $xs$ updated so that the element at position $pos$ has been removed, the subsequent elements have been moved one step towards lower index, and the last element has been assigned the value of $pad$}
+ $n \leftarrow$ the number of elements in $xs$\\
+ \For{$i \leftarrow pos+1$ \KwTo $n - 1$}{
+  $xs(i - 1) \leftarrow xs(i)$
+ }
+ $xs(n - 1) \leftarrow pad$ \\
+\end{algorithm}
+\fi
 
 \begin{Code}
 def remove(xs: Array[Int], pos: Int, pad: Int = 0): Unit =
@@ -1097,12 +1177,13 @@ def insertCopy(xs: Array[Int], x: Int, pos: Int): Array[Int]
 \end{Code}
 
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
  \Input{En sekvens $xs$ av typen \texttt{Array[Int]} och heltalen $x$ och $pos$}
  \Output{En ny sekvens av typen \texttt{Array[Int]} som är en kopia av $xs$ men där $x$ är infogat på plats $pos$}
- $n \leftarrow$ antalet element $xs$\\
+ $n \leftarrow$ antalet element i $xs$\\
  $ys \leftarrow$ en ny \texttt{Array[Int]} med plats för $n+1$ element \\
  \For{$i \leftarrow 0$ \KwTo $pos - 1$}{
   $ys(i) \leftarrow xs(i)$
@@ -1113,6 +1194,24 @@ def insertCopy(xs: Array[Int], x: Int, pos: Int): Array[Int]
  }
  $ys$
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{A sequence $xs$ of type \texttt{Array[Int]} and the integers $x$ and $pos$}
+ \Output{A new sequence of type \texttt{Array[Int]} that is a copy of $xs$ but with $x$ inserted at position $pos$}
+ $n \leftarrow$ the number of elements in $xs$\\
+ $ys \leftarrow$ a new \texttt{Array[Int]} with room for $n+1$ elements \\
+ \For{$i \leftarrow 0$ \KwTo $pos - 1$}{
+  $ys(i) \leftarrow xs(i)$
+ }
+ $ys(pos) \leftarrow x$ \\
+ \For{$i \leftarrow pos$ \KwTo $n - 1$}{
+  $ys(i + 1) \leftarrow xs(i)$
+ }
+ $ys$
+\end{algorithm}
+\fi
 
 
 \Subtask Vad måste \code{pos} vara för att det ska fungera med en tom array som argument?
@@ -1172,6 +1271,7 @@ def insertDropLast(xs: Array[Int], x: Int, pos: Int): Unit
 
 \TaskSolved \what
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
@@ -1184,6 +1284,20 @@ def insertDropLast(xs: Array[Int], x: Int, pos: Int): Unit
   $xs(i) \leftarrow ys(i - 1)$
  }
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{A sequence $xs$ of type \texttt{Array[Int]} and the integers $x$ and $pos$}
+ \Output{$xs$ updated in place, with the element $x$ inserted at position $pos$ and the subsequent elements moved one step, so that the last element disappears}
+ $n \leftarrow$ the number of elements in $xs$\\
+ $ys \leftarrow$ a clone of $xs$\\
+ $xs(pos) \leftarrow x$\\
+ \For{$i \leftarrow pos+1$ \KwTo $n - 1$}{
+  $xs(i) \leftarrow ys(i - 1)$
+ }
+\end{algorithm}
+\fi
 
 \begin{Code}
 def insertDropLast(xs: Array[Int], x: Int, pos: Int): Unit =
@@ -1421,6 +1535,7 @@ java.lang.OutOfMemoryError: Java heap space
 \Task \what~Implementera nedan algoritm i funktionen \code{reverseChars} och testa så att den fungerar för olika fall i REPL.
 
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
@@ -1433,6 +1548,20 @@ java.lang.OutOfMemoryError: Java heap space
   $xs(n - i - 1) \leftarrow temp$ \\
  }
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{An array $xs$ of characters}
+ \Output{$xs$ updated in place, with the characters in reverse order}
+ $n \leftarrow$ the number of elements in $xs$\\
+ \For{$i \leftarrow 0$ \KwTo $\frac{n}{2} - 1$}{
+  $temp \leftarrow xs(i)$ \\
+  $xs(i) \leftarrow xs(n - i - 1)$ \\
+  $xs(n - i - 1) \leftarrow temp$ \\
+ }
+\end{algorithm}
+\fi
 
 \SOLUTION
 
