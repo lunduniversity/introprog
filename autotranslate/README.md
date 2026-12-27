@@ -241,6 +241,9 @@ A clean English build prints `[swedish] <file>.pdf: N% Swedish` and produces the
 - **Course name** in English is "Introduction to programming"; **LTH** in English is "Lund University,
   Faculty of Engineering (LTH)".
 - The cover and `workspace-en` are **static committed mirrors**, not autotranslated: edit them by hand.
+- `compendium/examples-en/` is a **committed copy of generated files**, so that example links in the English
+  edition open English code on GitHub. Never edit it by hand: after changing `compendium/examples/` or a
+  translation, run `sbt autotranslate` and commit it too. CI fails if it is out of date.
 
 ---
 

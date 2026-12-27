@@ -216,6 +216,13 @@ object Overrides:
     // the block-comment key has a REAL newline+tab (use "…" so \n\t are interpreted).
     """Vilken dörr väljer du? V=vänster H=Höger\n""" -> """Which door do you choose? V=left H=Right\n""", // irritext.scala
     """\nUtökad for-sats fungerar även med primitiva vektorer:""" -> """\nEnhanced for-statement also works with primitive arrays:""", // TestGenerics.java
+    // Hangman.java, hangman1/2.scala and generics/TestPitfall3.java: the code cache holds model output with a
+    // stray tail for the ":(" strings ("Hung! :(<-C0>", "(0,0) DOES NOT EXISTS :(<hrahsip>"), and the other
+    // two have no å/ä/ö or known Swedish word, so they stayed Swedish
+    "Hängd! :(" -> "Hanged! :(",
+    "BRA! :)" -> "GOOD! :)",
+    "(0,0) FINNS INTE :(" -> "(0,0) DOES NOT EXIST :(",
+    "Problem med hasVertex()!!" -> "Problem with hasVertex()!!",
     """$msg\nRätt svar: $secret""" -> """$msg\nCorrect answer: $secret""", // hangman2.scala (keep $msg/$secret/\n)
     "*\n\t * Tar bort punkten på plats pos. Efterföljande element flyttas" ->
       "*\n\t * Removes the point at position pos. Subsequent elements are shifted", // vector/Polygon.java block comment

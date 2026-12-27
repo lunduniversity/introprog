@@ -57,6 +57,18 @@ jobs:
         run: sbt "autotranslateProject/run --cache-only"
         shell: bash
 
+      # The English edition links to compendium/examples-en/, a COMMITTED copy of the generated English
+      # examples. The step above has just regenerated it, so any difference from the commit means that an
+      # example (or its translation) changed without the copy. --intent-to-add makes new files show up too.
+      - name: Committed English examples are up to date
+        run: |
+          git add --intent-to-add compendium/examples-en
+          if ! git diff --stat --exit-code -- compendium/examples-en; then
+            echo "::error::compendium/examples-en is out of date: run 'sbt autotranslate' and commit compendium/examples-en"
+            exit 1
+          fi
+        shell: bash
+
   Compile-and-Build:
     runs-on: ubuntu-24.04
 

@@ -63,7 +63,7 @@
   val dir = root / "compendium" / "examples"   // workspace/ is served by the hand-maintained workspace-en
   val files =
     if !os.exists(dir) then Seq.empty[os.Path]
-    else os.walk(dir).filter(f => os.isFile(f) && (f.ext == "scala" || f.ext == "java")).sortBy(_.toString)
+    else os.walk(dir).filter(f => os.isFile(f) && Set("scala", "java", "sc")(f.ext)).sortBy(_.toString)
   /** Compile one snippet standalone. Uses the persistent bloop daemon: ~2s warm against ~14s for the cold
     * JVM + compiler that `--server=false` pays PER SNIPPET, and this gate runs hundreds of them. Isolation is
     * unchanged — still a fresh directory per snippet, so no snippet can see another's definitions; only the

@@ -29,7 +29,11 @@ object Main:
   )
 
   /** Path segments whose whole subtree is never mirrored. */
-  val skipSeg = Set("target", ".git", "old", "bin", ".bloop", ".metals", ".scala-build", ".bsp")
+  val skipSeg = Set("target", ".git", "old", "bin", ".bloop", ".metals", ".scala-build", ".bsp",
+    "examples-en") // our own committed OUTPUT (publishExamplesEn), never an input
+
+  /** Example-program extensions whose comments, strings and identifiers are translated. */
+  val codeExt = Set("scala", "java", "sc")
 
   private val inputRef = raw"\\(input|include)\{([^}]*)\}".r
   // \externaldocument (xr/xr-hyper cross-doc refs) carries NO .tex suffix; retarget local basenames to -en.
@@ -92,6 +96,25 @@ object Main:
   def redirectListings(tex: String): String =
     tex.replace("../workspace/", "../workspace-en/")
       .replace("../compendium/examples/", "../compendium-en/examples/")
+
+  /** Point GitHub links to example programs at the committed English copy (publishExamplesEn), both the
+    * URL and a link text that shows the path: `…/master/compendium/examples/X` and
+    * `{compendium/examples/X}` -> `compendium/examples-en/X`. */
+  def redirectExampleLinks(tex: String): String =
+    tex.replace("/master/compendium/examples/", "/master/compendium/examples-en/")
+      .replace("{compendium/examples/", "{compendium/examples-en/")
+
+  /** Copy the generated English example programs to the COMMITTED compendium/examples-en/, so the links in
+    * the English edition have a file to open on GitHub (compendium-en/ itself is not in git). Never edit
+    * the copy by hand: change compendium/examples/ or the Overrides, run autotranslate and commit both.
+    * CI regenerates it and fails if the committed files differ. */
+  def publishExamplesEn(root: os.Path): Unit =
+    val from = root / "compendium-en" / "examples"
+    val to = root / "compendium" / "examples-en"
+    if os.exists(from) then
+      if os.exists(to) then os.remove.all(to)
+      os.copy(from, to)
+      println("autotranslate: compendium-en/examples -> compendium/examples-en (committed copy, commit it if changed)")
 
   /** workspace files with no language in them, so workspace-en keeps them byte-identical. */
   def isLanguageNeutral(rel: os.RelPath): Boolean =
@@ -540,7 +563,7 @@ object Main:
           val outBody =
             if translate then { nTrans += 1; Translate.translateCodeEnvBodies(Translate.translateTex(body, s"$src/$rel"), s"$src/$rel") }
             else body
-          os.write.over(target, setEnglishFlags(enChrome(redirectListings(rewriteExternalDocs(rewriteInputs(deglueFi(outBody)))))))
+          os.write.over(target, setEnglishFlags(enChrome(redirectExampleLinks(redirectListings(rewriteExternalDocs(rewriteInputs(deglueFi(outBody))))))))
           nTex += 1
         else
           val target = dstDir / rel
@@ -550,7 +573,7 @@ object Main:
           // untouched, so the Swedish slides build unchanged.
           if f.ext == "cls" then
             os.write.over(target, os.read(f).replace("\\usepackage[swedish]{babel}", "\\usepackage[english]{babel}"))
-          else if doTranslate && (f.ext == "scala" || f.ext == "java") then
+          else if doTranslate && codeExt(f.ext) then
             // Option B + Option-D: rename Swedish identifiers via the shared CodeGlossary (so
             // \scalainputlisting'd example programs read English in compendium-en/slides-en — the inline
             // \ifswedish clamps can't reach external .scala files), then translate comments + Swedish string
@@ -563,6 +586,7 @@ object Main:
           else os.copy.over(f, target)
           nAsset += 1
       println(s"autotranslate: $src -> $dst  ($nTex .tex [$nTrans translated], $nAsset assets copied)")
+    if doTranslate && !dryrun && only.isEmpty then publishExamplesEn(root) // full translated runs only
     // full-course overview table lives in plan/ (not a mirror); slides/cover pull it via ../plan/... which
     // rewriteInputs now redirects to overview-generated-en.tex. Generate it with the deterministic chrome
     // map (module names + headers) — single source of truth, regenerate after the Swedish plan changes.
