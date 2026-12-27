@@ -83,7 +83,7 @@
   val regressions = collection.mutable.ArrayBuffer[String]()
   for f <- files do
     val src = os.read(f)
-    val en = CodeGlossary.renderCodeIds(src)
+    val en = CodeGlossary.renderCodeIds(src, CodeGlossary.overridesFor(f.relativeTo(root).toString)) // as in Main
     if en != src then                                       // only rewritten files can regress
       if compiles(en, f.last) then checked += 1
       else if compiles(src, f.last) then

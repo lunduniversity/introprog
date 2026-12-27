@@ -583,7 +583,9 @@ object Main:
             // comments are left verbatim for Code.translate + Overrides, so a corpus-wide `str` replace can't
             // half-translate them and knowledge strings ("Skållas."->"Blanched.") resolve via Overrides on
             // their natural Swedish.
-            os.write.over(target, Code.translate(CodeGlossary.renderCodeIds(os.read(f)), Translate.translatePlain,
+            // Names scoped to one file (perFileId) apply here too, as in the .tex files.
+            os.write.over(target, Code.translate(
+              CodeGlossary.renderCodeIds(os.read(f), CodeGlossary.overridesFor(s"$src/$rel")), Translate.translatePlain,
               alsoTranslate = Translate.overrides.contains))
           else os.copy.over(f, target)
           nAsset += 1
