@@ -353,7 +353,7 @@ compile.**
 - `invalidReason`: is the placeholder/specials order-check symmetric (no false accept that would let a
   reordered span through)?
 - `enChrome` (`Main.scala`): literal `.replace` over each mirror; order-sensitive for overlapping keys
-  (e.g. the `Resource Time`→`Tutorial` + trailing-`s` plural trick in §3/strand-2).
+  (e.g. the `Resource Time`→`Help Session` + trailing-`s` plural trick in §3/strand-2).
 
 ### 7.7 Cache-key normalization (why edits don't cascade)
 
