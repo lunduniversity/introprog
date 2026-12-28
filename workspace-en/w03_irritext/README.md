@@ -1,22 +1,22 @@
 # Irritext
 
-I filen `irritext.scala` finns en början till ett lagom irriterande textspel.
+The file `irritext.scala` contains the beginning of a suitably irritating text game.
 
-Ladda ner `irritext.scala` och kör igång med:
+Download `irritext.scala` and get started with:
 
     scala run irritext.scala
 
-Du kan också samkompilera och köra alla .scala-filer i aktuell katalog med kommandot:
+You can also compile and run all the .scala files in the current directory together with the command:
 
     scala run .
 
-Notera punkt efter blanktecken. Punkten representerar aktuell katalog.
+Note the dot after the space. The dot stands for the current directory.
 
-Det finns en "magisk kommentar" i `irritext.scala` som börjar med `//>` och ser ut så här:
+There is a "magic comment" in `irritext.scala` that starts with `//>` and looks like this:
 
-    //> using scala 3.8.3
+    //> using scala 3.9
 
-Den anger vilken version av Scala-kompilatorn som ska användas. 
-Du kan också ange Scala-version direkt i terminalen så här:
+It says which version of the Scala compiler to use.
+You can also give the Scala version directly in the terminal, like this:
 
-    scala run . --scala 3.8.3
+    scala run . --scala 3.9

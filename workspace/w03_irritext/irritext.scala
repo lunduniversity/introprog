@@ -1,4 +1,4 @@
-//> using scala 3
+//> using scala 3.9
 
 
 import scala.io.StdIn.readLine
