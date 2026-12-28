@@ -561,11 +561,16 @@ object Inv:
   // ---- shared by I12, I13 and I14 ---------------------------------------------------------------
   // One definition each, rather than a copy per check: the three differ in what they CONCLUDE from a
   // mirrored pair, not in how they read one. Each file is read once here instead of once per check.
-  /** A `.tex` source paired with its generated mirror, read once. `old-*` modules are excluded: they
-    * are kept in the tree but `\input` by nothing, so nothing in them reaches a reader. */
+  /** A `.tex` source paired with its generated mirror, read once. Files no build typesets are
+    * excluded, because nothing in them reaches a reader: `old-*` modules (kept in the tree but `\input`
+    * by nothing) and `slides/simple/` (a standalone deck no sbt task builds). Listed explicitly rather
+    * than derived from the `\input` graph: a missed include would silently drop a real file, whereas a
+    * file wrongly kept here only shows up as a finding someone looks at. */
   case class Mirrored(rel: String, svText: String, enText: String)
+  def untypeset(src: Path): Boolean =
+    src.getFileName.toString.startsWith("old-") || root.relativize(src).toString.startsWith("slides/simple/")
   val mirrored: Vector[Mirrored] =
-    pairsForDesync.filterNot((src, _) => src.getFileName.toString.startsWith("old-"))
+    pairsForDesync.filterNot((src, _) => untypeset(src))
       .map((src, mir) =>
         Mirrored(root.relativize(src).toString, Files.readString(src), Files.readString(mir)))
   val codeEnvRe =
@@ -589,8 +594,15 @@ object Inv:
     codeEnvRe.findAllMatchIn(m.svText)
       .filterNot(mt => clamps.exists(r => mt.start >= r.start && mt.start < r.end))
       .map(_.group(3)).toVector
+  /** Code-env bodies of the mirror, with the SAME clamp filter as `svEnvsOf`: the mirror keeps the
+    * `\ifswedish ... \fi` structure, so dropping clamped envs on one side only made the counts differ
+    * in every file with a clamped env, and the 1:1 guard below then skipped the whole file, silently.
+    * Found 2026-12-28 by planting a partial rename in w07-sequences-exercise and seeing I12 report 0. */
   def enEnvsOf(m: Mirrored): Vector[String] =
-    codeEnvRe.findAllMatchIn(m.enText).map(_.group(3)).toVector
+    val clamps = Latex.ifswedishRanges(m.enText)
+    codeEnvRe.findAllMatchIn(m.enText)
+      .filterNot(mt => clamps.exists(r => mt.start >= r.start && mt.start < r.end))
+      .map(_.group(3)).toVector
   /** The glossary entries that can apply to one file: global plus its own scoped ones, from both
     * the identifier map and the whole-literal map. */
   def entriesFor(rel: String): Vector[(String, String)] =
@@ -607,13 +619,15 @@ object Inv:
     println()
     println("=== I12 partial rename: SKIPPED, no mirror on disk (run autotranslate first) ===")
   else
+    val unpaired = scala.collection.mutable.ArrayBuffer.empty[String]
     for m <- mirrored do
       val rel = m.rel
       val svEnvs = svEnvsOf(m)
       val enEnvs = enEnvsOf(m)
       // envs are emitted 1:1 by the mirror; if the counts differ the pairing is unsafe, so skip the
-      // file rather than report against the wrong env.
-      if svEnvs.size == enEnvs.size then
+      // file rather than report against the wrong env -- and SAY so below, never silently.
+      if svEnvs.size != enEnvs.size then unpaired += s"$rel (${svEnvs.size} vs ${enEnvs.size} envs)"
+      else
         for (i, (svEnv, enEnv)) <- svEnvs.zip(enEnvs).zipWithIndex.map(_.swap) do
           for (sv, en) <- entriesFor(rel) if isBareName(sv) do
             val srcN = tokenCount(svEnv, sv)
@@ -626,6 +640,8 @@ object Inv:
     for p <- (if verbose then partials.toVector else partials.toVector.take(previewLimit)) do
       println(f"      ${p.file}%-46s env ${p.env}%3d  ${p.sv} -> ${p.en}: ${p.srcN} in source, ${p.mirN} left")
     if !verbose && partials.size > previewLimit then println(s"      ... ${partials.size - previewLimit} more (--list for all)")
+    println(s"    examined ${mirrored.size - unpaired.size} of ${mirrored.size} typeset files" +
+      (if unpaired.isEmpty then "" else s"; NOT examined, env counts differ: ${unpaired.mkString(", ")}"))
 
   // ---- I13: a DERIVED SPELLING the rename could not reach ---------------------------------------
   // I12 tests whole-token EQUALITY, so it can only fire while some occurrences of the Swedish name
