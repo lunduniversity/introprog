@@ -4671,4 +4671,22 @@ Digging tunnels and catching block worms give points.""",
     // lect-w01-about:686 (starts inside \Alert{...}), printed "email the course responsible"
     """Om arbetet i samarbetsgruppen inte fungerar ska ni mejla kursansvarig och boka mötestid för konsultation!"""
       -> ("""If the work in the collaboration group is not working, email the course coordinator and book a time for a consultation!"""),
+
+    // ── terminal.tex, the table of special characters in paths: "filträdet" was printed "filter tree" ──
+    // :121, printed with a backtick on both sides of tilde
+    """''tilde'', din hemkatalog""" -> """``tilde'', your home directory""",
+    // :122
+    """''slash'', snedstreck anger filträdets rot om det finns i början av sökvägen, men utgör katalogsavskiljare inuti sökvägen"""
+      -> """``slash'', a forward slash indicates the directory tree's root if it is at the beginning of the path, but serves as a directory separator inside the path""",
+    // :124
+    """två punkter anger ett steg ''upp'' i filträdet""" -> """two dots indicate a step ``up'' in the directory tree""",
+    // :126 (starts inside \textit{...}), printed "in file paths where \textit{not} is surrounded by quotation marks"
+    """backslash+blanktecken} används för att beteckna mellanslag i sökvägar som \textit{inte} omgärdas av citationstecken"""
+      -> """backslash+space} is used to denote spaces in paths that are \textit{not} enclosed in quotation marks""",
+    // ── build.tex:41, the sbt bullet: the cache dropped the full stop after \sbt, so it printed "sbtAlso" ──
+    """. Även kallad \textit{Scala Build Tool}. Används för att bygga Java- och Scala-program i samexistens, men även för att automatisera en mängd andra saker."""
+      -> """. Also called \textit{Scala Build Tool}. Used to build Java and Scala programs together, but also to automate many other things.""",
+    // the next unit starts after \sbt~ and was printed "\sbt~are developed"
+    """är utvecklat i Scala och konfigurationsfilerna, som heter \texttt{build.sbt}, innehåller Scala-kod som styr byggprocessen."""
+      -> """is developed in Scala, and its configuration files, named \texttt{build.sbt}, contain Scala code that controls the build process.""",
   )
