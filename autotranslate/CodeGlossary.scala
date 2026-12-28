@@ -1336,7 +1336,10 @@ object CodeGlossary:
       // The letter-counting slide's tongue twister (:800). The cache gave "six cats in a cat nap
       // seven sailors": not a tongue twister, and one `x` for the `countX` the slide computes. This
       // one has two x's and repeated first letters for groupByFirstLetter (proposed on #993).
-      "sex laxar i en laxask sju sjösjuka sjömän" -> "the sixth sick sheikh's sixth sheep's sick"),
+      "sex laxar i en laxask sju sjösjuka sjömän" -> "the sixth sick sheikh's sixth sheep's sick",
+      // The immutable-set slide (:386): occurs once, as a literal with no echo. (The Create line's
+      // "pingvin" is in a clamp, written in English there with a smaller font so the line fits.)
+      "jordekorre" -> "squirrel"),
     // the LITERAL half of the sliding-window sentence whose echo is in perFileId above, entered
     // as a pair so the Vector being built and the Vector printed back cannot drift apart again.
     // `är` and `än` are already English here via the global cache, which is precisely what made
