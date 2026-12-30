@@ -285,9 +285,10 @@ object Overrides:
     """Vad har uttrycket \code{ "hej" * 3 } för typ och värde? Testa i REPL.""" ->
       """What type and value does the expression \code{ "hej" * 3 } have? Test it in REPL.""",
     """Gör så att paddan \emph{inte} fyller i något när den ritar.""" ->
-      """Make the turtle \emph{not} fill in anything when it draws.""",
-    """Sänker paddans penna så att den \emph{inte} ritar när den går.""" ->
-      """Lowers the turtle's pen so that it does \emph{not} draw when it moves.""",
+      """Makes the turtle \emph{not} fill in anything when it draws.""",
+    // w01-intro-exercise:739, the Swedish said Sänker (lowers); penUp lifts the pen
+    """Lyfter upp paddans penna så att den \emph{inte} ritar när den går.""" ->
+      """Lifts the turtle's pen so that it does \emph{not} draw when it moves.""",
     """En sats \emph{gör} något (t.ex. skriver ut något), men resulterat inte i något användbart värde.""" ->
       """A statement \emph{does} something (e.g. prints something), but does not result in any useful value.""",
     """Deklarera en procedur \code{updateHighscore} som tar en parameter \code{points} och tilldelar \code{highscore} ett nytt värde om \code{points} är större än \code{highscore} och skriver ut strängen \code{"REKORD!"}. Om inte \code{points} är större än \code{highscore} ska strängen \code{"GE INTE UPP!"} skrivas ut. Testa proceduren i REPL.""" ->
@@ -2738,6 +2739,27 @@ Digging tunnels and catching block worms give points.""",
     // kojo-commands:49, epochTime counts from 1 January 1970
     """Ger nuvarande systemklocka i sekunder.""" -> ("""Gives the current time in seconds since 1 January 1970."""),
     """Kollar hur lång tid det tar för din dator att räkna till 5000.""" -> ("""Measures how long it takes your computer to count to 5000."""),
+    // ── w01-intro-exercise Task 15 (Turtle graphics with Kojo) in English Kojo: the code is
+    //    clamped in the .tex, so \code{sudda} in the prose becomes \code{clear()} here ──
+    // :701, klammerparenteser = curly braces, printed "bracket parentheses"
+    """Om du använder Kojo som ett grafikbibliotek (rekommenderas) och kör med \texttt{scala run} (se Appendix \ref{appendix:kojo}) så kan du använda Scala 3. Men kör du Kojo Desktop så är det Scala 2 som gäller och även om det mesta i veckans labb fungerar lika i Scala 2 och Scala 3 så kräver Scala 2 den gamla syntaxen för kontrollstrukturer med nödvändiga parenteser runt villkorsuttryck, utan varken \code{do} eller \code{then}, och varken valfria klammerparenteser eller indenteringssyntax."""
+      -> ("""If you use Kojo as a graphics library (recommended) and run with \texttt{scala run} (see Appendix \ref{appendix:kojo}), you can use Scala 3. But if you run Kojo Desktop, Scala 2 applies, and even though most of this week's lab works the same in Scala 2 and Scala 3, Scala 2 requires the old syntax for control structures, with mandatory parentheses around conditions, with neither \code{do} nor \code{then}, and with neither optional curly braces nor indentation syntax."""),
+    // :703, ritfönstret = the drawing window, printed "the console"
+    """Skriv in och kör nedan program med valfri metod enligt Appendix \ref{appendix:kojo}. Notera kopplingen mellan satsernas ordning och vad som händer i ritfönstret."""
+      -> ("""Type in and run the program below with any of the methods in Appendix \ref{appendix:kojo}. Note the connection between the order of the statements and what happens in the drawing window."""),
+    // :711, printed "the paddle's state" and "the cursor pointing up"
+    """Om du kör Kojo Desktop är det bra att börjar programmet med \code{sudda} (varför det?\footnote{När du trycker på playknappen i Kojo Desktop så nollställs varken canvas i ritfönstret eller paddans tillstånd."""
+      -> ("""If you run Kojo Desktop, it is a good idea to start the program with \code{clear()} (why?\footnote{When you press the play button in Kojo Desktop, neither the canvas in the drawing window nor the turtle's state is reset."""),
+    """Genom att börja dina Kojo Desktop-program med \code{sudda} så startar du exekveringen i exakt samma utgångsläge: en tom canvas där paddan pekar uppåt, pennan är nere och pennans färg är röd.})."""
+      -> ("""By starting your Kojo Desktop programs with \code{clear()}, you start the execution in exactly the same initial state: an empty canvas where the turtle points up, the pen is down and the pen color is red.})."""),
+    // :716, printed "\emph{without}changing" (no space)
+    """Prova gärna olika sätt att skriva din kod \emph{utan} att resultatet ändras: skriv satser i sekvens på flera rader eller satser i sekvens på samma rad med semikolon emellan; använd blanktecken och blanka rader i koden."""
+      -> ("""Try different ways of writing your code \emph{without} changing the result: write statements in sequence on several lines, or on the same line with semicolons in between; use spaces and blank lines in the code."""),
+    // :730, printed "The pad goes forward"
+    """Paddan går framåt 100 steg (25 om argument saknas).""" -> ("""The turtle moves forward 100 steps (25 if the argument is left out)."""),
+    // :767, solution
+    """Genom att börja din Kojo-program med \code{sudda} så startar du exekveringen i samma utgångsläge: en tom rityta  där paddan pekar uppåt, pennan är nere och pennans färg är röd.  Då blir det lättare att resonera om vad programmet gör från början till slut, jämfört med om exekveringen beror på resultatet av tidigare exekveringar."""
+      -> ("""By starting your Kojo programs with \code{clear()}, you start the execution in the same initial state: an empty canvas where the turtle points up, the pen is down and the pen color is red. This makes it easier to reason about what the program does from start to finish than if the execution depended on the results of earlier executions."""),
     // terminal:101, sentence and footnote left Swedish (the unit ends inside the footnote)
     """Du kan se var ett program ligger i Linux med hjälp av kommandot \texttt{which} enligt nedan.\footnote{Skriv \texttt{ gcm ls } i Windows Powershell för motsvarighet till"""
       -> ("""You can see where a program is located in Linux with the command \texttt{which}, as below.\footnote{Type \texttt{ gcm ls } in Windows Powershell for the equivalent of"""),
