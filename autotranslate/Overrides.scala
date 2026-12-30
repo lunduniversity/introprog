@@ -2719,7 +2719,7 @@ Digging tunnels and catching block worms give points.""",
     """När du startar Kojo första gången, välj ''Svenska'' i språkmenyn och starta om Kojo."""
       -> ("""When you start Kojo for the first time, choose ''English'' in the language menu if it is not already selected, and restart Kojo."""),
     """Därefter fungerar grafikfunktionerna på svenska enligt tabell \ref{table:kojo:functions} på sidan \pageref{table:kojo:functions}. När du startat om Kojo inställt på svenska ser programmet ut ungefär som i figur \ref{fig:appendix:ide:kojo} på sidan \pageref{fig:appendix:ide:kojo}."""
-      -> ("""After that, the graphics commands work as in table \ref{table:kojo:functions} on page \pageref{table:kojo:functions}. Figure \ref{fig:appendix:ide:kojo} on page \pageref{fig:appendix:ide:kojo} shows Kojo set to Swedish; set to English, it looks the same but with English menus."""),
+      -> ("""After that, the commands in table \ref{table:kojo:functions} work in Kojo Desktop too, except \code{penIsDown} and \code{countTo}, which are defined in \code{kojo.scala}. Figure \ref{fig:appendix:ide:kojo} shows Kojo set to Swedish, with the Swedish commands \code{sudda} and \code{fram} in the editor; set to English, the menus and windows are in English and you write \code{clear()} and \code{forward()} instead."""),
     // kojo:101 and :108, the English table has one command column
     """I tabell \ref{table:kojo:functions}, som fortsätter på efterföljande sidor, finns ett urval av kommando i Kojo på svenska och engelska."""
       -> ("""Table \ref{table:kojo:functions}, which continues on the following pages, shows a selection of commands in Kojo."""),
@@ -2731,8 +2731,8 @@ Digging tunnels and catching block worms give points.""",
     """Sparar pennans läge och riktning""" -> ("""Saves the turtle's position and heading"""),
     """Laddar tidigare sparad riktning och läge""" -> ("""Restores the previously saved position and heading"""),
     """Stänger av siktet.""" -> ("""Turns off the crosshairs."""),
-    // kojo-commands:46, the Swedish example is wrong: avrunda(3.99, 2) gives 3.99
-    """Avrundar 3.99 till två decimaler, alltså 4.0""" -> ("""Rounds 3.999 to two decimals, that is, 4.0"""),
+    // kojo-commands:46, the example was avrunda(3.99, 2), which gives 3.99, not 4.0
+    """Avrundar 3.999 till två decimaler, alltså 4.0""" -> ("""Rounds 3.999 to two decimals, that is, 4.0"""),
     """Ger ett slumptal mellan 0 och 99.""" -> ("""Gives a random integer between 0 and 99."""),
     """Ger ett slumptal mellan 0 och 99.99999999""" -> ("""Gives a random decimal number between 0 and 99.99999999"""),
     // kojo-commands:49, epochTime counts from 1 January 1970
