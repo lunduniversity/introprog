@@ -107,12 +107,21 @@ Du ska skriva program i en editor (vscode) som använder kojo som ett grafikbibl
 
 % \begin{minipage}{\textwidth} % wrap REPLnonum to make it not split at page-breaks
 \vbox{
+\ifswedish
 \begin{REPLnonum}
 > mkdir ~/w01-kojo
 > cd ~/w01-kojo
 > curl -sLO https://lunduniversity.github.io/pgk/data/kojo.scala
 > scala repl ~/w01-kojo/kojo.scala
 \end{REPLnonum}
+\else
+\begin{REPLnonum}[basicstyle=\color{white}\ttfamily\fontsize{9}{11}\selectfont]
+> mkdir ~/w01-kojo
+> cd ~/w01-kojo
+> curl -sLO https://raw.githubusercontent.com/lunduniversity/introprog/master/workspace-en/w01_kojo/kojo.scala
+> scala repl ~/w01-kojo/kojo.scala
+\end{REPLnonum}
+\fi
 }
 % \end{minipage}
 \vbox{ % avoid page breaks
@@ -139,6 +148,7 @@ scala>
 \Task \textit{Variabel och repetition}.
 
 \Subtask Funktionen \code{System.currentTimeMillis} ingår i Javas standardbibliotek och ger ett heltal av typen \code{Long} med det nuvarande antalet millisekunder sedan midnatt den första januari 1970.  Med Kojo-proceduren \code{sakta(0)} blir det ingen fördröjning när paddan ritar och utritningen sker så snabbt som möjligt. Skriv in nedan program i REPL och förklara vad som händer. \emph{OBS:} håll in \code{ESC} när du trycker på \code{ENTER} för att göra ett radbryt utan att köra programmet.
+\ifswedish
 \begin{Code}
 sudda
 sakta(0)
@@ -151,6 +161,20 @@ upprepa(n):
 val t2 = System.currentTimeMillis
 println(s"$n kvadratvarv tog ${t2 - t1} millisekunder")
 \end{Code}
+\else
+\begin{Code}
+clear()
+setAnimationDelay(0)
+val n = 800 * 4
+val t1 = System.currentTimeMillis
+repeat(n):
+  repeat(4):
+    forward()
+    right()
+val t2 = System.currentTimeMillis
+println(s"$n square laps took ${t2 - t1} milliseconds")
+\end{Code}
+\fi
 % \noindent Det är bra att börja programmet med \code{sudda}.
 
 \Subtask\Pen Anteckna ungefär hur många kvadratvarv per sekund som paddan kan rita när den är som snabbast. Kör flera gånger eftersom den virtuella maskinen behöver ''värmas upp'' för att maskinkoden ska optimeras. Vissa körningar kan gå långsammare om skräpsamlaren behöver lägga tid på att frigöra minne.
@@ -159,6 +183,7 @@ println(s"$n kvadratvarv tog ${t2 - t1} millisekunder")
 
 \Subtask Rita en kvadrat igen, men nu med hjälp av en \code{while}-sats och en loopvariabel. %Studera exekveringen med programspårning (den gula play-knappen).
 
+\ifswedish
 \begin{Code}
 sakta(100)
 var i = 0
@@ -167,6 +192,16 @@ while ??? do
   höger
   i = ???
 \end{Code}
+\else
+\begin{Code}
+setAnimationDelay(100)
+var i = 0
+while ??? do
+  forward()
+  right()
+  i = ???
+\end{Code}
+\fi
 
 \Subtask\Pen Vad är det för skillnad på variabler som deklareras med \code{val} respektive \code{var}?
 
@@ -196,12 +231,21 @@ for i <- 1 to ??? do
 \Task \textit{Abstraktion}.
 
 \Subtask Använd en repetition för att abstrahera nedan sekvens, så att programmet blir kortare:
+\ifswedish
 \begin{Code}
 fram; höger; hoppa; fram; vänster; hoppa; fram; höger;
 hoppa; fram; vänster; hoppa; fram; höger; hoppa; fram;
 vänster; hoppa; fram; höger; hoppa; fram; vänster; hoppa;
 fram; höger; hoppa; fram; vänster; hoppa
 \end{Code}
+\else
+\begin{Code}
+forward(); right(); hop(); forward(); left(); hop(); forward(); right();
+hop(); forward(); left(); hop(); forward(); right(); hop(); forward();
+left(); hop(); forward(); right(); hop(); forward(); left(); hop();
+forward(); right(); hop(); forward(); left(); hop()
+\end{Code}
+\fi
 
 %\Subtask\Pen Sök på nätet efter ''DRY principle programming'' och beskriv med egna ord vad DRY betyder och varför det är en viktig princip.
 
@@ -274,6 +318,7 @@ Studera hur anrop av proceduren \code{kvadrat} påverkar exekveringssekvensen av
 
 \Subtask Kör programmet nedan. Förklara vad som händer. %Använd den gula play-knappen för att studera exekveringen.
 
+\ifswedish
 \begin{Code}
 sakta(5000)
 
@@ -285,9 +330,23 @@ def move(key: Int): Unit =
 move(87); move('W'); move('W')
 move(83); move('S'); move('S'); move('S')
 \end{Code}
+\else
+\begin{Code}
+setAnimationDelay(5000)
+
+def move(key: Int): Unit =
+  println("key: " + key)
+  if key == 87 then forward(10)
+  else if key == 83 then forward(-10)
+
+move(87); move('W'); move('W')
+move(83); move('S'); move('S'); move('S')
+\end{Code}
+\fi
 
 \Subtask \label{subtask:keypress}  Kör programmet nedan. Notera \code{activateCanvas()} för att du ska slippa klicka i ritfönstret innan du kan styra paddan. Anropet \code{onKeyPress(move)} gör så att \code{move} kommer att anropas då en tangent trycks ned. Lägg till kod i \code{move} som gör att tangenten A ger en vridning moturs med 5 grader medan tangenten D ger en vridning medurs 5 grader. Med \code{onKeyPress} bestämmer man vilken procedur som ska köras vid tangenttryck.
 
+\ifswedish
 \begin{Code}
 sakta(0)
 activateCanvas()
@@ -299,6 +358,19 @@ def move(key: Int): Unit =
 
 onKeyPress(move)
 \end{Code}
+\else
+\begin{Code}
+setAnimationDelay(0)
+activateCanvas()
+
+def move(key: Int): Unit =
+  println("key: " + key)
+  if key == 'W' then forward(10)
+  else if key == 'S' then forward(-10)
+
+onKeyPress(move)
+\end{Code}
+\fi
 
 
 
@@ -372,10 +444,10 @@ var isGridOn = false
 
 def toggleGrid =
   if isGridOn then
-    gridOff
+    gridOff()
     isGridOn = false
   else
-    gridOn
+    gridOn()
     isGridOn = true
   
 \end{Code}
@@ -393,6 +465,7 @@ def toggleGrid =
 \Subtask Klistra in nedan konstigt formatterade program \emph{exakt} som det står med blanktecken, indragningar och radbrytningar. Kör programmet och förklara vad som händer.
 
 \begin{figure}[H]
+\ifswedish
 \begin{Code}
 // Ett konstigt formaterat program med en del konstiga namn.
 
@@ -417,6 +490,32 @@ var y = x; gurka(10, s-h*1, "y","Int", y.toString)
 x = x + 1; gurka(10, s-h*2, "x","Int", x.toString)
 gurka(10, s-h*3, "y","Int", y.toString); osynlig
 \end{Code}
+\else
+\begin{Code}
+// A strangely formatted program with some strange names.
+
+def cucumber(x: Double,
+y: Double, name: String,
+typeName: String,
+value:String) = {
+val tomato = 15
+val h = 30
+jumpTo(x,y)
+setHeading(90)
+write(name+": "+typeName)
+jumpTo(x+tomato*(name.size+typeName.size),y)
+write(value); setHeading(-90); forward(h); left()
+forward(tomato * value.size); left()
+forward(h); left()
+forward(tomato * value.size); left() }
+clear(); setPenColor(black); val s = 130
+val h = 40
+var x = 42; cucumber(10, s-h*0, "x","Int", x.toString)
+var y = x; cucumber(10, s-h*1, "y","Int", y.toString)
+x = x + 1; cucumber(10, s-h*2, "x","Int", x.toString)
+cucumber(10, s-h*3, "y","Int", y.toString); invisible()
+\end{Code}
+\fi
 \end{figure}
 
 \Subtask\Pen Skriv ner namnet på alla variabler som förekommer i programmet.

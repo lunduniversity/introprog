@@ -1109,8 +1109,16 @@ object CodeGlossary:
     // `räknaSnabbt` is Task 10's main program, and the only Swedish identifier in a block where
     // `timer`, `timeLong`, `timeInt`, `show` and `report` are already English in the SOURCE.
     // Measured: 2 code-region sites, the `def` and one inline \code{} mention of it, both this one.
+    // The Kojo lab in English Kojo (2026-12-30): the lab's own procedures get the names of the
+    // English programs (square, column, grid, side), and the Kojo commands that the unclamped
+    // text only ever shows with an argument or as a bare name get their English Kojo names.
+    // Blocks with argument-less Kojo calls (fram, höger, sudda, ...) are clamped in the .tex
+    // instead, since English Kojo needs `forward()` where Swedish has `fram`.
     "w01-intro-lab" -> Map("typ" -> "typeName", "värde" -> "value",
-                           "räknaSnabbt" -> "countFast"),
+                           "räknaSnabbt" -> "countFast",
+                           "kvadrat" -> "square", "stapel" -> "column", "rutnät" -> "grid",
+                           "sida" -> "side", "upprepa" -> "repeat",
+                           "sakta" -> "setAnimationDelay", "hoppa" -> "hop"),
     // `fyll` -> `fill` is ratified in #993's w07 table, but it is a Kojo command AND one of our own
     // example names, in different files. Scoped to the three where it is genuinely ours:
     //   Scala: w04-objects-exercise (`def fyll(p: Pt)(s: Int)`), lect-w07-seq (`fyll(42, ...)`),

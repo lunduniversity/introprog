@@ -9,10 +9,10 @@ object timer {
   def reset: Unit = { saved = now }
 }
 
-// HUVUDPROGRAM:
+// MAIN PROGRAM:
   
 timer.reset
 var i = 0L
 while (i < 1e8.toLong) { i += 1 }
 val t = timer.elapsedSeconds
-println(s"Räknade till $i på $t sekunder.")
+println(s"Counted to $i in $t seconds.")

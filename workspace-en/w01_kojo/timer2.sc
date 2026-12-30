@@ -32,7 +32,7 @@ def report(n: Long): Unit = {
   if (n <= Int.MaxValue) show(s"Int  $n", timeInt(n.toInt))
 }
 
-// HUVUDPROGRAM, mätningar:
+// MAIN PROGRAM, measurements:
 
 report(Int.MaxValue)
 

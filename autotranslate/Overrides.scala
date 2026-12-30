@@ -2760,6 +2760,61 @@ Digging tunnels and catching block worms give points.""",
     // :767, solution
     """Genom att börja din Kojo-program med \code{sudda} så startar du exekveringen i samma utgångsläge: en tom rityta  där paddan pekar uppåt, pennan är nere och pennans färg är röd.  Då blir det lättare att resonera om vad programmet gör från början till slut, jämfört med om exekveringen beror på resultatet av tidigare exekveringar."""
       -> ("""By starting your Kojo programs with \code{clear()}, you start the execution in the same initial state: an empty canvas where the turtle points up, the pen is down and the pen color is red. This makes it easier to reason about what the program does from start to finish than if the execution depended on the results of earlier executions."""),
+    // ── w01-intro-lab (the Kojo lab) in English Kojo: code with argument-less Kojo calls is clamped
+    //    in the .tex; the lab's own names and argument-taking commands are perFileId renames ──
+    // :20, redovisningen = the presentation, printed "the submission"
+    """Du ska skriva program i en editor (vscode) som använder kojo som ett grafikbibliotek, enligt instruktioner i \ref{appendix:kojo} och köra med \code{scala run}. Om det förekommer en penna i marginalen ska du anteckna något inför redovisningen."""
+      -> ("""You will write programs in an editor (vscode) that use Kojo as a graphics library, following the instructions in Appendix \ref{appendix:kojo}, and run them with \code{scala run}. If there is a pen in the margin, you should make a note of something before the presentation."""),
+    // :131, the perFileId renames do not reach \code+...+, so upprepa is written out here
+    """Sekvens och repetition}. Rita en kvadrat med hjälp av \code+upprepa(n){ ??? }+ där du ersätter \code{n} med antalet repetitioner och \code{???} med de satser som ska repeteras."""
+      -> ("""Sequences and Repetition}. Draw a square using \code+repeat(n){ ??? }+ where you replace \code{n} with the number of repetitions and \code{???} with the statements to be repeated."""),
+    // :363, the English kojo.scala has no `export java.awt.Color`: Color comes with builtins.*
+    """Färgerna i Kojo är av typen \code{java.awt.Color}. Typen är tillgänglig under namnet \code{Color} eftersom namnet gjorts direkt tillgängligt med \code{export java.awt.Color} i filen \code{kojo.scala} (mer om nyckelorden \code{export} och \code{import} i läsvecka 4)."""
+      -> ("""The colors in Kojo are of type \code{java.awt.Color}. The type is available under the name \code{Color} because the file \code{kojo.scala} makes Kojo's names directly available with \code{export} (more about the keywords \code{export} and \code{import} in study week 4)."""),
+    // :387, paddan = the turtle, printed "the frog"
+    """som gör så att paddan tar \code{n} steg av slumpmässig längd mellan \code{0} och \code{maxStep}, samt efter varje steg vrider sig åt vänster en slumpmässig vinkel mellan \code{0} och \code{maxAngle}. Anropa din procedur med olika argument och undersök hur dess värden påverkar bildens utseende."""
+      -> ("""that makes the turtle take \code{n} steps of random length between \code{0} and \code{maxStep}, and after each step turn left by a random angle between \code{0} and \code{maxAngle}. Call your procedure with different arguments and investigate how they affect the picture."""),
+    // :536, "Uppdrag med Kojo" is a Swedish booklet and lth.se/programmera/uppdrag is a 404;
+    //       Kojo's own English e-books are at kogics.net/kojo-ebooks
+    """Ladda ner ''Uppdrag med Kojo'' från \href{http://lth.se/programmera/uppdrag}{lth.se/programmera/uppdrag}  och gör några uppgifter som du tycker verkar intressanta."""
+      -> ("""Download one of the Kojo e-books from \href{https://www.kogics.net/kojo-ebooks}{kogics.net/kojo-ebooks} and do some tasks that you find interesting."""),
+    // w01-intro-lab, more lines the model garbled (read in the built PDF, 2026-12-30)
+    // :156, kvadratvarv = square laps (as the code prints), paddan = the turtle, printed "square frames" and "the paddle"
+    """Anteckna ungefär hur många kvadratvarv per sekund som paddan kan rita när den är som snabbast. Kör flera gånger eftersom den virtuella maskinen behöver ''värmas upp'' för att maskinkoden ska optimeras. Vissa körningar kan gå långsammare om skräpsamlaren behöver lägga tid på att frigöra minne."""
+      -> ("""Note roughly how many square laps per second the turtle can draw at its fastest. Run several times, since the virtual machine needs to ''warm up'' for the machine code to be optimized. Some runs may be slower if the garbage collector needs to spend time freeing memory."""),
+    // :171, printed "declared with val respectively var"
+    """Vad är det för skillnad på variabler som deklareras med \code{val} respektive \code{var}?"""
+      -> ("""What is the difference between variables declared with \code{val} and with \code{var}?"""),
+    // :217, the student executes the call, printed "after it has been declared and executed"
+    """Anropa din abstraktion efter att den deklarerats och efter att du exekverat:"""
+      -> ("""Call your abstraction after it has been declared and after you have executed:"""),
+    // :220, printed "the paddle draws a stack"
+    """Anropa din abstraktion inuti en \code{for}-loop så att paddan ritar en stapel som är 10 kvadrater hög enligt bilden nedan."""
+      -> ("""Call your abstraction inside a \code{for} loop so that the turtle draws a column 10 squares high, as in the figure below."""),
+    // :239, caption, printed "A square stack."
+    """En kvadratstapel."""
+      -> ("""A column of squares."""),
+    // :243, hinna studera = have time to study, printed "so that you can manage the execution"
+    """Använd lämpligt argument till \code{sakta} för att du ska hinna studera exekveringen."""
+      -> ("""Use a suitable argument to \code{sakta} so that you have time to study the execution."""),
+    // :252, caption, printed "Different large squares."
+    """Olika stora kvadrater."""
+      -> ("""Squares of different sizes."""),
+    // :273, task title, alternativ = alternatives (selection), printed "Options."
+    """Alternativ."""
+      -> ("""Alternatives."""),
+    // :289, printed "control the cursor"
+    """Notera \code{activateCanvas()} för att du ska slippa klicka i ritfönstret innan du kan styra paddan."""
+      -> ("""Note \code{activateCanvas()}, which saves you from clicking in the drawing window before you can steer the turtle."""),
+    // :368, printed "exactly en procedure" (Swedish left in)
+    """Lägg även till kod som gör så att om man trycker på tangenten G så sätts rutnätet omväxlande på och av. Observera att det är exakt \emph{en} procedur som anropas vid \code{onKeyPress}."""
+      -> ("""Also add code so that pressing the G key turns the grid alternately on and off. Note that exactly \emph{one} procedure is called by \code{onKeyPress}."""),
+    // :430, printed "Change search-replace of cucumber to a better name."
+    """Gör sök-ersätt av \code{gurka} till ett bättre namn."""
+      -> ("""Search and replace \code{gurka} with a better name."""),
+    // :472, printed "count to a Long-respectively Int-variable"
+    """Lägg till koden nedan i ditt program och försök ta reda på ungefär hur långt din dator hinner räkna till på en sekund för \code{Long}- respektive \code{Int}-variabler."""
+      -> ("""Add the code below to your program and try to find out roughly how far your computer can count in one second with \code{Long} and with \code{Int} variables."""),
     // terminal:101, sentence and footnote left Swedish (the unit ends inside the footnote)
     """Du kan se var ett program ligger i Linux med hjälp av kommandot \texttt{which} enligt nedan.\footnote{Skriv \texttt{ gcm ls } i Windows Powershell för motsvarighet till"""
       -> ("""You can see where a program is located in Linux with the command \texttt{which}, as below.\footnote{Type \texttt{ gcm ls } in Windows Powershell for the equivalent of"""),
@@ -4573,7 +4628,7 @@ Digging tunnels and catching block worms give points.""",
       -> ("""Discuss your answer with a teaching assistant."""),
     // w01-intro-lab:541, printed "mentor"
     """Om du vill jobba med att hjälpa skolbarn att lära sig programmera med Kojo, kontakta \url{http://www.vattenhallen.lth.se} och anmäl ditt intresse att vara handledare."""
-      -> ("""If you want to work on helping schoolchildren learn programming with Kojo, contact \url{http://www.vattenhallen.lth.se} and express your interest in being a teaching assistant."""),
+      -> ("""If you want to work on helping schoolchildren learn programming with Kojo, contact \url{https://www.vattenhallen.lu.se/} and express your interest in being a teaching assistant."""), // vattenhallen.lth.se does not answer (2026-12-30)
     // w02-programs-lab-dod:171, printed "instructor"
     """Nedanstående uppgifter krävs inte för att bli godkänd på laborationen, utan finns för dig som vill ha en extra utmaning. Kika gärna på dem och se om någon verkar intressant! I annat fall är du klar med laborationen och kan redovisa den för handledaren."""
       -> ("""The following exercises are not required to pass the lab, but are provided for those who want an extra challenge. Please feel free to take a look at them and see if any seem interesting! Otherwise, you are done with the lab and can present it to the teaching assistant."""),
