@@ -21,7 +21,7 @@ public class JComplex { // one cannot declare class parameters in Java
     }
 
     public double getFi(){ 
-        return Math.atan2(re, im);
+        return Math.atan2(im, re);
     }
     
 // Java method names may not contain operator symbols such as +, hence the name add     

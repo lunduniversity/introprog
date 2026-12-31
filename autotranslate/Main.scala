@@ -101,7 +101,9 @@ object Main:
     * URL and a link text that shows the path: `…/master/compendium/examples/X` and
     * `{compendium/examples/X}` -> `compendium/examples-en/X`. */
   def redirectExampleLinks(tex: String): String =
-    tex.replace("/master/compendium/examples/", "/master/compendium/examples-en/")
+    tex.replace("europa.txt", "europe.txt") // w09: same data with English names, hosted beside europa.txt
+      .replace("skattkammaron.txt", "treasureisland.txt") // w09 lab: the original book, hosted beside it
+      .replace("/master/compendium/examples/", "/master/compendium/examples-en/")
       .replace("{compendium/examples/", "{compendium/examples-en/")
 
   /** Copy the generated English example programs to the COMMITTED compendium/examples-en/, so the links in
@@ -581,7 +583,9 @@ object Main:
             // comments are left verbatim for Code.translate + Overrides, so a corpus-wide `str` replace can't
             // half-translate them and knowledge strings ("Skållas."->"Blanched.") resolve via Overrides on
             // their natural Swedish.
-            os.write.over(target, Code.translate(CodeGlossary.renderCodeIds(os.read(f)), Translate.translatePlain,
+            // Names scoped to one file (perFileId) apply here too, as in the .tex files.
+            os.write.over(target, Code.translate(
+              CodeGlossary.renderCodeIds(os.read(f), CodeGlossary.overridesFor(s"$src/$rel")), Translate.translatePlain,
               alsoTranslate = Translate.overrides.contains))
           else os.copy.over(f, target)
           nAsset += 1

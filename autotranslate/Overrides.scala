@@ -720,6 +720,9 @@ object Overrides:
       """You can achieve \Emph{immutable} data structures where the attribute references don't change after allocation if the class does \Alert{not} offer a \Alert{setter} for private attributes.""",
 
     // ── lect-w10-extends: inheritance / traits / composition ──
+    // :573, wording decided by Björn 2026-12-27 (#993): explain the word in English
+    // (the unit opens inside \Alert{, see scratch/unit-probe.scala)
+    """Trait} betyder \Emph{egenskap}.""" -> """Trait} means \Emph{characteristic} or \Emph{property}.""",
     """Som alternativ till att klassen X ärver klassen Y kan man i stället använda \Emph{komposition} , som innebär att klassen X \Alert{har ett attribut} som \Emph{refererar} till klassen Y.""" ->
       """As an alternative to class X inheriting class Y, you can instead use \Emph{composition}, which means that class X \Alert{has an attribute} that \Emph{refers} to class Y.""",
     """det \emph{inte} finns en tydlig \Emph{X-är-en-Y}-relation""" -> """there is \emph{no} clear \Emph{X-is-a-Y} relationship""",
@@ -1119,12 +1122,36 @@ object Overrides:
       """A \emph{commit} is a \emph{snapshot} of the project at a specific point in time.""",
 
     // ── w09-setmap-exercise and w09-setmap-lab ──
+    // w09-setmap-lab, wrong in the cache: "Inför" read as "before", and the isLetter condition was reversed
+    """Testa noga så att din \code{FreqMapBuilder} fungerar korrekt.""" ->
+      """Test thoroughly to make sure that your \code{FreqMapBuilder} works correctly.""",
+    """byta ut alla tecken i \code{source} för vilka \code{isLetter} är falskt mot""" ->
+      """replace all characters in \code{source} for which \code{isLetter} is false with""",
+    "Näst vanligast?" -> "Second most common?",
+    // the lab's words are all lowercase, so "He" and "She" (in the cache) would not be found
+    """Vilka ord brukar följa efter \emph{han} respektive \emph{hon} i Stevensons ''Skattkammarön''?""" ->
+      """What words usually follow \emph{he} and \emph{she} in Stevenson's ``Treasure Island''?""",
+    """Vilka ord brukar följa efter \emph{he} respektive \emph{she} i Austens ''Pride and Prejudice''?""" ->
+      """What words usually follow \emph{he} and \emph{she} in Austen's ``Pride and Prejudice''?""",
+    // inferno.txt is the Swedish original, so "he" and "she" cannot be looked up in it
+    """Vilka ord brukar följa efter \emph{han} respektive \emph{hon} i Strindbergs ''Inferno''?""" ->
+      """What words usually follow \emph{han} (he) and \emph{hon} (she) in Strindberg's ``Inferno'', which is in Swedish?""",
+    """Inför värdet \code{lazy val wordFreq2}. Den ska ge samma resultat som \code{wordFreq} men men implementeras med hjälp av \code{groupBy} och \code{map} i stället för \code{FreqMapBuilder}.""" ->
+      """Introduce the value \code{lazy val wordFreq2}. It should give the same result as \code{wordFreq} but be implemented using \code{groupBy} and \code{map} instead of \code{FreqMapBuilder}.""",
+    """Inför värdet \code{lazy val followsFreq2}. Den ska ge samma resultat som \code{followsFreq} men implementeras med hjälp av \code{groupBy} och \code{map} i stället för \code{FreqMapBuilder}.
+Denna uppgift är ganska knepig.""" ->
+      """Introduce the value \code{lazy val followsFreq2}. It should give the same result as \code{followsFreq} but be implemented using \code{groupBy} and \code{map} instead of \code{FreqMapBuilder}.
+This task is quite tricky.""",
+    """Inför en typparameter \code{A} inom hakparenteser efter klassnamnet och använd sedan \code{A} i stället för \code{String} i alla metoder.""" ->
+      """Introduce a type parameter \code{A} in square brackets after the class name, and then use \code{A} instead of \code{String} in all methods.""",
     """I Scala heter nyckelvärdetabeller \code{Map} med stort M och är praktiska att använda i många olika sammanhang.""" ->
       """In Scala, key-value tables are called \code{Map}, with a capital M, and they are practical to use in many different contexts.""",
     """Det går med metoder på formen \code{toXXX} lätt att omvandla mellan en \code{Map} och en sekvens av par av typen \code{XXX[(Nyckeltyp, Värdetyp)]}.""" ->
       """With methods of the form \code{toXXX} it is easy to convert between a \code{Map} and a sequence of pairs of type \code{XXX[(KeyType, ValueType)]}.""",
     // no å/ä/ö, so only this key reaches the comment (w09-setmap-exercise.tex:134)
     "operatornotation med ->" -> "operator notation with ->",
+    // comment in lect-w09-collections.tex:426, follows `mängd` -> `numbers` in CodeGlossary
+    "samma som mängd(-1) eller mängd.apply(-1)" -> "the same as numbers(-1) or numbers.apply(-1)",
     """Hämta och läs given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/w09_words}{kursen github-plats}.""" ->
       """Fetch and read the given code via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/w09_words}{the course's GitHub site}.""",
 
