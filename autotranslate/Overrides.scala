@@ -158,6 +158,35 @@ object Overrides:
     // ("the number of even n", "with toSeq it becomes what we wa")
     "antalet jämna tal" -> "even numbers",
     "med toSeq blir det som vi ville" -> "with toSeq, as we wanted",
+    // ── lect-w09-inspections "Reading code" slide (:7-20) ran off the bottom in English; shorter items
+    // make it fit. Three were also wrong: "practice in read code", "\Alert{atleast} dependencies" (minst
+    // = fewest) and the two questions, printed "What's missing?" and "What's needed?"
+    // :8
+    """Du behöver kontinuerlig träning i att \Emph{läsa} kod! (inte bara skriva)"""
+      -> """You need continuous practice in \Emph{reading} code! (not just writing)""",
+    // :11, printed on two lines
+    """Skapa överblick av vilka kodfiler som finns och vad som finns i vilken fil."""
+      -> """Get an overview of the code files and what each one contains.""",
+    // :14, printed on two lines
+    """Läs iterativt. Vänta med implementationsdetaljer. Hoppa mellan deklaration och användning."""
+      -> """Read iteratively, details later. Jump between declaration and use.""",
+    // :16
+    """Bottom-Up: Börja med delar med \Alert{minst} beroenden till andra delar."""
+      -> """Bottom-Up: start with the parts with the \Alert{fewest} dependencies.""",
+    // :17, printed on two lines
+    """Var aktiv när du läser! Anteckna; skriv ner frågor; experimentera i REPL."""
+      -> """Read actively: take notes, write down questions, use the REPL.""",
+    // :18, two units; the second starts inside \Emph{...}
+    """Vid problemlösning, ställ dig under läsning av befintlig kod dessa \Alert{frågor}:"""
+      -> """When solving a problem, ask these \Alert{questions} as you read existing code:""",
+    """''Vad finns?''} och \Emph{''Vad fattas?}'' för att du ska kunna lösa din uppgift."""
+      -> """``What is there?''} and \Emph{``What is missing?''} to solve your task.""",
+    // lect-w09-collections:389: the SLUT/CRUD clamp after it made this item a unit of its own, with no
+    // cache row (the old row ran on into the SLUT line); starts inside \Emph{...}
+    """Ta bort}: (om finns, annars händer inget)""" -> """Remove}: (if it exists, otherwise nothing happens)""",
+    // lect-w09-collections:545, the Map slide: "ett par" is a key-value pair, printed "a couple of items"
+    """Ta bort} ett par via nyckeln (om finns, annars händer inget)"""
+      -> """Remove} a pair via its key (if it exists, otherwise nothing happens)""",
     // team-lab-prep-items:17 (in course-instructions, w10-inheritance-lab and the lect-w10 slides),
     // printed "a \textbf{extra large assignment}"
     """Grupplaborationen är en \textbf{extra stor uppgift} och grupparbetet behöver ledtid för att ni ska hinna koordinera er sinsemellan."""
