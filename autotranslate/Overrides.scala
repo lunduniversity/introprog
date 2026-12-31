@@ -2691,8 +2691,26 @@ Digging tunnels and catching block worms give points.""",
     """Hämta given kod via \href{https://github.com/lunduniversity/introprog/tree/master/workspace/}{kursen github-plats} eller via kurshemsidan under \href{https://lunduniversity.github.io/pgk/#l%C3%A4nkar}{Länkar}."""
       -> ("""Get the given code from the \href{https://github.com/lunduniversity/introprog/tree/master/workspace/}{course's GitHub site} or from the course website under \href{https://lunduniversity.github.io/pgk/#l%C3%A4nkar}{Länkar} (Links)."""),
     // w12-extra-exercise:166, SOLUTION REPL (typeset in the solutions appendix) comment, the first of three lines; the other two were translated
+    // `udda` -> `odd` (CodeGlossary.id) renames the code but cannot enter a comment, so these comments
+    // must name `odd` themselves; I12 found the three that still said `udda` (2026-12-28)
     """Search kan inte hitta udda.last + 1 eftersom det inte existerar i samlingen"""
-      -> ("""Search cannot find udda.last + 1 because it does not exist in the collection"""),
+      -> ("""Search cannot find odd.last + 1 because it does not exist in the collection"""),
+    // :168 and :187, the same block
+    """Vårt element udda.last + 1 hade alltså legat på plats 500000 om det funnits."""
+      -> ("""Our element odd.last + 1 would have been at position 500000 if it had existed."""),
+    """För att hitta udda.last = 499999 med linjärsökning tog det ca 42ms."""
+      -> ("""Finding odd.last = 499999 with linear search took about 42 ms."""),
+    // :172-173 and :180-181, the same block: each comment line is its own key. The cache gave
+    // "ascending order / ordering", and read the `i` that ends "positionen / i" as "in", with a full
+    // stop before it
+    """Som förklarat innan så förutsätter search att listan är sorterad i stigande"""
+      -> ("""As explained before, search assumes that the list is sorted in ascending"""),
+    """ordning, så den kan inte hitta elementet udda(0) = 1 när listan är inverterad."""
+      -> ("""order, so it cannot find the element odd(0) = 1 when the list is reversed."""),
+    """Den ser sedan till med hjälp av "pattern matching" att bara returnera positionen"""
+      -> ("""It then uses pattern matching to return only the position"""),
+    """i, och inte ett objekt av typen Found eller InsertionPoint."""
+      -> ("""i, and not an object of type Found or InsertionPoint."""),
     // w12-extra-exercise:1102 and :1105, string literal (no å/ä/ö)
     """En sekund senare!"""
       -> ("""One second later!"""),
