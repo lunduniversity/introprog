@@ -106,6 +106,12 @@ object Main:
       .replace("/master/compendium/examples/", "/master/compendium/examples-en/")
       .replace("{compendium/examples/", "{compendium/examples-en/")
 
+  /** Point GitHub links to the course workspace at its committed English mirror workspace-en/, both the
+    * URL and a link text that shows it: `…/master/workspace/X` -> `…/master/workspace-en/X`. Every linked
+    * path in a typeset file exists in both; the Swedish sources keep their links. */
+  def redirectWorkspaceLinks(tex: String): String =
+    tex.replace("/master/workspace/", "/master/workspace-en/")
+
   /** Copy the generated English example programs to the COMMITTED compendium/examples-en/, so the links in
     * the English edition have a file to open on GitHub (compendium-en/ itself is not in git). Never edit
     * the copy by hand: change compendium/examples/ or the Overrides, run autotranslate and commit both.
@@ -565,7 +571,7 @@ object Main:
           val outBody =
             if translate then { nTrans += 1; Translate.translateCodeEnvBodies(Translate.translateTex(body, s"$src/$rel"), s"$src/$rel") }
             else body
-          os.write.over(target, setEnglishFlags(enChrome(redirectExampleLinks(redirectListings(rewriteExternalDocs(rewriteInputs(deglueFi(outBody))))))))
+          os.write.over(target, setEnglishFlags(enChrome(redirectWorkspaceLinks(redirectExampleLinks(redirectListings(rewriteExternalDocs(rewriteInputs(deglueFi(outBody)))))))))
           nTex += 1
         else
           val target = dstDir / rel
