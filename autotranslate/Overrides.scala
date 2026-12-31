@@ -216,6 +216,8 @@ object Overrides:
     // the block-comment key has a REAL newline+tab (use "…" so \n\t are interpreted).
     """Vilken dörr väljer du? V=vänster H=Höger\n""" -> """Which door do you choose? V=left H=Right\n""", // irritext.scala
     """\nUtökad for-sats fungerar även med primitiva vektorer:""" -> """\nEnhanced for-statement also works with primitive arrays:""", // TestGenerics.java
+    // lect-w02-codestruct, N-FAKULTET slide: the cache has "What happens if $n$ is true?"
+    "Vad händer om $n$ är ett?" -> "What happens if $n$ is one?",
     // Hangman.java, hangman1/2.scala and generics/TestPitfall3.java: the code cache holds model output with a
     // stray tail for the ":(" strings ("Hung! :(<-C0>", "(0,0) DOES NOT EXISTS :(<hrahsip>"), and the other
     // two have no å/ä/ö or known Swedish word, so they stayed Swedish

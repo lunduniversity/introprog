@@ -443,11 +443,12 @@ def linearSearch[T](xs: Seq[T])(p: T => Boolean): Int = xs.indexWhere(p)
 
 \Task  \what~Sökalgoritmen BINSEARCH kan formuleras med nedan pseudokod:
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
  \SetKwInOut{Input}{\ifswedish Indata\else Input\fi}\SetKwInOut{Output}{\ifswedish Utdata\else Output\fi}
 
  \Input{En växande sorterad sekvens $xs$ med $n$ heltal och \\ ett eftersökt heltal $key$}
- \Output{Ett heltal $i \geq 0$ som anger platsen där $x$ finns, eller ett negativt tal $i$ där $-i$ motsvarar platsen där $x$ ska sättas in i sorterad ordning om $x$ ej finns i samlingen.}
+ \Output{Ett heltal $i \geq 0$ som anger platsen där $key$ finns, eller ett negativt tal $i$ där $-i - 1$ motsvarar platsen där $key$ ska sättas in i sorterad ordning om $key$ ej finns i samlingen.}
  sätt intervallet ($low$, $high$) till ($0$, $n - 1$) \\
  $found \leftarrow \bf{false}$ \\
  $mid \leftarrow -1$\\
@@ -459,6 +460,24 @@ def linearSearch[T](xs: Seq[T])(p: T => Boolean): Int = xs.indexWhere(p)
  }
  \eIf{$found$}{$mid$}{$-(low + 1)$}
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+ \SetKwInOut{Input}{Input}\SetKwInOut{Output}{Output~}
+
+ \Input{A sequence $xs$ of $n$ integers sorted in increasing order and \\ an integer $key$ to search for}
+ \Output{An integer $i \geq 0$ that gives the position where $key$ is found, or a negative number $i$ where $-i - 1$ corresponds to the position where $key$ should be inserted in sorted order if $key$ is not in the collection.}
+ set the interval ($low$, $high$) to ($0$, $n - 1$) \\
+ $found \leftarrow \bf{false}$ \\
+ $mid \leftarrow -1$\\
+ \While{$low \leq high$~$\bf{and}~\bf{not}$ $found$}{
+   $mid \leftarrow $ the position midway between $low$ and $high$\\
+   \eIf{$xs(mid)$ == $key$}{$found \leftarrow \bf{true}$}{
+     \eIf{$xs(mid) < key$}{$low \leftarrow mid + 1$}{$high \leftarrow mid - 1$}
+    }
+ }
+ \eIf{$found$}{$mid$}{$-(low + 1)$}
+\end{algorithm}
+\fi
 
 \Subtask Prova algoritmen ovan med penna och papper på en sorterad sekvens med mindre än 10 heltal. Prova om algoritmen fungerar med ett jämnt antal tal, ett udda antal tal, en sekvens med ett heltal och en tom sekvens. Prova både om talet du letar efter finns och om det inte finns.
 
@@ -549,6 +568,7 @@ def insertionSort(xs: Seq[Int]): Seq[Int] = ???
 
 \Subtask \emph{Pseudokod:} Kör nedan pseudokod med papper och penna t.ex. på sekvensen 5 1 4 3 2 1. Rita minnessituationen efter varje runda i loopen. Här använder vi internt i funktionen föränderliga \code{ArrayBuffer} som är snabb på insättning och avslutar med \code{toVector} så att vi lämnar ifrån oss en oföränderlig sekvens.
 
+\ifswedish % If you change this pseudocode, change the English copy below in the same way.
 \begin{algorithm}[H]
     $result \leftarrow$ en ny, tom ArrayBuffer \\
     \ForEach{element $e$ \bf{in} $xs$}{
@@ -557,6 +577,16 @@ def insertionSort(xs: Seq[Int]): Seq[Int] = ???
     }
     $result$.toVector
 \end{algorithm}
+\else
+\begin{algorithm}[H]
+    $result \leftarrow$ a new, empty ArrayBuffer \\
+    \ForEach{element $e$ \bf{in} $xs$}{
+      $pos \leftarrow$  find the right position in $result$ \\
+      insert $e$ at position $pos$ in $result$
+    }
+    $result$.toVector
+\end{algorithm}
+\fi
 
 
 \Subtask Implementera \code{insertionSort}. Använd en \code{while}-loop för att implementera rad 3 i pseudokoden. Sök upp dokumentationen för metoden \code{insert} på \code{ArrayBuffer}. Testa  \code{insert} på \code{ArrayBuffer} i REPL och verifiera att den kan användas för att stoppa in på slutet på den ''oanvända'' positionen som är precis efter sista positionen. Vad händer om man gör \code{insert} på positionen \code{size + 2}?
