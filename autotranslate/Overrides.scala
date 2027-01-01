@@ -4842,7 +4842,7 @@ Week 3:""",
     // lect-w02-codestruct:1019, () and Unit now coloured code in both editions, as at :977
     """I Scala är procedurer inte specialfall; de är vanliga funktioner som returnerar ett värde som \Emph{representerar} ingenting, nämligen \texttt{\Alert{()}} som är av typen \texttt{\Alert{Unit}}."""
       -> """In Scala, procedures are not special cases; they are regular functions that return a value which \Emph{represents} nothing, namely \texttt{\Alert{()}}, which is of type \texttt{\Alert{Unit}}.""",
-    // lect-w02-codestruct:1010 and lect-w01-intro:1131 (same unit), printed "pseudo functions"; w03 and w06 say impure
+    // lect-w02-codestruct:1010 and lect-w01-intro:1129 (same unit), printed "pseudo functions"; w03 and w06 say impure
     """De kallas då \Alert{oäkta} funktioner."""
       -> """They are then called \Alert{impure} functions.""",
   )
