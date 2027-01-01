@@ -4814,16 +4814,16 @@ Digging tunnels and catching block worms give points.""",
     // lect-w02-codestruct:892, printed "curly braces ('block')"; krullparenteser is only a Swedish synonym
     """Ett block skapas med hjälp av klammerparenteser (''krullparenteser'')"""
       -> """A block is created using curly braces""",
-    // lect-w02-codestruct:1018, printed "functions that lack values"
+    // lect-w02-codestruct:1016, printed "functions that lack values"
     """I många språk (Java, C, C++, ...) är funktioner som saknar värden speciella."""
       -> """In many languages (Java, C, C++, ...) functions that do not return a value are special.""",
-    // lect-w02-codestruct:1255, shortened so that the week 3 lab slide fits
+    // lect-w02-codestruct:1253, shortened so that the week 3 lab slide fits
     """Ge varandra tips om förbättringar för att spelet ska bli mer lagom irriterande på ett kul sätt och för att koden ska bli mer lättläst."""
       -> """Give each other tips on how to make the game more moderately annoying in a fun way and the code more readable.""",
-    // lect-w02-codestruct:1256, shortened so that the week 3 lab slide fits
+    // lect-w02-codestruct:1254, shortened so that the week 3 lab slide fits
     """Skriv ner den återkoppling du fått av din grupp inför labbredovisningen."""
       -> """Write down the feedback from your group before the lab presentation.""",
-    // lect-w02-codestruct:1257, ran off the slide; printed "Don't get over your head. Start with small steps"
+    // lect-w02-codestruct:1255, ran off the slide; printed "Don't get over your head. Start with small steps"
     """Läs igenom labbuppgiften redan nu och börja fundera. Ta dig inte ''vatten över huvudet''. Ta små steg i början och ha hela tiden körbar kod."""
       -> """Read through the lab assignment now and start thinking. Don't get in over your head: take small steps at first and always have runnable code.""",
     // lect-w02-how-to-study:46, the unit spans the \end{itemize}; printed "Week 3 reading:" under "Week 2:"
@@ -4839,4 +4839,10 @@ Week 3:""",
     // lect-w02-codestruct:570, shortened so that the slide fits
     """Är \Emph{snabb på att skapa en delvis förändrad kopia}, t.ex. tillägg/borttagning/uppdatering mitt i sekvensen."""
       -> """Is \Emph{fast at creating a partially modified copy}, e.g. adding/removing/updating in the middle.""",
+    // lect-w02-codestruct:1019, () and Unit now coloured code in both editions, as at :977
+    """I Scala är procedurer inte specialfall; de är vanliga funktioner som returnerar ett värde som \Emph{representerar} ingenting, nämligen \texttt{\Alert{()}} som är av typen \texttt{\Alert{Unit}}."""
+      -> """In Scala, procedures are not special cases; they are regular functions that return a value which \Emph{represents} nothing, namely \texttt{\Alert{()}}, which is of type \texttt{\Alert{Unit}}.""",
+    // lect-w02-codestruct:1010 and lect-w01-intro:1131 (same unit), printed "pseudo functions"; w03 and w06 say impure
+    """De kallas då \Alert{oäkta} funktioner."""
+      -> """They are then called \Alert{impure} functions.""",
   )
