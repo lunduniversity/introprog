@@ -1115,8 +1115,9 @@ object CodeGlossary:
     // Blocks with argument-less Kojo calls (fram, höger, sudda, ...) are clamped in the .tex
     // instead, since English Kojo needs `forward()` where Swedish has `fram`.
     "w01-intro-lab" -> Map("typ" -> "typeName", "värde" -> "value",
-                           // with (): it prints, and both sites (the def and "Type ... in the terminal") need it
-                           "räknaSnabbt" -> "countFast()",
+                           // with (): these three have side effects, and every site in this file (the defs, the
+                           // calls and "Type ... in the terminal") needs it; the file has no `@main`
+                           "räknaSnabbt" -> "countFast()", "main" -> "main()", "reset" -> "reset()",
                            "kvadrat" -> "square", "stapel" -> "column", "rutnät" -> "grid",
                            "sida" -> "side", "upprepa" -> "repeat",
                            "sakta" -> "setAnimationDelay", "hoppa" -> "hop"),
