@@ -68,4 +68,4 @@ translation cache carries prior results; only genuinely-uncached units hit the m
 
 - **Legacy `compendium/{assignments,exercises,lectures,solutions}.tex`** — live `build`/CI targets and the
   `%!TEX root` for exercise modules. Do not delete.
-- **`w01_kojo` workspace-en** — an English-Kojo dependency special case, deferred.
+- **`w01_kojo` workspace-en** — hand-written for the English Kojo API; the generic pass skips it.

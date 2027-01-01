@@ -2774,9 +2774,8 @@ Digging tunnels and catching block worms give points.""",
     // :387, paddan = the turtle, printed "the frog"
     """som gör så att paddan tar \code{n} steg av slumpmässig längd mellan \code{0} och \code{maxStep}, samt efter varje steg vrider sig åt vänster en slumpmässig vinkel mellan \code{0} och \code{maxAngle}. Anropa din procedur med olika argument och undersök hur dess värden påverkar bildens utseende."""
       -> ("""that makes the turtle take \code{n} steps of random length between \code{0} and \code{maxStep}, and after each step turn left by a random angle between \code{0} and \code{maxAngle}. Call your procedure with different arguments and investigate how they affect the picture."""),
-    // :536, "Uppdrag med Kojo" is a Swedish booklet and lth.se/programmera/uppdrag is a 404;
-    //       Kojo's own English e-books are at kogics.net/kojo-ebooks
-    """Ladda ner ''Uppdrag med Kojo'' från \href{http://lth.se/programmera/uppdrag}{lth.se/programmera/uppdrag}  och gör några uppgifter som du tycker verkar intressanta."""
+    // the last optional tasks: Kojo's own e-books, in both editions
+    """Ladda ner en av Kojos e-böcker (på engelska) från \href{https://www.kogics.net/kojo-ebooks}{kogics.net/kojo-ebooks} och gör några uppgifter som du tycker verkar intressanta."""
       -> ("""Download one of the Kojo e-books from \href{https://www.kogics.net/kojo-ebooks}{kogics.net/kojo-ebooks} and do some tasks that you find interesting."""),
     // w01-intro-lab, more lines the model garbled (read in the built PDF, 2026-12-30)
     // :156, kvadratvarv = square laps (as the code prints), paddan = the turtle, printed "square frames" and "the paddle"
@@ -4627,8 +4626,8 @@ Digging tunnels and catching block worms give points.""",
     """Diskutera gärna svaret med en handledare."""
       -> ("""Discuss your answer with a teaching assistant."""),
     // w01-intro-lab:541, printed "mentor"
-    """Om du vill jobba med att hjälpa skolbarn att lära sig programmera med Kojo, kontakta \url{http://www.vattenhallen.lth.se} och anmäl ditt intresse att vara handledare."""
-      -> ("""If you want to work on helping schoolchildren learn programming with Kojo, contact \url{https://www.vattenhallen.lu.se/} and express your interest in being a teaching assistant."""), // vattenhallen.lth.se does not answer (2026-12-30)
+    """Om du vill jobba med att hjälpa skolbarn att lära sig programmera med Kojo, kontakta \url{https://www.vattenhallen.lu.se/} och anmäl ditt intresse att vara handledare."""
+      -> ("""If you want to work on helping schoolchildren learn programming with Kojo, contact \url{https://www.vattenhallen.lu.se/} and express your interest in being a teaching assistant."""),
     // w02-programs-lab-dod:171, printed "instructor"
     """Nedanstående uppgifter krävs inte för att bli godkänd på laborationen, utan finns för dig som vill ha en extra utmaning. Kika gärna på dem och se om någon verkar intressant! I annat fall är du klar med laborationen och kan redovisa den för handledaren."""
       -> ("""The following exercises are not required to pass the lab, but are provided for those who want an extra challenge. Please feel free to take a look at them and see if any seem interesting! Otherwise, you are done with the lab and can present it to the teaching assistant."""),
