@@ -1027,7 +1027,7 @@ object Overrides:
     """Generalisera din abstraktion \code{kvadrat} genom att ge den en parameter \code{sida: Double} som anger kvadratens storlek.""" ->
       """Generalise your abstraction \code{kvadrat} by giving it a parameter \code{sida: Double} that specifies the square's size.""",
     """Skapa en abstraktion \code{def stapel = ???} som använder din abstraktion \code{kvadrat}.""" ->
-      """Create an abstraction \code{def stapel = ???} that uses your abstraction \code{kvadrat}.""",
+      """Create an abstraction \code{def stapel() = ???} that uses your abstraction \code{kvadrat}.""",
     """Generalisera dina abstraktioner \code{kvadrat} och \code{stapel} så att man kan påverka storleken på kvadraterna som ritas ut.""" ->
       """Generalise your abstractions \code{kvadrat} and \code{stapel} so that you can affect the size of the squares that are drawn.""",
     """Skapa en abstraktion \code{rutnät} med lämpliga parametrar som gör att man kan rita rutnät med olika stora kvadrater och olika många kvadrater i både x- och y-led.""" ->
