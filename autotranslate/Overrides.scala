@@ -4232,6 +4232,9 @@ Digging tunnels and catching block worms give points.""",
     // w05-classes-exercise:700, Task 9 solution, printed "fully classed"
     """Nu är predator helt skallig och delar huvud med alien."""
       -> ("""Now predator is completely bald and shares a head with alien."""),
+    // w05-classes-exercise:854, Task 11 solution, printed "This applies in general, however, not to user-defined types"
+    """Detta gäller dock i regel inte egendefinierade typer, vilket alltså innebär att en likhetsjämförelse mellan olika egendefinierade typer alltid resulterar i \code|false|."""
+      -> ("""As a rule, though, this does not apply to user-defined types, which means that an equality comparison between different user-defined types always results in \code|false|."""),
     // ── chapter 6: lect-w06-matching/-exceptions/-equals, w06-patterns-exercise, w06-patterns-lab ──
     // Prose keys copied from autotranslate/scratch/unit-probe.scala `clean:` output by a script.
     // Units that embed a Code/REPL block are written out whole, in English, because an Override
