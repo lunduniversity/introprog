@@ -4736,4 +4736,113 @@ Digging tunnels and catching block worms give points.""",
     // the next unit starts after \sbt~ and was printed "\sbt~are developed"
     """är utvecklat i Scala och konfigurationsfilerna, som heter \texttt{build.sbt}, innehåller Scala-kod som styr byggprocessen."""
       -> """is developed in Scala, and its configuration files, named \texttt{build.sbt}, contain Scala code that controls the build process.""",
+
+    // ── week 2 lecture slides: sentences that read wrong in English, and slides that overflowed ──
+    // lect-w02-how-to-study:24, printed "between instruction and exam"
+    """På LTH skiljer vi tydligt på \Emph{undervisning} och \Alert{examination}."""
+      -> """At LTH we clearly distinguish between \Emph{teaching} and \Alert{examination}.""",
+    // lect-w02-how-to-study:27, printed "The evaluation is a check", while the bullet before says "presentation"
+    """Redovisningen} är en kontroll som hjälper dig avgöra om du har den \Alert{förståelse} som krävs för \Alert{fortsättningen}."""
+      -> """The presentation} is a check that helps you determine whether you have the \Alert{understanding} needed to \Alert{continue}.""",
+    // lect-w02-how-to-study:28, printed "give pass/ / completed"
+    """Labbarna ger \Emph{godkänd}/\Alert{kompletteras} -- ej graderat betyg."""
+      -> """The labs are marked \Emph{pass}/\Alert{needs completion} -- not graded.""",
+    // lect-w02-how-to-study:70, printed "How are you disciplined?"
+    """Hur vara \Emph{disciplinerad}?"""
+      -> """How to be \Emph{disciplined}?""",
+    // lect-w02-how-to-study:70, nollningen (the introduction weeks for new students) was printed "the initialization"
+    """Du måste inte vara med på allt under nollningen."""
+      -> """You don't have to take part in everything during the introduction weeks.""",
+    // lect-w02-how-to-study:70, printed "Skip all initialization activities"
+    """Mitt råd: Hoppa över alla nollningsaktiviteter tills du är ikapp med i dina studier."""
+      -> """My advice: Skip all introduction activities until you have caught up with your studies.""",
+    // lect-w02-how-to-study:72, printed "requires sharp&& focused mind"
+    """Programmering} \Alert{kräver} \Emph{pigg \&\& koncentrerad hjärna}!"""
+      -> """Programming} \Alert{requires} an \Emph{alert \&\& focused mind}!""",
+    // lect-w02-how-to-study:82, printed "Get out lecture slides and review before exercise again."
+    """Ta fram \Emph{föreläsningsbilderna} och kolla igen \Alert{innan} övningen."""
+      -> """Take out the \Emph{lecture slides} and review them \Alert{before} the exercise.""",
+    // lect-w02-how-to-study:86, printed "your own REPL Experiment"
+    """Hitta på egna \Emph{REPL-experiment}, undersök hur det funkar."""
+      -> """Come up with your own \Emph{REPL experiments} and see how it works.""",
+    // lect-w02-how-to-study:93, printed "achieved exercise goals"
+    """Dubbelkolla att du har uppnått \Emph{övningsmålen}."""
+      -> """Double-check that you have achieved the \Emph{exercise goals}.""",
+    // lect-w02-how-to-study:94, printed "Read through whole Lab instructions"
+    """Läs igenom} \Alert{hela} \Emph{labbinstruktionen} \Alert{innan} labben och gör en bedömning av din förberedelsetid."""
+      -> """Read through} \Alert{all} the \Emph{lab instructions} \Alert{before} the lab and estimate your preparation time.""",
+    // lect-w02-how-to-study:96, printed "you need an increasingly larger part of the code be prepared before for your lab session"
+    """För varje labb behövs \Emph{allt större del} av koden \Alert{göras klart innan} ditt labbtillfälle."""
+      -> """For each lab, an \Emph{increasingly large part} of the code must be \Alert{finished before} your lab session.""",
+    // lect-w02-how-to-study:104, printed "We sniffs on a certain concept a bit fancy"
+    """Vi \Emph{nosar} på ett visst begrepp \Alert{lite grand} i en vecka ..."""
+      -> """We \Emph{touch on} a certain concept \Alert{a little} in one week ...""",
+    // lect-w02-how-to-study:106, printed "come back to that later again but deeper"
+    """... för att i senare vecka \Emph{återkomma} till det, men \Alert{djupare}."""
+      -> """... and then \Emph{return} to it in a later week, but \Alert{more deeply}.""",
+    // lect-w02-how-to-study:112, printed "to see what is details" and "what is the important"
+    """Det är svårt för dig nu att se vad som är \Alert{detaljer} som du inte ska hänga upp dig på, och vad som är \Emph{det viktiga} i detta läget."""
+      -> """It is difficult for you now to see which things are \Alert{details} that you shouldn't get stuck on, and which are \Emph{important} at this stage.""",
+    // lect-w02-codestruct:19, printed "A Curiosity in REPL :"; the unit starts at the \code{def} bullet
+    """Med \code{def} deklareras en funktion som körs vid \Emph{varje anrop}
+  \end{itemize}
+  \pause\vspace{1em} En \Alert{konstighet i REPL}:"""
+      -> """With \code{def} a function is declared that is executed at \Emph{each call}
+  \end{itemize}
+  \pause\vspace{1em} An \Alert{oddity in the REPL}:""",
+    // lect-w02-codestruct:137, printed "Enumeration (also called enumeration)"; uppräkning is only the Swedish synonym
+    """Enumeration} (även kallad \emph{uppräkning})"""
+      -> """Enumeration}""",
+    // lect-w02-codestruct:140, printed "all of type same"
+    """Värdena har ordningsnummer och är alla av \Alert{samma} typ (här \code{Color})"""
+      -> """The values are numbered and are all of the \Alert{same} type (here \code{Color})""",
+    // lect-w02-codestruct:142, printed "class", the only bullet without a capital
+    """Klass"""
+      -> """Class""",
+    // lect-w02-codestruct:507, slide title, printed "What is a Array?"
+    """Vad är en {\tt Array}?"""
+      -> """What is an {\tt Array}?""",
+    // lect-w02-codestruct:511, printed "has a specialization in JVM"
+    """En \href{https://en.wikipedia.org/wiki/Array_data_structure}{\code{Array}} liknar en \code{Vector} men har en särställning i JVM:"""
+      -> """An \href{https://en.wikipedia.org/wiki/Array_data_structure}{\code{Array}} resembles a \code{Vector} but has a special status in the JVM:""",
+    // lect-w02-codestruct:515, printed "But there are a few things Disadvantages"
+    """Men det finns en hel del \Alert{nackdelar} som vi ska se senare."""
+      -> """But there are quite a few \Alert{disadvantages} that we will see later.""",
+    // lect-w02-codestruct:890, printed "A block encapsulate"
+    """Ett block \Emph{kapslar in} flera satser/uttryck och ser ''utifrån'' ut som en enda sats/uttryck."""
+      -> """A block \Emph{encapsulates} several statements/expressions and looks ''from the outside'' like a single statement/expression.""",
+    // lect-w02-codestruct:892, printed "curly braces ('block')"; krullparenteser is only a Swedish synonym
+    """Ett block skapas med hjälp av klammerparenteser (''krullparenteser'')"""
+      -> """A block is created using curly braces""",
+    // lect-w02-codestruct:1016, printed "functions that lack values"
+    """I många språk (Java, C, C++, ...) är funktioner som saknar värden speciella."""
+      -> """In many languages (Java, C, C++, ...) functions that do not return a value are special.""",
+    // lect-w02-codestruct:1253, shortened so that the week 3 lab slide fits
+    """Ge varandra tips om förbättringar för att spelet ska bli mer lagom irriterande på ett kul sätt och för att koden ska bli mer lättläst."""
+      -> """Give each other tips on how to make the game more moderately annoying in a fun way and the code more readable.""",
+    // lect-w02-codestruct:1254, shortened so that the week 3 lab slide fits
+    """Skriv ner den återkoppling du fått av din grupp inför labbredovisningen."""
+      -> """Write down the feedback from your group before the lab presentation.""",
+    // lect-w02-codestruct:1255, ran off the slide; printed "Don't get over your head. Start with small steps"
+    """Läs igenom labbuppgiften redan nu och börja fundera. Ta dig inte ''vatten över huvudet''. Ta små steg i början och ha hela tiden körbar kod."""
+      -> """Read through the lab assignment now and start thinking. Don't get in over your head: take small steps at first and always have runnable code.""",
+    // lect-w02-how-to-study:46, the unit spans the \end{itemize}; printed "Week 3 reading:" under "Week 2:"
+    """Ingen prog-labb denna vecka}, (enbart dod-labb c3pu).
+\end{itemize}
+Läsvecka 3:"""
+      -> """No programming lab this week}, (only theory lab c3pu).
+\end{itemize}
+Week 3:""",
+    // lect-w02-codestruct:543, slide title, shortened to one line so that the slide fits
+    """Några likheter \& skillnader mellan \texttt{Vector} och"""
+      -> """Comparing \texttt{Vector} and""",
+    // lect-w02-codestruct:570, shortened so that the slide fits
+    """Är \Emph{snabb på att skapa en delvis förändrad kopia}, t.ex. tillägg/borttagning/uppdatering mitt i sekvensen."""
+      -> """Is \Emph{fast at creating a partially modified copy}, e.g. adding/removing/updating in the middle.""",
+    // lect-w02-codestruct:1019, () and Unit now coloured code in both editions, as at :977
+    """I Scala är procedurer inte specialfall; de är vanliga funktioner som returnerar ett värde som \Emph{representerar} ingenting, nämligen \texttt{\Alert{()}} som är av typen \texttt{\Alert{Unit}}."""
+      -> """In Scala, procedures are not special cases; they are regular functions that return a value which \Emph{represents} nothing, namely \texttt{\Alert{()}}, which is of type \texttt{\Alert{Unit}}.""",
+    // lect-w02-codestruct:1010 and lect-w01-intro:1129 (same unit), printed "pseudo functions"; w03 and w06 say impure
+    """De kallas då \Alert{oäkta} funktioner."""
+      -> """They are then called \Alert{impure} functions.""",
   )
