@@ -212,13 +212,13 @@ object CodeGlossary:
     "bortkastad" -> "discarded",
     "bortkastad2" -> "discarded2",
     "görDettaTvåGånger" -> "doThisTwice",
-    // `upprepa` -> `repeat` is ratified in #993 but deliberately HELD OUT of this batch: it is a Kojo
+    // `upprepa` -> `repeat` is ratified in #993 but deliberately NOT a global entry: it is a Kojo
     // command, not an example name of ours. lect-w03-functions builds its own version on the slide
     // titled "Hur fungerar egentligen `upprepa` i Kojo?", and w01-intro-lab uses it in Kojo code next to
     // `fram` and `höger`, which are not renamed. `repeat` IS Kojo's English name, so the rename would at
     // least compile — but it would leave the w01 lab reading `repeat(4): fram`, half of one command
-    // vocabulary. How the English edition presents Kojo's Swedish command names is a separate question
-    // for BR, so this one waits for it rather than being decided by a glossary entry.
+    // vocabulary, and English Kojo needs `forward()` with parentheses, which a rename cannot add. Kojo
+    // code is therefore clamped in the sources, and `upprepa` must stay out of the global map.
     // `matte` -> `myMath`, NOT `math`: BR's exception 2 in #993. In lect-w03-functions it names an
     // `object`, and `object math` would shadow the `scala.math` package that w01 teaches.
     "matte" -> "myMath",
@@ -1024,8 +1024,8 @@ object CodeGlossary:
     // reaches it; the prose above the block already reads "edit; compile; find errors". Scoped because
     // `upprepa` is a control-structure demo name in 6 other files and `kompilera` is an ordinary Swedish
     // verb with 58 corpus occurrences -- in THIS file each occurs exactly once, in that one block.
-    // (`testa` -> `test` is already ratified globally.) The Kojo hold on `upprepa` (id map above) is
-    // about a GLOBAL entry reaching Kojo code; here it is pseudocode, scoped to the one block.
+    // (`testa` -> `test` is already ratified globally.) `upprepa` stays out of the id map above
+    // because a GLOBAL entry would reach Kojo code; here it is pseudocode, scoped to the one block.
     "lect-w01-intro" -> Map("upprepa" -> "repeat", "editera" -> "edit", "kompilera" -> "compile"),
     // The bare half of w06's exception demo: the REPL echoes `Fångad av en stormvind` three times, which
     // only the id map reaches. `av` and `en` are ordinary Swedish words and would be catastrophic as
@@ -1109,8 +1109,18 @@ object CodeGlossary:
     // `räknaSnabbt` is Task 10's main program, and the only Swedish identifier in a block where
     // `timer`, `timeLong`, `timeInt`, `show` and `report` are already English in the SOURCE.
     // Measured: 2 code-region sites, the `def` and one inline \code{} mention of it, both this one.
+    // The Kojo lab in English Kojo (2026-12-30): the lab's own procedures get the names of the
+    // English programs (square, column, grid, side), and the Kojo commands that the unclamped
+    // text only ever shows with an argument or as a bare name get their English Kojo names.
+    // Blocks with argument-less Kojo calls (fram, höger, sudda, ...) are clamped in the .tex
+    // instead, since English Kojo needs `forward()` where Swedish has `fram`.
     "w01-intro-lab" -> Map("typ" -> "typeName", "värde" -> "value",
-                           "räknaSnabbt" -> "countFast"),
+                           // with (): these three have side effects, and every site in this file (the defs, the
+                           // calls and "Type ... in the terminal") needs it; the file has no `@main`
+                           "räknaSnabbt" -> "countFast()", "main" -> "main()", "reset" -> "reset()",
+                           "kvadrat" -> "square", "stapel" -> "column", "rutnät" -> "grid",
+                           "sida" -> "side", "upprepa" -> "repeat",
+                           "sakta" -> "setAnimationDelay", "hoppa" -> "hop"),
     // `fyll` -> `fill` is ratified in #993's w07 table, but it is a Kojo command AND one of our own
     // example names, in different files. Scoped to the three where it is genuinely ours:
     //   Scala: w04-objects-exercise (`def fyll(p: Pt)(s: Int)`), lect-w07-seq (`fyll(42, ...)`),

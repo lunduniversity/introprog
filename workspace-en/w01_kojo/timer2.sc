@@ -5,18 +5,18 @@ object timer {
   var saved: Long = now
   def elapsedMillis: Long = now - saved
   def elapsedSeconds: Double = elapsedMillis / 1000.0
-  def reset: Unit = { saved = now }
+  def reset(): Unit = { saved = now }
 }
 
 def timeLong(n: Long): Double = {
-  timer.reset
+  timer.reset()
   var i = 0L
   while (i < n) { i += 1 }
   timer.elapsedSeconds
 }
 
 def timeInt(n: Int): Double = {
-  timer.reset
+  timer.reset()
   var i = 0
   while (i < n) { i += 1 }
   timer.elapsedSeconds
@@ -32,7 +32,7 @@ def report(n: Long): Unit = {
   if (n <= Int.MaxValue) show(s"Int  $n", timeInt(n.toInt))
 }
 
-// HUVUDPROGRAM, mätningar:
+// MAIN PROGRAM, measurements:
 
 report(Int.MaxValue)
 

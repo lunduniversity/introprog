@@ -508,9 +508,9 @@ object Main:
     val wsen = root / "workspace-en"
     require(os.exists(wsen), s"no workspace-en at $wsen — run mk-workspace-en first")
     Translate.init(root)
-    // w01_kojo is a DEFERRED special case: Kojo is a kids' lib/app and English users use the English
-    // Kojo (different dep + different exports), so its Swedish Kojo identifiers need hand-mapping via
-    // Appendix A table A.1 ("More about Kojo"). Skip the generic pass; handle it once examples are done.
+    // w01_kojo is skipped: its kojo.scala in workspace-en is HAND-WRITTEN for the English Kojo API
+    // (net.kogics.kojo.English, forward()/right()/repeat, ...), the one Appendix A downloads and
+    // lists, so the generic comment/string pass must not touch it.
     val deferredDirs = Set("w01_kojo")
     var n = 0; var changed = 0
     for f <- os.walk(wsen)
